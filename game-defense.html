@@ -610,6 +610,11 @@
     <a class="site-brand" href="./index.html"><span class="dot"></span>부자 DNA 연구소</a>
     <nav class="site-nav" aria-label="사이트 주요 페이지">
       <div class="nav-group">
+        <span class="nav-label">게임</span>
+        <a href="./game-defense.html" aria-current="page">🏰 타워 디펜스</a>
+        <a href="./game-2048.html">🧩 부자 2048</a>
+      </div>
+      <div class="nav-group">
         <span class="nav-label">테스트</span>
         <a href="./index.html">부자 DNA</a>
         <a href="./types.html">8유형 해설</a>
@@ -620,18 +625,6 @@
         <a href="./zodiac-2027.html">띠별 신년운세</a>
         <a href="./tojeong-2027.html">토정비결</a>
         <a href="./tarot-today.html">오늘의 금전운</a>
-        <a href="./synergy-2027.html">띠별 궁합</a>
-        <a href="./calendar-2027.html">재물 캘린더</a>
-      </div>
-      <div class="nav-group">
-        <span class="nav-label">놀이</span>
-        <a href="./game-defense.html" aria-current="page">🏰 타워 디펜스</a>
-        <a href="./game-2048.html">🧩 부자 2048</a>
-      </div>
-      <div class="nav-group">
-        <span class="nav-label">안내</span>
-        <a href="./about.html">사이트 소개</a>
-        <a href="./privacy.html">개인정보처리방침</a>
       </div>
     </nav>
   </div>
@@ -785,6 +778,11 @@
    ========================================================================== */
 (function () {
 'use strict';
+
+/* 런타임 오류 추적 (debug) */
+window.__TD_ERRORS = [];
+window.addEventListener('error', function(e){ window.__TD_ERRORS.push(String((e && e.message) || e)); });
+window.addEventListener('unhandledrejection', function(e){ window.__TD_ERRORS.push('promise: ' + String(e && e.reason)); });
 
 /* ---------------------------------------------------------------- 0. 상수 */
 var COLS = 12, ROWS = 8;
