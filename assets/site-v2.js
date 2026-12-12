@@ -445,10 +445,288 @@
     } catch (err) { /* 무시 */ }
   }
 
+  /* ================================================================ PWA
+   * 서비스워커 등록 · 설치 배너 · 하단 앱 탭바
+   * ================================================================ */
+  var TAB_ITEMS = [
+    { key: "home", href: "/index.html", ico: "🏠", label: "홈", match: ["/", "/index.html"] },
+    { key: "luck", href: "/zodiac-2027.html", ico: "🔮", label: "운세",
+      match: ["/zodiac-2027.html", "/tojeong-2027.html", "/tarot-today.html", "/synergy-2027.html", "/luck-2026.html", "/types.html"] },
+    { key: "cal", href: "/calendar-2027.html", ico: "📅", label: "캘린더", match: ["/calendar-2027.html"] },
+    { key: "g2048", href: "/game-2048.html", ico: "🧩", label: "2048", match: ["/game-2048.html"] },
+    { key: "defense", href: "/game-defense.html", ico: "🏰", label: "디펜스", match: ["/game-defense.html"] }
+  ];
+  var GAME_PATHS = ["/game-2048.html", "/game-defense.html"];
+  var INSTALL_KEY = "ln-install-dismissed";
+
+  var pwa = { deferredPrompt: null, bar: null, banner: null, modal: null };
+
+  function currentPath() {
+    var p = location.pathname || "/";
+    if (p.length > 1) { p = p.replace(/\/$/, ""); }
+    return p === "" ? "/" : p;
+  }
+
+  function isStandalone() {
+    try {
+      if (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) { return true; }
+      if (window.matchMedia && window.matchMedia("(display-mode: fullscreen)").matches) { return true; }
+    } catch (err) { /* 무시 */ }
+    return !!window.navigator.standalone;
+  }
+
+  function isGamePage() {
+    var p = currentPath();
+    for (var i = 0; i < GAME_PATHS.length; i++) {
+      if (p === GAME_PATHS[i]) { return true; }
+    }
+    return false;
+  }
+
+  function injectStyles() {
+    if (document.getElementById("ln-pwa-style")) { return; }
+    var css = [
+      ".ln-tabbar{position:fixed;left:0;right:0;bottom:0;z-index:66;display:none;align-items:stretch;",
+      "height:calc(58px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);",
+      "background:rgba(10,10,16,.93);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);",
+      "border-top:1px solid rgba(247,201,72,.16);box-shadow:0 -12px 30px rgba(0,0,0,.5);}",
+      ".ln-tabbar a{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;",
+      "justify-content:center;gap:3px;text-decoration:none;color:#8b8798;",
+      "font-size:11px;font-weight:800;letter-spacing:-.02em;line-height:1;padding:6px 2px;",
+      "-webkit-tap-highlight-color:transparent;transition:color .15s ease;}",
+      ".ln-tabbar a .ln-ico{font-size:19px;line-height:1;filter:grayscale(.6) opacity(.8);transition:filter .15s ease,transform .15s ease;}",
+      ".ln-tabbar a[aria-current=\"page\"]{color:#f7c948;}",
+      ".ln-tabbar a[aria-current=\"page\"] .ln-ico{filter:none;transform:translateY(-1px) scale(1.08);}",
+      ".ln-tabbar a:active .ln-ico{transform:scale(.94);}",
+      "@media (max-width:860px){",
+      ".ln-tabbar{display:flex;}",
+      "body.ln-has-tabbar{padding-bottom:calc(58px + env(safe-area-inset-bottom,0px));}",
+      "body.ln-has-tabbar #toast,body.ln-has-tabbar .toast{bottom:calc(72px + env(safe-area-inset-bottom,0px)) !important;}",
+      "}",
+      "body.ln-game-tabbar .ln-tabbar{height:calc(46px + env(safe-area-inset-bottom,0px));}",
+      "body.ln-game-tabbar .ln-tabbar a{font-size:9.5px;gap:1px;padding:3px 2px;}",
+      "body.ln-game-tabbar .ln-tabbar a .ln-ico{font-size:15px;}",
+      "@media (max-width:860px){body.ln-game-tabbar{padding-bottom:calc(46px + env(safe-area-inset-bottom,0px));}}",
+      ".ln-install{position:fixed;left:50%;bottom:calc(74px + env(safe-area-inset-bottom,0px));",
+      "transform:translate(-50%,14px);z-index:67;display:none;align-items:center;gap:10px;",
+      "width:min(94vw,420px);padding:10px 12px 10px 14px;border-radius:16px;",
+      "background:rgba(18,19,30,.96);border:1px solid rgba(247,201,72,.34);",
+      "box-shadow:0 14px 38px rgba(0,0,0,.6);opacity:0;transition:opacity .28s ease,transform .34s cubic-bezier(.22,.9,.28,1);}",
+      ".ln-install.show{display:flex;opacity:1;transform:translate(-50%,0);}",
+      ".ln-install .ic{font-size:20px;line-height:1;}",
+      ".ln-install .tx{flex:1 1 auto;min-width:0;text-align:left;}",
+      ".ln-install .tx b{display:block;font-size:13.5px;font-weight:900;color:#f6f5f2;letter-spacing:-.02em;}",
+      ".ln-install .tx span{display:block;margin-top:2px;font-size:11.5px;font-weight:700;color:#b9b6c2;}",
+      ".ln-install button{flex:0 0 auto;border:0;border-radius:11px;font-family:inherit;",
+      "font-size:12.5px;font-weight:900;padding:9px 13px;cursor:pointer;}",
+      ".ln-install .go{background:linear-gradient(135deg,#ffe9a8,#f7c948);color:#241a02;}",
+      ".ln-install .no{background:transparent;color:#8b8798;padding:9px 6px;font-weight:800;}",
+      "body.no-tabbar .ln-install{bottom:calc(18px + env(safe-area-inset-bottom,0px));}",
+      "@media (max-width:860px){body.ln-has-tabbar .ln-install{bottom:calc(70px + env(safe-area-inset-bottom,0px));}}",
+      ".ln-modal{position:fixed;inset:0;z-index:95;display:none;align-items:center;justify-content:center;",
+      "padding:22px;background:rgba(4,4,8,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);}",
+      ".ln-modal.show{display:flex;}",
+      ".ln-modal .box{width:min(94vw,380px);border-radius:20px;padding:22px 20px 18px;",
+      "background:linear-gradient(180deg,#15161f,#0c0d14);border:1px solid rgba(247,201,72,.3);",
+      "box-shadow:0 24px 60px rgba(0,0,0,.7);text-align:center;}",
+      ".ln-modal h3{margin:0 0 6px;font-size:17px;font-weight:900;color:#f6f5f2;letter-spacing:-.02em;}",
+      ".ln-modal .sub{margin:0 0 14px;font-size:12.5px;font-weight:700;color:#b9b6c2;line-height:1.5;}",
+      ".ln-modal ol{margin:0 0 16px;padding:0 0 0 2px;list-style:none;text-align:left;}",
+      ".ln-modal li{position:relative;padding:9px 0 9px 34px;font-size:13.5px;font-weight:700;",
+      "color:#e9e7f0;line-height:1.45;border-bottom:1px solid rgba(255,255,255,.07);}",
+      ".ln-modal li:last-child{border-bottom:0;}",
+      ".ln-modal li b{position:absolute;left:0;top:9px;width:22px;height:22px;border-radius:50%;",
+      "display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:900;",
+      "background:linear-gradient(135deg,#ffe9a8,#f7c948);color:#241a02;}",
+      ".ln-modal .close{display:block;width:100%;border:0;border-radius:12px;padding:12px;",
+      "background:rgba(255,255,255,.07);color:#f6f5f2;font-family:inherit;font-size:14px;font-weight:900;cursor:pointer;}",
+      ".ln-modal .close:hover{background:rgba(247,201,72,.16);}"
+    ].join("");
+    var st = document.createElement("style");
+    st.id = "ln-pwa-style";
+    st.appendChild(document.createTextNode(css));
+    (document.head || document.documentElement).appendChild(st);
+  }
+
+  function buildTabBar() {
+    if (document.querySelector && document.querySelector(".ln-tabbar")) { return document.querySelector(".ln-tabbar"); }
+    var bar = document.createElement("nav");
+    bar.className = "ln-tabbar";
+    bar.setAttribute("aria-label", "앱 하단 메뉴");
+    var here = currentPath();
+    for (var i = 0; i < TAB_ITEMS.length; i++) {
+      var it = TAB_ITEMS[i];
+      var a = document.createElement("a");
+      a.href = it.href;
+      var active = false;
+      for (var m = 0; m < it.match.length; m++) {
+        if (here === it.match[m]) { active = true; }
+      }
+      if (active) { a.setAttribute("aria-current", "page"); }
+      var ico = document.createElement("span");
+      ico.className = "ln-ico";
+      ico.textContent = it.ico;
+      ico.setAttribute("aria-hidden", "true");
+      var lb = document.createElement("span");
+      lb.className = "ln-lbl";
+      lb.textContent = it.label;
+      a.appendChild(ico);
+      a.appendChild(lb);
+      bar.appendChild(a);
+    }
+    document.body.appendChild(bar);
+    document.body.classList.add("ln-has-tabbar");
+    if (isGamePage()) { document.body.classList.add("ln-game-tabbar"); }
+    return bar;
+  }
+
+  function guideSteps() {
+    var ua = navigator.userAgent || "";
+    var isIOS = /iPad|iPhone|iPod/.test(ua) || (ua.indexOf("Macintosh") > -1 && "ontouchend" in window);
+    var isSamsung = /SamsungBrowser/i.test(ua);
+    var isFirefox = /Firefox|FxiOS/i.test(ua);
+    if (isIOS) {
+      return {
+        title: "아이폰 · 아이패드에 설치하기",
+        sub: "Safari(사파리)에서 열었다면 아래 순서대로 홈 화면에 추가할 수 있어요.",
+        steps: ["하단 가운데 <b>공유</b> 버튼(□↑)을 눌러요", "목록을 내려 <b>‘홈 화면에 추가’</b>를 선택해요", "오른쪽 위 <b>‘추가’</b>를 누르면 끝!"]
+      };
+    }
+    if (isSamsung) {
+      return {
+        title: "삼성 인터넷에 설치하기",
+        sub: "삼성 인터넷은 아래 메뉴에서 홈 화면에 추가할 수 있어요.",
+        steps: ["오른쪽 아래 <b>≡ 메뉴</b>를 눌러요", "<b>‘홈 화면에 추가’</b>를 선택해요", "<b>‘추가’</b>를 누르면 럭노트 앱이 생겨요"]
+      };
+    }
+    if (isFirefox) {
+      return {
+        title: "파이어폭스에 설치하기",
+        sub: "파이어폭스는 브라우저 메뉴에서 추가할 수 있어요.",
+        steps: ["오른쪽 위 <b>⋮ 메뉴</b>를 눌러요", "<b>‘홈 화면에 추가’</b> 또는 <b>‘앱 설치’</b>를 선택해요", "<b>‘추가’</b>를 누르면 끝!"]
+      };
+    }
+    return {
+      title: "럭노트 앱으로 설치하기",
+      sub: "브라우저 메뉴에서 홈 화면에 추가하면 앱처럼 전체화면으로 열려요.",
+      steps: ["주소창 오른쪽 <b>⋮ 메뉴</b>를 눌러요", "<b>‘앱 설치’</b> 또는 <b>‘홈 화면에 추가’</b>를 선택해요", "<b>‘설치’</b>를 누르면 끝!"]
+    };
+  }
+
+  function showGuide() {
+    var steps = guideSteps();
+    if (!pwa.modal) {
+      var modal = document.createElement("div");
+      modal.className = "ln-modal";
+      modal.setAttribute("role", "dialog");
+      modal.setAttribute("aria-modal", "true");
+      modal.innerHTML = '<div class="box"><h3></h3><p class="sub"></p><ol></ol>' +
+        '<button class="close" type="button">확인했어요</button></div>';
+      modal.addEventListener("click", function (e) {
+        if (e.target === modal || (e.target.className || "").indexOf("close") > -1) {
+          modal.classList.remove("show");
+        }
+      });
+      document.body.appendChild(modal);
+      pwa.modal = modal;
+    }
+    var md = pwa.modal;
+    md.querySelector("h3").textContent = steps.title;
+    md.querySelector(".sub").textContent = steps.sub;
+    var ol = md.querySelector("ol");
+    ol.innerHTML = "";
+    for (var i = 0; i < steps.steps.length; i++) {
+      var li = document.createElement("li");
+      li.innerHTML = '<b>' + (i + 1) + "</b>" + steps.steps[i];
+      ol.appendChild(li);
+    }
+    md.classList.add("show");
+  }
+
+  function dismissInstall() {
+    try { localStorage.setItem(INSTALL_KEY, "1"); } catch (err) { /* 무시 */ }
+    if (pwa.banner) { pwa.banner.classList.remove("show"); }
+  }
+
+  function showBanner() {
+    if (!pwa.banner || isStandalone()) { return; }
+    try { if (localStorage.getItem(INSTALL_KEY) === "1") { return; } } catch (err) { /* 무시 */ }
+    pwa.banner.classList.add("show");
+  }
+
+  function buildBanner() {
+    var el = document.createElement("div");
+    el.className = "ln-install";
+    el.setAttribute("role", "region");
+    el.setAttribute("aria-label", "럭노트 앱 설치 안내");
+    el.innerHTML = '<span class="ic" aria-hidden="true">🍀</span>' +
+      '<div class="tx"><b>럭노트를 앱처럼 설치</b><span>홈 화면에 두고 전체화면으로 열어요</span></div>' +
+      '<button class="go" type="button">설치</button>' +
+      '<button class="no" type="button" aria-label="설치 안내 닫기">✕</button>';
+    el.querySelector(".go").addEventListener("click", function () {
+      if (pwa.deferredPrompt) {
+        var promptEvent = pwa.deferredPrompt;
+        pwa.deferredPrompt = null;
+        try { promptEvent.prompt(); } catch (err) { /* 무시 */ }
+        promptEvent.userChoice.then(function (choice) {
+          if (choice && choice.outcome === "accepted") {
+            if (pwa.banner) { pwa.banner.classList.remove("show"); }
+          } else {
+            dismissInstall();
+          }
+        }).catch(function () { dismissInstall(); });
+        return;
+      }
+      showGuide();
+    });
+    el.querySelector(".no").addEventListener("click", dismissInstall);
+    document.body.appendChild(el);
+    pwa.banner = el;
+  }
+
+  function initPwa() {
+    if (!document.body) { return; }
+    injectStyles();
+    if (!isStandalone()) {
+      buildTabBar();
+    } else {
+      document.body.classList.add("no-tabbar");
+    }
+    buildBanner();
+
+    window.addEventListener("beforeinstallprompt", function (e) {
+      e.preventDefault();
+      pwa.deferredPrompt = e;
+      setTimeout(showBanner, 1200);
+    });
+    window.addEventListener("appinstalled", function () {
+      pwa.deferredPrompt = null;
+      if (pwa.banner) { pwa.banner.classList.remove("show"); }
+      try { localStorage.setItem(INSTALL_KEY, "1"); } catch (err) { /* 무시 */ }
+      toast("럭노트 앱을 설치했어요 🍀");
+    });
+
+    // beforeinstallprompt가 없는 환경(Safari·삼성인터넷 등)은 잠시 뒤 안내 배너를 조용히 띄운다.
+    setTimeout(function () {
+      if (!pwa.deferredPrompt) { showBanner(); }
+    }, 4200);
+
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(function () { /* 조용히 무시 */ });
+      });
+      navigator.serviceWorker.addEventListener("controllerchange", function () {
+        if (pwa.reloaded) { return; }
+        pwa.reloaded = true;
+      });
+    }
+  }
+
   function boot() {
     alignNav();
     initShareCta();
     initSaveCard();
+    initPwa();
     if (window.addEventListener) {
       window.addEventListener("load", alignNav);
     }
@@ -463,5 +741,8 @@
   }
 
   /* 테스트용 노출 */
-  window.SiteV2 = { drawCard: drawCard, pageLayout: pageLayout, clip: clip, toast: toast, deliver: deliver };
+  window.SiteV2 = {
+    drawCard: drawCard, pageLayout: pageLayout, clip: clip, toast: toast, deliver: deliver,
+    pwa: pwa, isStandalone: isStandalone, showGuide: showGuide, isGamePage: isGamePage
+  };
 })();

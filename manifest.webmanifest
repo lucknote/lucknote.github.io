@@ -1,0 +1,52 @@
+{
+  "id": "/",
+  "name": "럭노트 · LuckNote 2027",
+  "short_name": "럭노트",
+  "description": "2027 부자 DNA 테스트, 띠별 신년운세, 토정비결, 금전운 타로, 재물 캘린더와 부자 2048·타워 디펜스까지 한 번에 즐기는 행운 놀이터.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "background_color": "#0a0a10",
+  "theme_color": "#0b0b12",
+  "categories": ["lifestyle", "entertainment", "games"],
+  "icons": [
+    {
+      "src": "/assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "부자 2048",
+      "short_name": "2048",
+      "description": "동전 하나로 건물주까지, 자산 합치기 퍼즐",
+      "url": "/game-2048.html",
+      "icons": [{ "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "타워 디펜스",
+      "short_name": "디펜스",
+      "description": "성문 수호대, 15웨이브 전략 디펜스",
+      "url": "/game-defense.html",
+      "icons": [{ "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "2027 재물 캘린더",
+      "short_name": "캘린더",
+      "description": "날짜별 재물운과 손절일 체크",
+      "url": "/calendar-2027.html",
+      "icons": [{ "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}
