@@ -38,7 +38,7 @@
     --sub:#b9b6c2;
     --mute:#8b8798;
     --pagew:600px;
-    --gamew:640px;
+    --gamew:600px;
     --neon:#5ee6ff;
     --violet:#a78bfa;
     --danger:#ff5d6c;
@@ -329,20 +329,17 @@
   .bp-btn:hover{ border-color:rgba(247,201,72,.55); background:rgba(247,201,72,.12); }
   .bp-btn[disabled]{ opacity:.42; }
 
-  /* 선택된 포탑 패널 */
+  /* 선택된 포탑 패널 (포탑 바 자리를 대체) */
   .towerpanel{
-    position:absolute; left:7px; right:7px; bottom:7px; z-index:6;
     display:none;
-    padding:8px 9px;
-    border-radius:12px;
-    background:rgba(7,9,16,.94);
-    border:1px solid rgba(247,201,72,.32);
-    box-shadow:0 10px 26px rgba(0,0,0,.6);
-    -webkit-backdrop-filter:blur(10px);
-    backdrop-filter:blur(10px);
+    padding:9px 11px;
+    min-height:70px;
+    border-radius:13px;
+    background:linear-gradient(180deg,rgba(247,201,72,.13),rgba(255,255,255,.03));
+    border:1px solid rgba(247,201,72,.42);
+    box-shadow:inset 0 0 26px rgba(247,201,72,.07);
   }
-  .towerpanel.show{ display:block; }
-  .tp-row{ display:flex; align-items:center; gap:8px; }
+  .tp-row{ display:flex; align-items:center; gap:7px; }
   .tp-name{
     flex:1 1 auto; min-width:0;
     font-size:13.5px; font-weight:900; letter-spacing:-.02em;
@@ -420,7 +417,11 @@
     margin-top:7px;
   }
 
-  /* ---- 포탑 바 ---- */
+  /* ---- 하단 바 (포탑 선택 ↔ 포탑 정보) ---- */
+  .bottombar{ position:relative; min-height:70px; }
+  .bottombar.sel .towerbar{ display:none; }
+  .bottombar.sel .towerpanel{ display:block; }
+
   .towerbar{
     display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px;
   }
@@ -661,6 +662,17 @@
 
       <div class="buildpop" id="buildpop"></div>
 
+      <div class="overlay" id="pauseov">
+        <div class="ov-in">
+          <h2>⏸ <span>일시정지</span></h2>
+          <p>잠시 숨을 고르세요.</p>
+          <button class="ov-btn" id="btn-resume" type="button">계속하기 ▶</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="bottombar" id="bottombar">
+      <div class="towerbar" id="towerbar"></div>
       <div class="towerpanel" id="towerpanel">
         <div class="tp-row">
           <div style="min-width:0;flex:1 1 auto;">
@@ -671,17 +683,7 @@
           <button class="tp-btn sell" id="tp-sell" type="button">판매</button>
         </div>
       </div>
-
-      <div class="overlay" id="pauseov">
-        <div class="ov-in">
-          <h2>⏸ <span>일시정지</span></h2>
-          <p>잠시 숨을 고르세요.</p>
-          <button class="ov-btn" id="btn-resume" type="button">계속하기 ▶</button>
-        </div>
-      </div>
     </div>
-
-    <div class="towerbar" id="towerbar"></div>
     <p class="hint" id="hint">포탑을 고르고 <b>빈 땅</b>을 탭하세요</p>
   </section>
 
@@ -1299,74 +1301,109 @@ function drawPortal(){
 function drawGate(){
   var p = PATH[PATH.length-1];
   var gy = p.y*S;
-  var wl = W - S*0.98;          /* 벽 시작 x */
-  var top = Math.max(S*0.12, gy - shotSafe()*S);
-  var bot = Math.min(H - S*0.06, gy + shotSafe()*S);
-
-  function shotSafe(){ return 1.42; }
+  var ww = S*0.98;
+  var wl = W - ww;
+  var halfH = S*1.34;
+  var top = gy - halfH;
+  var bot = gy + halfH;
 
   ctx.save();
+
+  /* 외곽 그림자 */
+  var shg = ctx.createLinearGradient(wl - S*0.45, 0, W, 0);
+  shg.addColorStop(0, 'rgba(0,0,0,0)');
+  shg.addColorStop(1, 'rgba(0,0,0,0.62)');
+  ctx.fillStyle = shg;
+  ctx.fillRect(wl - S*0.45, top, ww + S*0.45, halfH*2);
+
   /* 벽 본체 */
   var wg = ctx.createLinearGradient(wl, 0, W, 0);
-  wg.addColorStop(0, '#2a2438');
-  wg.addColorStop(0.35,'#1b1728');
-  wg.addColorStop(1, '#120f1c');
+  wg.addColorStop(0, '#3d3657');
+  wg.addColorStop(0.45, '#2a2340');
+  wg.addColorStop(1, '#171326');
   ctx.fillStyle = wg;
-  ctx.fillRect(wl, top, W-wl, bot-top);
+  ctx.fillRect(wl, top, ww, bot - top);
 
-  /* 불록 라인 */
-  ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+  /* 돌 홈 */
   ctx.lineWidth = 1;
-  for(var ry = top+S*0.28; ry < bot; ry += S*0.28){
+  ctx.strokeStyle = 'rgba(255,255,255,0.075)';
+  for(var ry = top + S*0.30; ry < bot; ry += S*0.30){
     ctx.beginPath(); ctx.moveTo(wl, ry); ctx.lineTo(W, ry); ctx.stroke();
   }
-  for(var rx = wl+S*0.34; rx < W; rx += S*0.34){
+  ctx.strokeStyle = 'rgba(0,0,0,0.30)';
+  for(var rx = wl + S*0.33; rx < W; rx += S*0.33){
     ctx.beginPath(); ctx.moveTo(rx, top); ctx.lineTo(rx, bot); ctx.stroke();
   }
 
   /* 상단 성가퀴 */
-  var cw = (W-wl)/5;
-  for(var ci=0; ci<5; ci++){
-    ctx.fillStyle = '#2a2438';
-    ctx.fillRect(wl + ci*cw + cw*0.12, top - S*0.22, cw*0.62, S*0.24);
+  var cw = ww/3;
+  for(var ci=0; ci<3; ci++){
+    var mx = wl + ci*cw + cw*0.10;
+    ctx.fillStyle = '#453d63';
+    ctx.fillRect(mx, top - S*0.27, cw*0.66, S*0.29);
+    ctx.fillStyle = 'rgba(247,201,72,0.34)';
+    ctx.fillRect(mx, top - S*0.27, cw*0.66, Math.max(1.2, S*0.024));
   }
 
+  /* 성벽 상단 금장식 */
+  ctx.fillStyle = 'rgba(247,201,72,0.42)';
+  ctx.fillRect(wl, top - 1, ww, Math.max(1.3, S*0.028));
+
   /* 성문 아치 */
-  var aw = S*0.66, ah = S*1.16;
-  var ax = W - S*0.52 - aw/2, ay = gy - ah/2;
+  var aw = S*0.74, ah = S*1.34;
+  var ax = W - S*0.50 - aw/2;
+  var ay = gy - ah/2;
   ctx.beginPath();
-  ctx.moveTo(ax, ay+ah);
-  ctx.lineTo(ax, ay+aw*0.5);
-  ctx.quadraticCurveTo(ax+aw/2, ay - aw*0.18, ax+aw, ay+aw*0.5);
-  ctx.lineTo(ax+aw, ay+ah);
+  ctx.moveTo(ax, ay + ah);
+  ctx.lineTo(ax, ay + aw*0.54);
+  ctx.quadraticCurveTo(ax + aw/2, ay - aw*0.26, ax + aw, ay + aw*0.54);
+  ctx.lineTo(ax + aw, ay + ah);
   ctx.closePath();
-  var ag = ctx.createLinearGradient(0, ay, 0, ay+ah);
-  ag.addColorStop(0, '#100c18');
-  ag.addColorStop(1, '#05040a');
+  var ag = ctx.createLinearGradient(0, ay, 0, ay + ah);
+  ag.addColorStop(0, '#0b0812');
+  ag.addColorStop(0.62, '#150e22');
+  ag.addColorStop(1, 'rgba(255,164,64,0.42)');
   ctx.fillStyle = ag; ctx.fill();
-  ctx.strokeStyle = 'rgba(247,201,72,0.55)';
-  ctx.lineWidth = Math.max(1.4, S*0.035);
+  ctx.strokeStyle = 'rgba(247,201,72,0.80)';
+  ctx.lineWidth = Math.max(1.6, S*0.040);
   ctx.stroke();
 
-  /* 문 양쪽 황금장식 */
-  ctx.strokeStyle = 'rgba(247,201,72,0.35)';
+  /* 문 양쪽 기둥 */
+  ctx.strokeStyle = 'rgba(247,201,72,0.42)';
   ctx.lineWidth = Math.max(1, S*0.022);
   ctx.beginPath();
-  ctx.arc(W - S*0.52, ay + aw*0.5, aw*0.5 + S*0.07, Math.PI*0.15, Math.PI*0.85);
+  ctx.moveTo(ax - S*0.07, ay + ah*0.56); ctx.lineTo(ax - S*0.07, ay + ah);
+  ctx.moveTo(ax + aw + S*0.07, ay + ah*0.56); ctx.lineTo(ax + aw + S*0.07, ay + ah);
+  ctx.stroke();
+
+  /* 방패 문장 */
+  var sx2 = W - S*0.50, sy2 = gy - S*1.06;
+  ctx.beginPath();
+  ctx.moveTo(sx2, sy2 - S*0.16);
+  ctx.lineTo(sx2 + S*0.16, sy2 - S*0.09);
+  ctx.lineTo(sx2 + S*0.12, sy2 + S*0.10);
+  ctx.lineTo(sx2, sy2 + S*0.19);
+  ctx.lineTo(sx2 - S*0.12, sy2 + S*0.10);
+  ctx.lineTo(sx2 - S*0.16, sy2 - S*0.09);
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(247,201,72,0.16)';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(247,201,72,0.72)';
+  ctx.lineWidth = Math.max(1, S*0.024);
   ctx.stroke();
 
   /* 토치 */
-  var flick = 0.7 + 0.3*Math.sin(G.time*9.3) + 0.12*Math.sin(G.time*21.7);
-  [gy - S*0.92, gy + S*0.92].forEach(function(ty, i){
-    var tx = W - S*0.86;
-    var tg = ctx.createRadialGradient(tx, ty, 0, tx, ty, S*0.34*flick);
-    tg.addColorStop(0, 'rgba(255,230,150,0.85)');
-    tg.addColorStop(0.4,'rgba(255,150,60,0.35)');
+  var flick = 0.72 + 0.28*Math.sin(G.time*9.3) + 0.10*Math.sin(G.time*21.7);
+  [gy - S*0.92, gy + S*0.92].forEach(function(ty){
+    var tx = wl + S*0.14;
+    var tg = ctx.createRadialGradient(tx, ty, 0, tx, ty, S*0.42*flick);
+    tg.addColorStop(0, 'rgba(255,236,170,0.92)');
+    tg.addColorStop(0.35, 'rgba(255,152,64,0.42)');
     tg.addColorStop(1, 'rgba(255,120,40,0)');
     ctx.fillStyle = tg;
-    ctx.beginPath(); ctx.arc(tx, ty, S*0.34*flick, 0, Math.PI*2); ctx.fill();
-    ctx.fillStyle = 'rgba(255,240,190,0.95)';
-    ctx.beginPath(); ctx.arc(tx, ty, S*0.045, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(tx, ty, S*0.42*flick, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = 'rgba(255,244,200,0.95)';
+    ctx.beginPath(); ctx.arc(tx, ty, S*0.042, 0, Math.PI*2); ctx.fill();
   });
   ctx.restore();
 }
@@ -2552,10 +2589,10 @@ function selectTower(t){
 }
 
 function refreshTowerPanel(){
-  var panel = $('towerpanel');
+  var wrap = $('bottombar');
   var t = G.selected;
   if(!t){
-    panel.classList.remove('show');
+    if(wrap) wrap.classList.remove('sel');
     return;
   }
   var d = TOWERS[t.type], st = towerStats(t);
@@ -2575,7 +2612,7 @@ function refreshTowerPanel(){
     up.disabled = G.gold < uc;
   }
   sell.textContent = '판매 ' + towerValue(t) + '💰';
-  panel.classList.add('show');
+  if(wrap) wrap.classList.add('sel');
 }
 
 function upgradeSelected(){
@@ -3019,6 +3056,17 @@ function loop(now){
 function init(){
   buildTowerBar();
   wire();
+
+  /* 검수용 디버그 훅 (#debug 로 열었을 때만) */
+  if(location.hash.indexOf('debug') >= 0){
+    window.__TD = {
+      G: G, TOWERS: TOWERS,
+      over: gameOver, win: victory, next: callNextWave,
+      gold: function(n){ G.gold += n; updateHUD(); },
+      wave: function(n){ G.wave = n; updateHUD(); },
+      endNow: function(w){ G.wave = w || G.wave; gameOver(); }
+    };
+  }
   Sound.setMuted(Store.get('muted','0') === '1');
   $('btn-mute').textContent = Sound.isMuted() ? '🔇' : '🔊';
   resize();
