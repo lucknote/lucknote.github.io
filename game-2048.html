@@ -1600,11 +1600,15 @@
     if (navigator.share) {
       navigator.share({ title: "부자 2048 퍼즐", text: text }).catch(function (err) {
         if (err && err.name === "AbortError") { return; }
-        copyText(text, "점수와 링크를 복사했어요 🔗");
+        copyScore();
       });
     } else {
-      copyText(text, "점수와 링크를 복사했어요 🔗");
+      copyScore();
     }
+  }
+
+  function copyScore() {
+    copyText(shareText(), "점수와 링크를 복사했어요 🔗");
   }
 
   /* ==================================================================
@@ -1697,7 +1701,7 @@
     if (fn) { fn(); } else { closeModal(); }
   });
   modalSave.addEventListener("click", saveRecord);
-  modalCopy.addEventListener("click", function () { shareResult(); });
+  modalCopy.addEventListener("click", copyScore);
   $("modal-bg").addEventListener("click", function () {
     if (!modalCancel.hidden || primaryAction) { closeModal(); }
   });
