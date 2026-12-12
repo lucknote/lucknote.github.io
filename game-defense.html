@@ -3064,7 +3064,16 @@ function init(){
       over: gameOver, win: victory, next: callNextWave,
       gold: function(n){ G.gold += n; updateHUD(); },
       wave: function(n){ G.wave = n; updateHUD(); },
-      endNow: function(w){ G.wave = w || G.wave; gameOver(); }
+      endNow: function(w){ G.wave = w || G.wave; gameOver(); },
+      place: function(t, cx, cy){ return placeAt(t, cx, cy); },
+      up: function(){ upgradeSelected(); },
+      sell: function(){ sellSelected(); },
+      sel: function(i){ G.selected = G.towers[i] || null; refreshTowerPanel(); },
+      stats: function(){
+        return { phase:G.phase, wave:G.wave, gold:G.gold, life:G.life, score:G.score,
+                 kills:G.kills, towers:G.towers.length, enemies:G.enemies.length,
+                 paused:G.paused, speed:G.speed, errors:(window.__TD_ERRORS||[]).length };
+      }
     };
   }
   Sound.setMuted(Store.get('muted','0') === '1');
