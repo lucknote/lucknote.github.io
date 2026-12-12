@@ -325,7 +325,11 @@
     line-height:1.15; white-space:nowrap;
     transition:border-color .13s ease, background .13s ease;
   }
-  .bp-btn .ic{ font-size:15px; line-height:1; }
+  .bp-btn .ic{
+    width:22px; height:22px; flex:0 0 auto;
+    display:inline-flex; align-items:center; justify-content:center;
+    border-radius:7px; font-size:13px; line-height:1;
+  }
   .bp-btn .c{ color:var(--gold); font-size:11.5px; }
   .bp-btn:hover{ border-color:rgba(247,201,72,.55); background:rgba(247,201,72,.12); }
   .bp-btn[disabled]{ opacity:.42; }
@@ -439,7 +443,13 @@
     transition:border-color .14s ease, background .14s ease, transform .1s ease, box-shadow .14s ease;
     min-height:66px;
   }
-  .tcard .ic{ font-size:19px; line-height:1; }
+  .tcard .ic{
+    width:30px; height:30px; flex:0 0 auto;
+    display:inline-flex; align-items:center; justify-content:center;
+    border-radius:9px; font-size:17px; line-height:1; margin-bottom:1px;
+    background:rgba(255,255,255,.06);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);
+  }
   .tcard .nm{ font-size:11px; font-weight:900; letter-spacing:-.03em; line-height:1.3; }
   .tcard .cost{
     font-size:11px; font-weight:900; color:var(--gold);
@@ -2499,7 +2509,8 @@ function buildTowerBar(){
     b.className = 'tcard';
     b.dataset.type = key;
     b.innerHTML = '<span class="key">' + (idx+1) + '</span>' +
-      '<span class="ic">' + d.icon + '</span>' +
+      '<span class="ic" style="background:' + hexA(d.color, 0.16) +
+        ';box-shadow:inset 0 0 0 1px ' + hexA(d.color, 0.38) + '">' + d.icon + '</span>' +
       '<span class="nm">' + d.short + '</span>' +
       '<span class="cost">' + d.cost + '💰</span>';
     b.title = d.name + ' — ' + d.desc;
@@ -2675,7 +2686,9 @@ function openBuildPop(cx, cy){
     var b = document.createElement('button');
     b.type = 'button';
     b.className = 'bp-btn';
-    b.innerHTML = '<span class="ic">' + d.icon + '</span>' + d.short + ' <span class="c">' + d.cost + '</span>';
+    b.innerHTML = '<span class="ic" style="background:' + hexA(d.color, 0.18) +
+      ';box-shadow:inset 0 0 0 1px ' + hexA(d.color, 0.4) + '">' + d.icon + '</span>' +
+      d.short + ' <span class="c">' + d.cost + '</span>';
     if(G.gold < d.cost) b.disabled = true;
     b.addEventListener('mouseenter', function(){
       G.previewType = key; G.previewCell = { cx:cx, cy:cy };
