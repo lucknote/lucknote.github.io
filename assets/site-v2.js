@@ -535,7 +535,7 @@
       ".ln-modal li{position:relative;padding:9px 0 9px 34px;font-size:13.5px;font-weight:700;",
       "color:#e9e7f0;line-height:1.45;border-bottom:1px solid rgba(255,255,255,.07);}",
       ".ln-modal li:last-child{border-bottom:0;}",
-      ".ln-modal li b{position:absolute;left:0;top:9px;width:22px;height:22px;border-radius:50%;",
+      ".ln-modal li .n{position:absolute;left:0;top:9px;width:22px;height:22px;border-radius:50%;",
       "display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:900;",
       "background:linear-gradient(135deg,#ffe9a8,#f7c948);color:#241a02;}",
       ".ln-modal .close{display:block;width:100%;border:0;border-radius:12px;padding:12px;",
@@ -637,7 +637,7 @@
     ol.innerHTML = "";
     for (var i = 0; i < steps.steps.length; i++) {
       var li = document.createElement("li");
-      li.innerHTML = '<b>' + (i + 1) + "</b>" + steps.steps[i];
+      li.innerHTML = '<span class="n">' + (i + 1) + "</span>" + steps.steps[i];
       ol.appendChild(li);
     }
     md.classList.add("show");
@@ -697,7 +697,7 @@
     window.addEventListener("beforeinstallprompt", function (e) {
       e.preventDefault();
       pwa.deferredPrompt = e;
-      setTimeout(showBanner, 1200);
+      setTimeout(showBanner, isGamePage() ? 3600 : 1200);
     });
     window.addEventListener("appinstalled", function () {
       pwa.deferredPrompt = null;
@@ -708,7 +708,9 @@
 
     // beforeinstallprompt가 없는 환경(Safari·삼성인터넷 등)은 잠시 뒤 안내 배너를 조용히 띄운다.
     setTimeout(function () {
-      if (!pwa.deferredPrompt) { showBanner(); }
+      if (pwa.deferredPrompt) { return; }
+      if (isGamePage()) { return; }  // 게임 중에는 화면을 가리지 않도록 안내 배너를 자동으로 띄우지 않는다
+      showBanner();
     }, 4200);
 
     if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
