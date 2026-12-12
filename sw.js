@@ -2,7 +2,7 @@
  * 정적 핵심 파일은 프리캐시하고, 요청은 Network-First로 처리한다.
  * (최신 배포가 항상 우선, 네트워크가 없으면 캐시로 폴백)
  */
-const VERSION = "lucknote-v2-2026-12-13";
+const VERSION = "lucknote-v3-2026-12-13";
 const STATIC_CACHE = `ln-static-${VERSION}`;
 const RUNTIME_CACHE = `ln-runtime-${VERSION}`;
 

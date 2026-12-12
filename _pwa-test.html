@@ -12,29 +12,26 @@
  figcaption{font-size:11px;color:#9aa;padding:2px 0}
  iframe{width:390px;height:844px;border:1px solid #333;border-radius:10px;background:#000}
 </style></head><body>
-<div id="log"><h1>PWA harness — 390×844 mobile frames (temp)</h1><div id="out">waiting…</div></div>
+<div id="log"><h1>PWA harness — real pages in 390×844 frames (temp)</h1><div id="out">waiting…</div></div>
 <div id="frames">
- <figure><figcaption>index.html</figcaption><iframe id="f1" src="/_pwa-test-index.html"></iframe></figure>
- <figure><figcaption>game-2048.html</figcaption><iframe id="f2" src="/_pwa-test-2048.html"></iframe></figure>
- <figure><figcaption>game-defense.html</figcaption><iframe id="f3" src="/_pwa-test-defense.html"></iframe></figure>
+ <figure><figcaption>index.html</figcaption><iframe id="f1" src="/index.html"></iframe></figure>
+ <figure><figcaption>game-2048.html</figcaption><iframe id="f2" src="/game-2048.html"></iframe></figure>
+ <figure><figcaption>game-defense.html</figcaption><iframe id="f3" src="/game-defense.html"></iframe></figure>
 </div>
 <script>
- var data={};
- function render(){
-   var rows=['<table><tr><th>page</th><th>w×h</th><th>tabbar</th><th>active</th><th>bodyPad</th><th>banner</th><th>sw</th><th>manifest</th><th>scrollW</th><th>errors</th></tr>'];
-   Object.keys(data).sort().forEach(function(p){
-     var d=data[p]||{}, st=d.state||{}, errs=d.errs||[];
-     rows.push('<tr><td>'+p+'</td><td>'+(st.w||'')+'×'+(st.h||'')+'</td><td>'+st.tabbar+' ('+(st.tabbarH||0)+'px)</td><td>'+st.active+'</td><td>'+st.bodyPad+'</td><td>'+st.banner+'</td><td>'+(st.sw||'')+'</td><td>'+(st.manifest?'yes':'NO')+'</td><td>'+st.scrollW+'</td><td class="'+(errs.length?'bad':'ok')+'">'+(errs.length?errs.join('<br>'):'0')+'</td></tr>');
-   });
-   rows.push('</table>');
-   document.getElementById('out').innerHTML=rows.join('');
- }
- window.addEventListener('message', function(e){
-   var d=e.data||{}; if(!d.ln) return;
-   var rec=data[d.page]=data[d.page]||{errs:[]};
-   if(d.ln==='err'){ rec.errs.push(d.msg); }
-   if(d.ln==='state'){ rec.state=Object.assign(rec.state||{}, d); }
-   render();
- });
+function collect(){
+  var rows=['<table><tr><th>page</th><th>w×h</th><th>body class</th><th>tabbar</th><th>active</th><th>bodyPad</th><th>banner</th><th>SW</th><th>scrollW</th><th>bad res</th><th>errs</th></tr>'];
+  document.querySelectorAll('iframe').forEach(function(f){
+    var d, w=f.contentWindow;
+    try{ d=f.contentDocument; }catch(e){ return; }
+    if(!d || !d.body) return;
+    var tb=d.querySelector('.ln-tabbar'), bn=d.querySelector('.ln-install');
+    var bad=(w.performance?w.performance.getEntriesByType('resource').filter(function(r){return r.responseStatus>=400;}).map(function(r){return r.name.replace(w.location.origin,'')+'('+r.responseStatus+')';}):[]);
+    rows.push('<tr><td>'+(f.getAttribute('src'))+'</td><td>'+w.innerWidth+'×'+w.innerHeight+'</td><td>'+d.body.className+'</td><td>'+(tb?getComputedStyle(tb).display+' '+Math.round(tb.getBoundingClientRect().height)+'px':'-')+'</td><td>'+(tb?[].slice.call(tb.querySelectorAll('a[aria-current]')).map(function(a){return a.textContent;}).join(','):'')+'</td><td>'+getComputedStyle(d.body).paddingBottom+'</td><td>'+(bn?bn.className:'-')+'</td><td>'+(w.navigator.serviceWorker&&w.navigator.serviceWorker.controller?'controlled':'none')+'</td><td>'+d.documentElement.scrollWidth+'</td><td class="'+(bad.length?'bad':'ok')+'">'+(bad.length?bad.join(', '):'0')+'</td><td class="ok" id="err-'+f.id+'">0</td></tr>');
+  });
+  rows.push('</table>');
+  document.getElementById('out').innerHTML=rows.join('');
+}
+var t=setInterval(collect, 1500);
 </script>
 </body></html>

@@ -684,6 +684,22 @@
     pwa.banner = el;
   }
 
+  function scheduleBanner(delay) {
+    if (pwa.bannerScheduled) { return; }
+    pwa.bannerScheduled = true;
+    if (isGamePage()) {
+      // 게임 화면은 가리지 않는다: 조작 없이 한참 머무른 경우에만, 늦게 한 번 띄운다.
+      var interacted = false;
+      var mark = function () { interacted = true; };
+      document.addEventListener("pointerdown", mark, true);
+      document.addEventListener("keydown", mark, true);
+      document.addEventListener("touchstart", mark, true);
+      setTimeout(function () { if (!interacted) { showBanner(); } }, 14000);
+      return;
+    }
+    setTimeout(showBanner, delay || 4200);
+  }
+
   function initPwa() {
     if (!document.body) { return; }
     injectStyles();
@@ -697,7 +713,7 @@
     window.addEventListener("beforeinstallprompt", function (e) {
       e.preventDefault();
       pwa.deferredPrompt = e;
-      setTimeout(showBanner, isGamePage() ? 3600 : 1200);
+      scheduleBanner(1200);
     });
     window.addEventListener("appinstalled", function () {
       pwa.deferredPrompt = null;
@@ -706,12 +722,8 @@
       toast("럭노트 앱을 설치했어요 🍀");
     });
 
-    // beforeinstallprompt가 없는 환경(Safari·삼성인터넷 등)은 잠시 뒤 안내 배너를 조용히 띄운다.
-    setTimeout(function () {
-      if (pwa.deferredPrompt) { return; }
-      if (isGamePage()) { return; }  // 게임 중에는 화면을 가리지 않도록 안내 배너를 자동으로 띄우지 않는다
-      showBanner();
-    }, 4200);
+    // beforeinstallprompt가 없는 환경(Safari·삼성인터넷 등)도 잠시 뒤 안내 배너를 조용히 띄운다.
+    scheduleBanner(4200);
 
     if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
       window.addEventListener("load", function () {
