@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>PWA test harness</title>
+<style>
+ body{margin:0;background:#111318;color:#eee;font:13px/1.5 system-ui,sans-serif}
+ #log{padding:10px 14px;border-bottom:1px solid #333}
+ #log h1{font-size:14px;margin:0 0 6px}
+ #log table{border-collapse:collapse;width:100%;font-size:11.5px}
+ #log td,#log th{border:1px solid #2c303a;padding:3px 6px;text-align:left;vertical-align:top}
+ .ok{color:#7ee2a8}.bad{color:#ff8a80}
+ #frames{display:flex;gap:14px;padding:12px}
+ figure{margin:0}
+ figcaption{font-size:11px;color:#9aa;padding:2px 0}
+ iframe{width:390px;height:844px;border:1px solid #333;border-radius:10px;background:#000}
+</style></head><body>
+<div id="log"><h1>PWA harness — 390×844 mobile frames (temp)</h1><div id="out">waiting…</div></div>
+<div id="frames">
+ <figure><figcaption>index.html</figcaption><iframe id="f1" src="/_pwa-test-index.html"></iframe></figure>
+ <figure><figcaption>game-2048.html</figcaption><iframe id="f2" src="/_pwa-test-2048.html"></iframe></figure>
+ <figure><figcaption>game-defense.html</figcaption><iframe id="f3" src="/_pwa-test-defense.html"></iframe></figure>
+</div>
+<script>
+ var data={};
+ function render(){
+   var rows=['<table><tr><th>page</th><th>w×h</th><th>tabbar</th><th>active</th><th>bodyPad</th><th>banner</th><th>sw</th><th>manifest</th><th>scrollW</th><th>errors</th></tr>'];
+   Object.keys(data).sort().forEach(function(p){
+     var d=data[p]||{}, st=d.state||{}, errs=d.errs||[];
+     rows.push('<tr><td>'+p+'</td><td>'+(st.w||'')+'×'+(st.h||'')+'</td><td>'+st.tabbar+' ('+(st.tabbarH||0)+'px)</td><td>'+st.active+'</td><td>'+st.bodyPad+'</td><td>'+st.banner+'</td><td>'+(st.sw||'')+'</td><td>'+(st.manifest?'yes':'NO')+'</td><td>'+st.scrollW+'</td><td class="'+(errs.length?'bad':'ok')+'">'+(errs.length?errs.join('<br>'):'0')+'</td></tr>');
+   });
+   rows.push('</table>');
+   document.getElementById('out').innerHTML=rows.join('');
+ }
+ window.addEventListener('message', function(e){
+   var d=e.data||{}; if(!d.ln) return;
+   var rec=data[d.page]=data[d.page]||{errs:[]};
+   if(d.ln==='err'){ rec.errs.push(d.msg); }
+   if(d.ln==='state'){ rec.state=Object.assign(rec.state||{}, d); }
+   render();
+ });
+</script>
+</body></html>

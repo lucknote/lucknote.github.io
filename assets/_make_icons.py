@@ -229,7 +229,7 @@ def build():
 
 if __name__ == "__main__":
     master = build()
-    master.save("assets/icon-1024.png", optimize=True)
-    for size in (512, 192):
+    master.resize((512, 512), Image.LANCZOS).save("assets/icon-512.png", optimize=True)
+    for size in (192, 180, 32):
         master.resize((size, size), Image.LANCZOS).save(f"assets/icon-{size}.png", optimize=True)
     print("done")

@@ -1,0 +1,1728 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<script>
+/* TEMP PWA test collector (deleted after verification) */
+(function(){
+  function send(kind, data){ try{ parent.postMessage(Object.assign({ln:kind, page:location.pathname},data||{}),'*'); }catch(e){} }
+  window.addEventListener('error', function(e){
+    send('err', {msg:(e.message||'error')+' @ '+String(e.filename||'').split('/').pop()+':'+(e.lineno||0)});
+  });
+  window.addEventListener('unhandledrejection', function(e){
+    send('err', {msg:'promise: '+String(e.reason)});
+  });
+  window.addEventListener('load', function(){
+    setTimeout(function(){
+      var m=document.querySelector('link[rel=manifest]');
+      var tb=document.querySelector('.ln-tabbar');
+      var bn=document.querySelector('.ln-install');
+      send('state', {
+        w: innerWidth, h: innerHeight,
+        manifest: m?m.href:null,
+        tabbar: tb?getComputedStyle(tb).display:'none',
+        tabbarH: tb?Math.round(tb.getBoundingClientRect().height):0,
+        active: tb?([].slice.call(tb.querySelectorAll('a[aria-current]')).map(function(a){return a.textContent;}).join(',')):'',
+        banner: bn?bn.className:'none',
+        standalone: matchMedia('(display-mode: standalone)').matches,
+        bodyPad: getComputedStyle(document.body).paddingBottom,
+        scrollW: document.documentElement.scrollWidth,
+        title: document.title.slice(0,40)
+      });
+    }, 5200);
+  });
+  setTimeout(function(){
+    if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) {
+      navigator.serviceWorker.getRegistration('/').then(function(r){
+        send('state', {sw: r && r.active ? r.active.state : 'none', scope: r ? r.scope : null});
+      });
+    }
+  }, 2000);
+})();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>2027 내 안의 부자 DNA 테스트 | 8문항으로 알아보는 나의 돈 버는 유형</title>
+<meta name="description" content="8개 질문으로 알아보는 내 안의 부자 DNA. 현금흐름 설계자부터 올인 승부사까지 8가지 유형으로 진단하고, 나에게 맞는 재테크·부업 팁과 찰떡 부자 파트너까지 확인해 보세요. 약 1분이면 끝납니다.">
+<meta name="keywords" content="부자 DNA 테스트, 심리테스트, 재테크 유형, 돈 버는 유형, 부업 테스트, 2027 심리테스트">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0b0b12">
+<!-- ===== PWA (홈 화면 설치 · 전체화면 실행) ===== -->
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="application-name" content="럭노트">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="럭노트">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="icon" href="/assets/icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/assets/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/icon-180.png">
+<link rel="canonical" href="https://lucknote.github.io/">
+
+<!-- ===== Open Graph / SNS 공유 카드 ===== -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="부자 DNA 연구소">
+<meta property="og:title" content="2027 내 안의 부자 DNA 테스트 🧬">
+<meta property="og:description" content="8문항 1분이면 끝! 나의 돈 버는 유형과 찰떡 재테크·부업 팁을 확인해 보세요.">
+<meta property="og:url" content="https://lucknote.github.io/">
+<meta property="og:image" content="https://lucknote.github.io/assets/og-main.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="부자 DNA 연구소 — 2027 재물운·신년운세·토정비결·궁합">
+<meta name="twitter:image" content="https://lucknote.github.io/assets/og-main.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2027 내 안의 부자 DNA 테스트 🧬">
+<meta name="twitter:description" content="8문항 1분이면 끝! 나의 돈 버는 유형과 찰떡 재테크·부업 팁을 확인해 보세요.">
+
+<style>
+  :root{
+    --bg:#0a0a10;
+    --card:rgba(255,255,255,.055);
+    --card-line:rgba(255,255,255,.10);
+    --gold:#f7c948;
+    --gold2:#e0a53a;
+    --gold3:#ffe9a8;
+    --txt:#f6f5f2;
+    --sub:#b9b6c2;
+    --mute:#8b8798;
+    --radius:20px;
+  }
+
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+
+  html{-webkit-text-size-adjust:100%;}
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--txt);
+    font-family:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard",
+                "Malgun Gothic", "맑은 고딕", "Noto Sans KR", Roboto, sans-serif;
+    font-size:17px;
+    line-height:1.65;
+    letter-spacing:-0.01em;
+    word-break:keep-all;
+    overflow-wrap:break-word;
+    min-height:100vh;
+    min-height:100dvh;
+  }
+
+  /* 배경 광원 */
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    background:
+      radial-gradient(680px 460px at 50% -8%, rgba(247,201,72,.20), transparent 62%),
+      radial-gradient(520px 420px at 108% 18%, rgba(120,90,255,.16), transparent 66%),
+      radial-gradient(560px 520px at -12% 88%, rgba(40,180,150,.12), transparent 66%),
+      linear-gradient(180deg, #0c0c14 0%, #0a0a10 45%, #080810 100%);
+  }
+
+  .app{
+    width:100%;
+    max-width:480px;
+    margin:0 auto;
+    padding:26px 18px calc(40px + env(safe-area-inset-bottom, 0px));
+    min-height:100vh;
+    min-height:100dvh;
+    display:flex;
+    flex-direction:column;
+  }
+
+  .screen{display:none;}
+  .screen.active{display:block; animation:fadeUp .42s cubic-bezier(.22,.9,.28,1) both;}
+
+  @keyframes fadeUp{
+    from{opacity:0; transform:translateY(14px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+  @keyframes pop{
+    0%{transform:scale(.72); opacity:0;}
+    60%{transform:scale(1.06); opacity:1;}
+    100%{transform:scale(1);}
+  }
+  @keyframes glowPulse{
+    0%,100%{opacity:.55; transform:scale(1);}
+    50%{opacity:1; transform:scale(1.06);}
+  }
+  @keyframes barMove{
+    0%{transform:translateX(-100%);}
+    100%{transform:translateX(220%);}
+  }
+  @keyframes spinSlow{to{transform:rotate(360deg);}}
+
+  /* ================= 시작 화면 ================= */
+  .brand{
+    display:flex; align-items:center; gap:8px;
+    font-size:13px; font-weight:700; letter-spacing:.14em;
+    color:var(--gold);
+    text-transform:uppercase;
+    margin-bottom:26px;
+  }
+  .brand .dot{
+    width:7px; height:7px; border-radius:50%;
+    background:var(--gold);
+    box-shadow:0 0 12px var(--gold);
+  }
+
+  .hero-emoji{
+    font-size:64px; line-height:1;
+    margin:8px 0 18px;
+    filter:drop-shadow(0 10px 30px rgba(247,201,72,.35));
+    animation:pop .7s cubic-bezier(.22,.9,.28,1) both;
+  }
+
+  h1{
+    font-size:34px;
+    line-height:1.28;
+    font-weight:900;
+    letter-spacing:-0.035em;
+    margin:0 0 14px;
+  }
+  h1 .hl{
+    background:linear-gradient(96deg, var(--gold3) 0%, var(--gold) 42%, var(--gold2) 100%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+
+  .lead{
+    font-size:18px;
+    line-height:1.62;
+    color:var(--sub);
+    margin:0 0 22px;
+  }
+  .lead b{color:var(--txt); font-weight:700;}
+
+  .chips{
+    display:flex; flex-wrap:wrap; gap:8px;
+    margin-bottom:26px;
+  }
+  .chip{
+    font-size:14px; font-weight:700;
+    color:var(--gold3);
+    background:rgba(247,201,72,.10);
+    border:1px solid rgba(247,201,72,.26);
+    border-radius:999px;
+    padding:8px 14px;
+    line-height:1.2;
+  }
+
+  .btn{
+    display:flex; align-items:center; justify-content:center; gap:9px;
+    width:100%;
+    border:none;
+    border-radius:16px;
+    padding:19px 20px;
+    font-family:inherit;
+    font-size:18px;
+    font-weight:800;
+    letter-spacing:-0.02em;
+    cursor:pointer;
+    transition:transform .16s ease, box-shadow .2s ease, filter .2s ease;
+  }
+  .btn:active{transform:scale(.977);}
+
+  .btn-primary{
+    color:#241a02;
+    background:linear-gradient(135deg, #ffe9a8 0%, var(--gold) 46%, var(--gold2) 100%);
+    box-shadow:0 12px 34px -10px rgba(247,201,72,.75), inset 0 1px 0 rgba(255,255,255,.6);
+  }
+  .btn-primary:hover{filter:brightness(1.04);}
+
+  .btn-ghost{
+    color:var(--txt);
+    background:rgba(255,255,255,.06);
+    border:1px solid var(--card-line);
+    font-size:16px;
+    font-weight:700;
+    padding:16px;
+  }
+  .btn-ghost:hover{background:rgba(255,255,255,.10);}
+
+  .btn-row{display:flex; gap:10px; margin-top:10px;}
+  .btn-row .btn{flex:1;}
+
+  .note{
+    text-align:center;
+    font-size:13px;
+    color:var(--mute);
+    margin:12px 0 0;
+    line-height:1.6;
+  }
+
+  /* ================= 광고 자리 ================= */
+  .ad-placeholder{
+    margin:22px 0;
+    padding:20px 16px;
+    border:1.5px dashed rgba(247,201,72,.40);
+    border-radius:14px;
+    background:rgba(247,201,72,.045);
+    color:#cbbd8e;
+    font-size:13px;
+    font-weight:700;
+    text-align:center;
+    line-height:1.5;
+  }
+
+  /* ================= 퀴즈 화면 ================= */
+  .quiz-top{
+    display:flex; align-items:center; justify-content:space-between;
+    gap:12px;
+    margin-bottom:14px;
+  }
+  .q-count{
+    font-size:14px; font-weight:800; letter-spacing:.06em;
+    color:var(--gold);
+  }
+  .q-count span{color:var(--mute); font-weight:700;}
+
+  .back-btn{
+    background:none; border:none; padding:6px 2px;
+    color:var(--mute);
+    font-family:inherit; font-size:14px; font-weight:700;
+    cursor:pointer;
+  }
+  .back-btn:disabled{opacity:.28; cursor:default;}
+
+  .progress-track{
+    height:8px;
+    background:rgba(255,255,255,.08);
+    border-radius:999px;
+    overflow:hidden;
+    margin-bottom:30px;
+  }
+  .progress-fill{
+    height:100%;
+    width:12.5%;
+    border-radius:999px;
+    background:linear-gradient(90deg, var(--gold2), var(--gold) 60%, var(--gold3));
+    box-shadow:0 0 16px rgba(247,201,72,.55);
+    transition:width .5s cubic-bezier(.22,.9,.28,1);
+  }
+
+  .question{
+    font-size:23px;
+    line-height:1.46;
+    font-weight:800;
+    letter-spacing:-0.03em;
+    margin:0 0 8px;
+    min-height:100px;
+  }
+  .q-hint{
+    font-size:14px;
+    color:var(--mute);
+    margin:0 0 20px;
+  }
+
+  .options{display:flex; flex-direction:column; gap:11px;}
+
+  .option{
+    display:flex; align-items:flex-start; gap:12px;
+    width:100%;
+    text-align:left;
+    background:var(--card);
+    border:1px solid var(--card-line);
+    border-radius:16px;
+    padding:18px 18px 18px 16px;
+    color:var(--txt);
+    font-family:inherit;
+    font-size:17px;
+    font-weight:600;
+    line-height:1.5;
+    cursor:pointer;
+    transition:background .18s ease, border-color .18s ease, transform .12s ease;
+    animation:fadeUp .38s both;
+  }
+  .option .num{
+    flex:0 0 26px;
+    height:26px;
+    margin-top:1px;
+    border-radius:9px;
+    background:rgba(247,201,72,.13);
+    border:1px solid rgba(247,201,72,.28);
+    color:var(--gold);
+    font-size:13px;
+    font-weight:900;
+    display:flex; align-items:center; justify-content:center;
+    line-height:1;
+  }
+  .option:hover{background:rgba(255,255,255,.09); border-color:rgba(247,201,72,.34);}
+  .option:active{transform:scale(.985);}
+  .option.selected{
+    background:linear-gradient(135deg, rgba(247,201,72,.20), rgba(247,201,72,.07));
+    border-color:var(--gold);
+    box-shadow:0 0 0 1px rgba(247,201,72,.35), 0 10px 26px -14px rgba(247,201,72,.9);
+  }
+  .option.selected .num{background:var(--gold); color:#241a02; border-color:var(--gold);}
+
+  /* ================= 로딩 화면 ================= */
+  #screen-loading .loading-wrap{
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    min-height:64vh;
+    text-align:center;
+  }
+  .dna{
+    width:104px; height:104px;
+    margin-bottom:26px;
+    position:relative;
+  }
+  .dna::before{
+    content:"🧬";
+    position:absolute; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    font-size:60px;
+    animation:glowPulse 1.15s ease-in-out infinite;
+  }
+  .dna::after{
+    content:"";
+    position:absolute; inset:-10px;
+    border-radius:50%;
+    border:2px solid rgba(247,201,72,.32);
+    border-top-color:var(--gold);
+    animation:spinSlow 1.15s linear infinite;
+  }
+  .loading-title{
+    font-size:22px; font-weight:900; letter-spacing:-0.02em;
+    margin:0 0 10px;
+  }
+  .loading-sub{
+    font-size:16px; color:var(--sub); margin:0;
+    min-height:26px;
+  }
+  .loading-mini-track{
+    width:180px; height:5px; margin:26px auto 0;
+    border-radius:999px; overflow:hidden;
+    background:rgba(255,255,255,.08);
+  }
+  .loading-mini-track i{
+    display:block; width:45%; height:100%;
+    border-radius:999px;
+    background:linear-gradient(90deg, transparent, var(--gold), transparent);
+    animation:barMove 1.1s ease-in-out infinite;
+  }
+
+  /* ================= 결과 화면 ================= */
+  .shared-banner{
+    font-size:13px; font-weight:800;
+    color:var(--gold3);
+    background:rgba(247,201,72,.11);
+    border:1px solid rgba(247,201,72,.26);
+    border-radius:12px;
+    padding:11px 14px;
+    text-align:center;
+    margin-bottom:20px;
+  }
+
+  .result-head{text-align:center; margin-bottom:6px;}
+  .result-emoji{
+    font-size:76px; line-height:1;
+    margin:6px 0 18px;
+    filter:drop-shadow(0 14px 34px rgba(247,201,72,.38));
+    animation:pop .65s cubic-bezier(.22,.9,.28,1) both;
+  }
+  .result-label{
+    font-size:14px; font-weight:800; letter-spacing:.16em;
+    color:var(--gold);
+    margin:0 0 8px;
+  }
+  .result-name{
+    font-size:31px;
+    font-weight:900;
+    line-height:1.3;
+    letter-spacing:-0.035em;
+    margin:0 0 12px;
+    background:linear-gradient(96deg, #fff8e2 0%, var(--gold) 52%, var(--gold2) 100%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .result-tagline{
+    font-size:18px;
+    color:var(--sub);
+    line-height:1.6;
+    margin:0 auto 18px;
+    max-width:340px;
+  }
+
+  .result-en{
+    font-size:11.5px;
+    font-weight:800;
+    letter-spacing:.2em;
+    color:var(--mute);
+    text-transform:uppercase;
+    margin:-4px 0 12px;
+  }
+
+  .match-pill{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:14px; font-weight:800;
+    color:var(--gold3);
+    background:rgba(247,201,72,.10);
+    border:1px solid rgba(247,201,72,.28);
+    border-radius:999px;
+    padding:9px 16px;
+    margin-bottom:24px;
+  }
+  .match-pill b{font-size:17px; color:var(--gold);}
+
+  .card{
+    background:var(--card);
+    border:1px solid var(--card-line);
+    border-radius:var(--radius);
+    padding:20px 18px;
+    margin-bottom:13px;
+  }
+  .card-title{
+    display:flex; align-items:center; gap:8px;
+    font-size:16px; font-weight:900;
+    letter-spacing:-0.02em;
+    margin:0 0 12px;
+    color:var(--gold3);
+  }
+  .card ul{margin:0; padding:0; list-style:none;}
+  .card li{
+    position:relative;
+    padding-left:18px;
+    margin-bottom:9px;
+    font-size:16px;
+    line-height:1.62;
+    color:#e6e3ee;
+  }
+  .card li:last-child{margin-bottom:0;}
+  .card li::before{
+    content:"";
+    position:absolute; left:2px; top:11px;
+    width:6px; height:6px; border-radius:50%;
+    background:var(--gold);
+    opacity:.85;
+  }
+  .card.caution .card-title{color:#ffcf8f;}
+  .card.caution li::before{background:#ff9f6b;}
+
+  .partner-box{
+    display:flex; align-items:center; gap:14px;
+    background:linear-gradient(135deg, rgba(247,201,72,.14), rgba(120,90,255,.10));
+    border:1px solid rgba(247,201,72,.26);
+    border-radius:16px;
+    padding:16px;
+    margin-top:4px;
+  }
+  .partner-emoji{font-size:36px; line-height:1;}
+  .partner-name{font-size:17px; font-weight:900; margin:0 0 4px;}
+  .partner-desc{font-size:14px; color:var(--sub); margin:0; line-height:1.55;}
+
+  .result-cta{margin-top:26px;}
+  .share-note{
+    text-align:center; font-size:13px; color:var(--mute);
+    margin:12px 0 0;
+  }
+
+  /* ================= 정보 섹션 (시작 화면 하단) ================= */
+  .info{
+    margin-top:34px;
+    border-top:1px solid rgba(255,255,255,.08);
+    padding-top:26px;
+  }
+  .info h2{
+    font-size:18px; font-weight:900;
+    margin:0 0 10px;
+    letter-spacing:-0.02em;
+  }
+  .info h2.gap{margin-top:24px;}
+  .info p{
+    font-size:15px; line-height:1.78; color:var(--sub);
+    margin:0 0 12px;
+  }
+  .info .type-list{
+    display:flex; flex-wrap:wrap; gap:7px;
+    margin:0 0 18px;
+    padding:0; list-style:none;
+  }
+  .info .type-list li{
+    font-size:13.5px; font-weight:700;
+    color:#ddd8e6;
+    background:rgba(255,255,255,.055);
+    border:1px solid var(--card-line);
+    border-radius:10px;
+    padding:7px 11px;
+  }
+  .disclaimer{
+    font-size:13px; color:var(--mute);
+    line-height:1.7;
+    background:rgba(255,255,255,.035);
+    border:1px solid rgba(255,255,255,.06);
+    border-radius:12px;
+    padding:14px;
+    margin-top:18px;
+  }
+  .copyright{
+    margin-top:26px;
+    text-align:center;
+    font-size:12px;
+    color:#6d697c;
+    line-height:1.7;
+  }
+
+  /* ================= 토스트 ================= */
+  #toast{
+    position:fixed;
+    left:50%;
+    bottom:calc(28px + env(safe-area-inset-bottom, 0px));
+    transform:translate(-50%, 22px);
+    z-index:50;
+    max-width:340px;
+    padding:13px 20px;
+    border-radius:14px;
+    background:linear-gradient(135deg, #fff4cf, var(--gold));
+    color:#231a03;
+    font-size:15px;
+    font-weight:800;
+    text-align:center;
+    line-height:1.45;
+    box-shadow:0 16px 40px -12px rgba(0,0,0,.8);
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .25s ease, transform .3s cubic-bezier(.22,.9,.28,1);
+  }
+  #toast.show{opacity:1; transform:translate(-50%, 0);}
+
+  :focus-visible{
+    outline:2px solid var(--gold);
+    outline-offset:3px;
+  }
+
+  /* ================= 공통 사이트 내비게이션 / 푸터 ================= */
+  :root{--pagew:480px;}
+
+  .site-head{
+    border-bottom:1px solid rgba(255,255,255,.08);
+    background:rgba(10,10,16,.72);
+    -webkit-backdrop-filter:blur(10px);
+    backdrop-filter:blur(10px);
+  }
+  .site-head-in{
+    width:100%; max-width:var(--pagew); margin:0 auto;
+    padding:14px 18px 12px;
+    display:flex; flex-direction:column; gap:9px;
+  }
+  .site-brand{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:12.5px; font-weight:800; letter-spacing:.12em;
+    color:var(--gold); text-decoration:none; text-transform:uppercase;
+  }
+  .site-brand .dot{
+    width:7px; height:7px; border-radius:50%;
+    background:var(--gold); box-shadow:0 0 12px var(--gold);
+  }
+  .site-nav{display:flex; flex-wrap:wrap; gap:6px;}
+  .site-nav a{
+    font-size:13px; font-weight:700; letter-spacing:-0.01em;
+    color:var(--sub); text-decoration:none;
+    background:rgba(255,255,255,.045);
+    border:1px solid var(--card-line);
+    border-radius:999px; padding:7px 11px; line-height:1.2;
+    transition:color .16s ease, border-color .16s ease, background .16s ease;
+  }
+  .site-nav a:hover{color:var(--txt); border-color:rgba(247,201,72,.42);}
+  .site-nav a[aria-current="page"]{
+    color:#241a02;
+    background:linear-gradient(135deg,#ffe9a8,var(--gold));
+    border-color:transparent;
+  }
+
+  .more-link{
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    margin:16px 0 0; padding:15px 16px;
+    border:1px solid rgba(247,201,72,.30); border-radius:14px;
+    background:rgba(247,201,72,.07);
+    color:var(--gold3); text-decoration:none;
+    font-size:15.5px; font-weight:800; letter-spacing:-0.02em;
+    text-align:center; line-height:1.45;
+  }
+  .more-link:hover{background:rgba(247,201,72,.12);}
+
+  .link-cards{
+    list-style:none; margin:0 0 18px; padding:0;
+    display:flex; flex-direction:column; gap:10px;
+  }
+  .link-cards a{
+    display:block; text-decoration:none;
+    background:var(--card); border:1px solid var(--card-line);
+    border-radius:14px; padding:15px 16px;
+    color:var(--txt); font-size:16px; font-weight:800;
+    line-height:1.45; letter-spacing:-0.02em;
+  }
+  .link-cards a span{
+    display:block; margin-top:5px;
+    font-size:13.5px; font-weight:600; color:var(--sub);
+  }
+  .link-cards a:hover{border-color:rgba(247,201,72,.40);}
+
+  .site-foot{
+    width:100%; max-width:var(--pagew); margin:0 auto;
+    padding:26px 18px calc(34px + env(safe-area-inset-bottom, 0px));
+    border-top:1px solid rgba(255,255,255,.08);
+  }
+  .site-foot .fnav{
+    display:flex; flex-wrap:wrap; gap:6px 14px;
+    margin:0 0 14px; padding:0; list-style:none;
+  }
+  .site-foot .fnav a{
+    color:var(--sub); text-decoration:none;
+    font-size:13.5px; font-weight:700;
+  }
+  .site-foot .fnav a:hover{color:var(--gold3);}
+  .site-foot p{margin:0 0 7px; font-size:12.5px; color:#6d697c; line-height:1.75;}
+  .site-foot a.mail{color:#8b8798;}
+
+  @media (max-width:360px){
+    h1{font-size:29px;}
+    .question{font-size:21px;}
+    .result-name{font-size:27px;}
+    .option{font-size:16px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.001s !important; animation-iteration-count:1 !important; transition-duration:.001s !important;}
+  }
+
+/* ===== SITE-V2 START ===== */
+  :root{ --pagew:600px; }
+
+  .app, .wrap{ max-width:var(--pagew); }
+
+  /* ---- 상단 내비게이션: 1줄 가로 스크롤 ---- */
+  .site-head{
+    position:relative; z-index:20;
+    border-bottom:1px solid rgba(255,255,255,.08);
+    background:rgba(10,10,16,.80);
+    -webkit-backdrop-filter:blur(10px);
+    backdrop-filter:blur(10px);
+  }
+  .site-head-in{
+    width:100%; max-width:var(--pagew); margin:0 auto;
+    padding:10px 14px 8px;
+    display:flex; flex-direction:column; gap:6px;
+    box-sizing:border-box;
+  }
+  .site-brand{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:12.5px; font-weight:800; letter-spacing:.12em;
+    color:var(--gold); text-decoration:none; text-transform:uppercase;
+    line-height:1.3;
+  }
+  .site-brand .dot{
+    width:7px; height:7px; border-radius:50%;
+    background:var(--gold); box-shadow:0 0 12px var(--gold);
+    flex:0 0 auto;
+  }
+  .site-nav{
+    display:flex; flex-direction:row; flex-wrap:nowrap; align-items:center;
+    gap:6px; width:100%;
+    overflow-x:auto; overflow-y:hidden;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none; -ms-overflow-style:none;
+    padding:2px 1px 4px; margin:0;
+  }
+  .site-nav::-webkit-scrollbar{ display:none; width:0; height:0; }
+  .nav-group{
+    display:flex; flex:0 0 auto; flex-wrap:nowrap; align-items:center;
+    gap:6px; width:auto;
+  }
+  .nav-label{ display:none; }
+  .site-nav a{
+    flex:0 0 auto;
+    display:inline-flex; align-items:center; justify-content:center;
+    height:38px; min-height:38px; padding:0 14px;
+    font-size:14px; font-weight:700; line-height:1;
+    color:var(--sub); text-decoration:none;
+    background:rgba(255,255,255,.045);
+    border:1px solid var(--card-line);
+    border-radius:999px; white-space:nowrap;
+    transition:color .16s ease, border-color .16s ease, background .16s ease;
+  }
+  .site-nav a:hover{color:var(--txt); border-color:rgba(247,201,72,.42);}
+  .site-nav a[aria-current="page"]{
+    color:#241a02;
+    background:linear-gradient(135deg,#ffe9a8,var(--gold));
+    border-color:transparent;
+  }
+  @media (min-width:640px){
+    .site-head-in{ padding:12px 18px 10px; }
+    .site-nav a{ height:42px; min-height:42px; padding:0 16px; font-size:14.5px; }
+  }
+
+  /* ---- 본문 가독성 ---- */
+  body{ font-size:17px; line-height:1.7; }
+  .lead{ font-size:17px; line-height:1.72; }
+  .card p, .sec-body{ font-size:16.5px; line-height:1.82; }
+  .card li, .card ol li{ font-size:16.5px; line-height:1.8; }
+  .info p{ font-size:17px; line-height:1.72; }
+  .link-cards a{ font-size:16px; }
+  .link-cards a span{ font-size:14px; color:#bdb9c9; }
+
+  /* ---- 푸터: 글씨·대비 상향 (WCAG AA) ---- */
+  .site-foot{ max-width:var(--pagew); }
+  .site-foot .fnav{ gap:8px 16px; }
+  .site-foot .fnav a{ font-size:13.5px; color:#b8b4c6; }
+  .site-foot p{ font-size:13.5px; line-height:1.78; color:#a6a2b4; }
+  .site-foot a.mail{ color:#d0ccdd; text-decoration:underline; }
+  .copyright{ font-size:13px; color:#a09cad; }
+
+  /* ---- 개발용 광고 자리: 라이브에서는 숨김 (애드센스 로더는 head에 유지) ---- */
+  .ad-placeholder{
+    display:none !important;
+    margin:0 !important; padding:0 !important; border:0 !important;
+  }
+
+  /* ---- 공유 링크 진입 상단 CTA ---- */
+  .share-cta{
+    margin:0 0 18px; padding:16px 16px 15px;
+    border:1px solid rgba(247,201,72,.42); border-radius:18px;
+    background:linear-gradient(150deg, rgba(247,201,72,.17), rgba(247,201,72,.045));
+    text-align:center;
+  }
+  .share-cta[hidden]{ display:none !important; }
+  .share-cta .sc-title{
+    margin:0 0 11px; font-size:15.5px; font-weight:800;
+    color:var(--gold3); letter-spacing:-.02em; line-height:1.45;
+  }
+  .share-cta .btn{ font-size:16.5px; padding:15px 18px; }
+  .share-cta .sc-note{
+    margin:9px 0 0; font-size:12.5px; font-weight:600;
+    color:#b8b4c6; line-height:1.5;
+  }
+
+  /* ---- 결과 이미지 저장 버튼 ---- */
+  .save-card-btn{ margin-top:10px; font-size:16px; padding:15px; }
+  .save-card-btn:disabled{ opacity:.6; }
+
+  /* ---- 다음 테스트·운세 추천 ---- */
+  .rec-block{ margin:26px 0 8px; }
+  .rec-title{
+    display:flex; align-items:center; gap:7px;
+    margin:0 0 11px; font-size:17px; font-weight:900; letter-spacing:-.02em;
+  }
+  .rec-grid{ display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+  .rec-card{
+    display:block; text-decoration:none;
+    background:var(--card); border:1px solid var(--card-line);
+    border-radius:15px; padding:14px 13px 15px;
+    color:var(--txt);
+    transition:border-color .16s ease, background .16s ease;
+  }
+  .rec-card:hover{ border-color:rgba(247,201,72,.42); background:rgba(255,255,255,.075); }
+  .rec-card .re{ display:block; font-size:21px; line-height:1; margin-bottom:7px; }
+  .rec-card .tx{ display:block; min-width:0; }
+  .rec-card b{ display:block; font-size:15.5px; font-weight:900; letter-spacing:-.02em; line-height:1.4; }
+  .rec-card span.rd{ display:block; margin-top:4px; font-size:12.5px; font-weight:600; color:var(--sub); line-height:1.5; }
+  .rec-card.wide{ grid-column:1 / -1; display:flex; align-items:center; gap:12px; }
+  .rec-card.wide .re{ margin:0; font-size:26px; }
+  /* ===== SITE-V2 END ===== */
+</style>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6200551485667202"
+       crossorigin="anonymous"></script>
+</head>
+<body>
+<noscript>
+  <p style="margin:0; padding:18px; background:#1a1a24; color:#f6f5f2; text-align:center; font-size:15px; line-height:1.6;">
+    이 테스트는 자바스크립트가 필요합니다. 브라우저 설정에서 자바스크립트를 허용한 뒤 다시 열어 주세요.
+  </p>
+</noscript>
+<header class="site-head">
+  <div class="site-head-in">
+    <a class="site-brand" href="./index.html"><span class="dot"></span>부자 DNA 연구소</a>
+<nav class="site-nav" aria-label="사이트 주요 페이지">
+      <div class="nav-group">
+        <span class="nav-label">테스트</span>
+        <a href="./index.html" aria-current="page">부자 DNA</a>
+        <a href="./types.html">8유형 해설</a>
+        <a href="./luck-2026.html">2027 재물운</a>
+      </div>
+      <div class="nav-group">
+        <span class="nav-label">2027 운세</span>
+        <a href="./zodiac-2027.html">띠별 신년운세</a>
+        <a href="./tojeong-2027.html">토정비결</a>
+        <a href="./tarot-today.html">오늘의 금전운</a>
+        <a href="./synergy-2027.html">띠별 궁합</a>
+        <a href="./calendar-2027.html">재물 캘린더</a>
+      </div>
+      <div class="nav-group">
+        <span class="nav-label">놀이</span>
+        <a href="./game-defense.html">🏰 타워 디펜스</a>
+        <a href="./game-2048.html">🧩 부자 2048</a>
+      </div>
+      <div class="nav-group">
+        <span class="nav-label">안내</span>
+        <a href="./about.html">사이트 소개</a>
+        <a href="./privacy.html">개인정보처리방침</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<div class="app">
+
+  <!-- ============================ 시작 화면 ============================ -->
+  <section id="screen-start" class="screen active" aria-labelledby="main-title">
+    <div class="hero-emoji" aria-hidden="true">🧬</div>
+
+    <h1 id="main-title">내 안의 <span class="hl">부자 DNA</span>는<br>어떤 타입일까?</h1>
+
+    <p class="lead">
+      8가지 질문에 답하면, 당신이 돈을 벌고 쓰고 지키는
+      <b>진짜 방식</b>이 드러납니다.
+    </p>
+
+    <div class="chips">
+      <span class="chip">🧬 8문항</span>
+      <span class="chip">⏱ 약 1분</span>
+      <span class="chip">✨ 8가지 유형</span>
+    </div>
+
+    <button class="btn btn-primary" id="start-btn" type="button">
+      내 부자 DNA 확인하기 🧬
+    </button>
+
+    <p class="note">가입 없이 바로 시작 · 결과는 무료</p>
+
+    <div class="ad-placeholder">📢 애드센스 광고 영역 (코드 삽입 위치)</div>
+
+    <div class="info">
+      <h2>부자 DNA 테스트란?</h2>
+      <p>
+        사람마다 돈이 들어왔을 때 손이 먼저 움직이는 방향이 다릅니다.
+        어떤 사람은 통장부터 정리하고, 어떤 사람은 바로 새 일을 벌이고,
+        어떤 사람은 조용히 적립을 늘립니다. 이 습관의 뿌리를 이 테스트에서는
+        <b>부자 DNA</b>라고 부릅니다.
+      </p>
+      <p>
+        질문은 돈과 관련된 평범한 일상 속 선택들입니다. 월급날 아침, 갑자기 생긴 목돈,
+        지인이 보낸 투자 링크, 주말 이틀의 빈 시간 같은 장면에서
+        <b>지금의 나와 가장 가까운 답</b>을 고르면 됩니다. 정답은 없습니다.
+      </p>
+
+      <h2 class="gap">8가지 부자 DNA 유형</h2>
+      <ul class="type-list">
+        <li>💧 현금흐름 설계자</li>
+        <li>🚀 기회 포착 스나이퍼</li>
+        <li>🐢 장기 적립 거북이</li>
+        <li>🎨 가치 창조 크리에이터</li>
+        <li>🤝 사람 부자 네트워커</li>
+        <li>🧊 냉철한 리스크 관리자</li>
+        <li>🔥 올인 승부사</li>
+        <li>🌱 절약형 살림 고수</li>
+      </ul>
+
+      <h2 class="gap">결과에서 알 수 있는 것</h2>
+      <p>
+        유형 이름과 한 줄 정의, 나의 강점과 주의할 점, 함께하면 시너지가 큰
+        <b>찰떡 부자 파트너</b>, 그리고 지금 바로 해볼 수 있는
+        <b>재테크·부업 팁</b>까지 한 번에 정리해 드립니다.
+      </p>
+
+      <h2 class="gap">함께 보면 좋은 페이지</h2>
+      <ul class="link-cards">
+        <li>
+          <a href="./types.html">📚 8가지 부자 DNA 유형 심층 해설
+            <span>유형별 추천 부업 · 피해야 할 실수 · 궁합표까지 한 번에</span>
+          </a>
+        </li>
+        <li>
+          <a href="./luck-2026.html">🍀 2027 재물운 &amp; 행운의 부업 키워드 테스트
+            <span>6문항 1분, 올해 나의 재물 흐름과 행운의 키워드 찾기</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="disclaimer">
+        이 테스트는 재미와 자기 점검을 위한 콘텐츠이며, 투자 권유나 재무 자문이 아닙니다.
+        실제 투자 결정은 본인의 판단과 책임 아래 진행해 주세요.
+      </div>
+
+      <p class="copyright">© 2026 부자 DNA 연구소 · 무단 복제 및 재배포 금지</p>
+    </div>
+  </section>
+
+  <!-- ============================ 퀴즈 화면 ============================ -->
+  <section id="screen-quiz" class="screen" aria-labelledby="q-text">
+    <div class="quiz-top">
+      <span class="q-count" id="q-count">Q1 <span>/ 8</span></span>
+      <button class="back-btn" id="back-btn" type="button">← 이전 질문</button>
+    </div>
+
+    <div class="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="8" aria-valuenow="1" aria-label="테스트 진행률">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <h2 class="question" id="q-text">질문이 들어갈 자리</h2>
+    <p class="q-hint">가장 가까운 답을 하나 골라 주세요.</p>
+
+    <div class="options" id="options" role="group" aria-label="답 선택"></div>
+  </section>
+
+  <!-- ============================ 로딩 화면 ============================ -->
+  <section id="screen-loading" class="screen" aria-live="polite">
+    <div class="loading-wrap">
+      <div class="dna" aria-hidden="true"></div>
+      <p class="loading-title">부자 DNA 분석 중…</p>
+      <p class="loading-sub" id="loading-sub">답변 패턴을 읽고 있어요</p>
+      <div class="loading-mini-track"><i></i></div>
+    </div>
+  </section>
+
+  <!-- ============================ 결과 화면 ============================ -->
+  <section id="screen-result" class="screen" aria-labelledby="result-name">
+    <div id="shared-banner" class="shared-banner" hidden>공유된 결과를 보고 있어요 👀</div>
+    <div id="share-cta" class="share-cta" hidden>
+      <p class="sc-title">이 결과, 당신은 어떨까요?</p>
+      <button class="btn btn-primary" id="share-cta-btn" type="button">🧬 나도 테스트하기</button>
+      <p class="sc-note">8문항 · 1분이면 내 부자 DNA를 볼 수 있어요.</p>
+    </div>
+
+    <div class="result-head">
+      <p class="result-label">YOUR MONEY DNA</p>
+      <div class="result-emoji" id="result-emoji" aria-hidden="true">🧬</div>
+      <h2 class="result-name" id="result-name">유형 이름</h2>
+      <p class="result-en" id="result-en">CASHFLOW ARCHITECT</p>
+      <p class="result-tagline" id="result-tagline">한 줄 정의</p>
+      <div class="match-pill" id="match-pill">🧬 부자 DNA 일치도 <b>0%</b></div>
+    </div>
+
+    <div class="card" id="card-strength">
+      <h3 class="card-title">💪 나의 강점</h3>
+      <ul id="list-strength"></ul>
+    </div>
+
+    <div class="card caution" id="card-caution">
+      <h3 class="card-title">⚠️ 조심할 점</h3>
+      <ul id="list-caution"></ul>
+    </div>
+
+    <div class="ad-placeholder">📢 애드센스 광고 영역 (코드 삽입 위치)</div>
+
+    <div class="card" id="card-partner">
+      <h3 class="card-title">🤝 찰떡 부자 파트너</h3>
+      <div class="partner-box">
+        <div class="partner-emoji" id="partner-emoji">🤝</div>
+        <div>
+          <p class="partner-name" id="partner-name">파트너 유형</p>
+          <p class="partner-desc" id="partner-desc">설명</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="card-tip">
+      <h3 class="card-title">💡 지금 바로 해볼 재테크·부업 팁</h3>
+      <ul id="list-tip"></ul>
+    </div>
+
+    <div class="result-cta">
+      <button class="btn btn-primary" id="share-btn" type="button">
+        📤 내 결과 공유하기
+      </button>
+      <button class="btn btn-ghost save-card-btn" id="save-card-btn" type="button">📸 결과 이미지 저장</button>
+      <div class="btn-row">
+        <button class="btn btn-ghost" id="copy-btn" type="button">🔗 링크 복사</button>
+        <button class="btn btn-ghost" id="restart-btn" type="button">🔄 다시 하기</button>
+      </div>
+      <p class="share-note">친구는 이 링크로 당신의 유형을 바로 볼 수 있어요.</p>
+
+      <a class="more-link" id="type-link" href="./types.html">📚 이 유형의 심층 해설 읽기</a>
+    </div>
+
+        <section class="rec-block" aria-labelledby="rec-title">
+      <h2 class="rec-title" id="rec-title">이어서 보면 좋은 테스트</h2>
+      <div class="rec-grid">
+      <a class="rec-card" href="./luck-2026.html"><span class="re">🏆</span><span class="tx"><b>2027 재물운 테스트</b><span class="rd">내 재물운 유형과 행운 키워드</span></span></a>
+      <a class="rec-card" href="./calendar-2027.html"><span class="re">📅</span><span class="tx"><b>재물운 캘린더</b><span class="rd">날짜별 재물 점수와 행운 색</span></span></a>
+      <a class="rec-card wide" href="./zodiac-2027.html"><span class="re">🔮</span><span class="tx"><b>2027 띠별 신년운세</b><span class="rd">띠별로 보는 한 해 큰 흐름</span></span></a>
+        <a class="rec-card wide" href="./game-defense.html"><span class="re">🏰</span><span class="tx"><b>성문 수호대 · 타워 디펜스</b><span class="rd">포탑 4종으로 15웨이브 보스를 막는 전략 게임</span></span></a>
+        <a class="rec-card wide" href="./game-2048.html"><span class="re">🧩</span><span class="tx"><b>부자 2048 퍼즐</b><span class="rd">동전을 모아 건물주까지 키우는 2048 게임</span></span></a>
+      </div>
+    </section>
+
+<div class="info" style="margin-top:24px;">
+      <a class="more-link" href="./luck-2026.html">🍀 2027 재물운 &amp; 행운의 부업 키워드 테스트</a>
+      <div class="disclaimer">
+        이 테스트는 재미와 자기 점검을 위한 콘텐츠이며, 투자 권유나 재무 자문이 아닙니다.
+        실제 투자 결정은 본인의 판단과 책임 아래 진행해 주세요.
+      </div>
+      <p class="copyright">© 2026 부자 DNA 연구소</p>
+    </div>
+  </section>
+
+</div>
+
+<footer class="site-foot">
+  <ul class="fnav">
+    <li><a href="./index.html">부자 DNA 테스트</a></li>
+    <li><a href="./types.html">8유형 해설</a></li>
+    <li><a href="./luck-2026.html">2027 재물운 테스트</a></li>
+    <li><a href="./zodiac-2027.html">2027 띠별 신년운세</a></li>
+    <li><a href="./tojeong-2027.html">2027 토정비결</a></li>
+    <li><a href="./tarot-today.html">오늘의 금전운 타로</a></li>
+    <li><a href="./synergy-2027.html">2027 띠별 궁합</a></li>
+    <li><a href="./calendar-2027.html">2027 재물운 캘린더</a></li>
+    <li><a href="./game-defense.html">🏰 타워 디펜스</a></li>
+    <li><a href="./game-2048.html">🧩 부자 2048</a></li>
+    <li><a href="./about.html">사이트 소개</a></li>
+    <li><a href="./privacy.html">개인정보처리방침</a></li>
+  </ul>
+  <p>© 2026 부자 DNA 연구소 · 이 사이트의 모든 테스트와 운세 콘텐츠는 재미와 자기 점검을 위한 것이며, 투자 권유나 재무 자문이 아닙니다.</p>
+  <p>문의: <a class="mail" href="mailto:laniakeab612@gmail.com">laniakeab612@gmail.com</a></p>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ------------------------------------------------------------------
+     1. 8가지 부자 DNA 유형 데이터
+  ------------------------------------------------------------------ */
+  var TYPES = {
+    cash: {
+      emoji: "💧",
+      name: "현금흐름 설계자",
+      en: "CASHFLOW ARCHITECT",
+      tagline: "돈이 새는 구멍을 먼저 막는, 월급의 지휘자",
+      strength: [
+        "월급이 들어오면 다음 달 지출까지 먼저 그려 두는 습관이 있어요.",
+        "고정비·구독료·카드값을 정리하는 감각이 남들보다 한 수 위예요.",
+        "위기가 와도 버틸 수 있는 현금을 늘 확보해 둡니다."
+      ],
+      caution: [
+        "지나친 통제가 기회를 놓치게 만들 수 있어요. 계산이 끝나기 전에 판이 닫히기도 합니다.",
+        "아껴 모은 현금만 쌓아두면 물가 상승에 조용히 잠식될 수 있어요."
+      ],
+      partner: "sniper",
+      partnerDesc: "당신이 안전판을 깔아주고, 상대가 속도를 내줍니다. 계획과 실행력이 만나면 가장 빠르게 굴러가는 조합이에요.",
+      tip: [
+        "수입의 10%를 '기회 통장'으로 따로 떼어 두세요. 아껴야 하는 돈과 써야 하는 돈을 분리하면 판단이 빨라집니다.",
+        "카드 결제일을 월급일 직후로 맞추면 최대 30일의 무이자 현금흐름이 생깁니다.",
+        "부업 수익은 손대지 말고 자동이체로 별도 계좌에 쌓아 보세요. 6개월이면 목돈이 됩니다."
+      ]
+    },
+    sniper: {
+      emoji: "🚀",
+      name: "기회 포착 스나이퍼",
+      en: "OPPORTUNITY SNIPER",
+      tagline: "남들이 이야기할 때 이미 시작한 사람",
+      strength: [
+        "새로운 흐름이 보이면 3일 안에 직접 손을 대보는 실행력이 있어요.",
+        "배우는 속도가 빨라 남보다 먼저 수익 구조를 파악합니다.",
+        "실패해도 회수 속도가 빨라 다음 판을 빨리 시작할 수 있어요."
+      ],
+      caution: [
+        "벌여 놓고 끝맺지 못한 프로젝트가 쌓이기 쉬워요.",
+        "수익이 나기 전에 장비·구독·강의 지출이 먼저 나가는 패턴을 조심하세요."
+      ],
+      partner: "guard",
+      partnerDesc: "당신이 판을 벌리면, 상대가 손실 한도를 정해 줍니다. 속도와 안전장치가 같이 있을 때 오래 갑니다.",
+      tip: [
+        "'한 달 안에 첫 1만 원' 규칙을 세워 보세요. 수익화까지 걸리는 시간을 재면 쓸모없는 시도가 확 줄어듭니다.",
+        "동시에 진행하는 부업은 2개로 제한하세요. 3개째는 반드시 하나를 끝낸 뒤에.",
+        "AI 도구로 제작 시간을 절반으로 줄이고, 남는 시간은 유통(업로드·홍보)에 쓰세요."
+      ]
+    },
+    turtle: {
+      emoji: "🐢",
+      name: "장기 적립 거북이",
+      en: "COMPOUND TURTLE",
+      tagline: "10년 뒤에 웃는, 조용한 복리의 주인공",
+      strength: [
+        "시장이 흔들려도 정해진 금액을 묵묵히 넣는 힘이 있어요.",
+        "배당·연금·장기 보유처럼 시간이 편들어 주는 전략에 강합니다.",
+        "한 번 정한 원칙을 쉽게 바꾸지 않아 결과가 쌓입니다."
+      ],
+      caution: [
+        "시장이 급하게 변할 때 대응이 늦을 수 있어요.",
+        "'언젠가 시작하지'가 '결국 안 함'이 되지 않도록 점검이 필요합니다."
+      ],
+      partner: "gambler",
+      partnerDesc: "상대가 큰 기회를 잡아 오면, 당신이 그것을 오래 굴립니다. 공격과 수비가 나뉘어 있을 때 가장 안정적이에요.",
+      tip: [
+        "적립 금액을 매년 10%씩 자동으로 올려 보세요. 체감은 거의 없는데 10년 뒤 차이는 큽니다.",
+        "배당금은 반드시 재투자로 설정하세요. 복리는 재투자에서만 생깁니다.",
+        "1년에 한 번, 정해진 날에만 리밸런싱하세요. 자주 보면 흔들립니다."
+      ]
+    },
+    creator: {
+      emoji: "🎨",
+      name: "가치 창조 크리에이터",
+      en: "VALUE CREATOR",
+      tagline: "내 머릿속을 상품으로 바꾸는 사람",
+      strength: [
+        "콘텐츠·기술·서비스로 없던 수익을 새로 만들어 냅니다.",
+        "팬과 고객의 신뢰를 오래 유지하는 힘이 있어요.",
+        "한 번 만든 결과물이 여러 번 팔리는 구조를 이해합니다."
+      ],
+      caution: [
+        "초기 수익이 0원인 구간에서 의욕이 꺾이기 쉬워요.",
+        "장비·강의·툴에 쓰는 자기계발 지출이 수익보다 커지지 않게 보세요."
+      ],
+      partner: "cash",
+      partnerDesc: "당신이 만들고, 상대가 현금흐름을 정리합니다. 창작만 하다 새는 돈을 막아 주는 든든한 짝이에요.",
+      tip: [
+        "콘텐츠를 3개 올리고, 반응이 온 하나만 깊게 파세요. 확장은 그 다음입니다.",
+        "AI로 초안·편집·썸네일을 만들어 제작 시간을 3분의 1로 줄이세요.",
+        "채널은 하나에 집중하세요. 두 개를 반씩 하는 것보다 하나를 온전히 키우는 편이 빠릅니다."
+      ]
+    },
+    net: {
+      emoji: "🤝",
+      name: "사람 부자 네트워커",
+      en: "PEOPLE NETWORKER",
+      tagline: "인맥이 곧 자산, 정보가 곧 현금",
+      strength: [
+        "사람과 사람을 잇는 힘이 있어 좋은 정보를 남보다 먼저 듣습니다.",
+        "어려울 때 도움을 받을 수 있는 신뢰를 쌓아 왔어요.",
+        "협업과 소개로 일이 굴러가게 만드는 재주가 있습니다."
+      ],
+      caution: [
+        "호의와 지출의 경계가 흐려져 '밥값'이 그냥 비용이 되기 쉬워요.",
+        "관계를 넓히는 데 쓰는 시간이 내 실력 쌓는 시간을 밀어내지 않게 하세요."
+      ],
+      partner: "guard",
+      partnerDesc: "당신이 사람을 모으면, 상대가 위험한 약속을 걸러 줍니다. 인맥이 손실이 되지 않게 지켜 주는 조합이에요.",
+      tip: [
+        "만남 뒤 24시간 안에 한 줄 메모를 남기세요. 무엇을 좋아하는지, 지금 무엇을 하는지.",
+        "분기마다 한 명에게 먼저 가치를 주세요. 자료, 소개, 리뷰 무엇이든 좋습니다.",
+        "접대·모임비는 월 상한을 정하세요. 그 안에서만 쓰면 관계도 지출도 건강해집니다."
+      ]
+    },
+    guard: {
+      emoji: "🧊",
+      name: "냉철한 리스크 관리자",
+      en: "RISK GUARDIAN",
+      tagline: "잃지 않는 것이 곧 이기는 것",
+      strength: [
+        "손실이 커지기 전에 멈추는 감각이 뛰어납니다.",
+        "계약서·세금·약관처럼 사람들이 놓치는 부분을 꼼꼼히 봅니다.",
+        "원금을 지키는 힘이 있어 오래 살아남습니다."
+      ],
+      caution: [
+        "너무 안전한 곳에만 두면 물가 상승에 뒤처질 수 있어요.",
+        "기회 앞에서 계산만 하다가 판이 닫히는 경우가 있습니다."
+      ],
+      partner: "sniper",
+      partnerDesc: "상대가 기회를 물어 오면, 당신이 위험을 걸러 냅니다. 검증된 기회만 남기는 가장 실속 있는 조합이에요.",
+      tip: [
+        "'잃어도 되는 돈 5%'를 정해 두세요. 그 범위 안에서만 도전하면 마음 편하게 배울 수 있습니다.",
+        "예금만 고집하지 말고 배당·채권·지수 상품으로 나눠 물가를 이기는 구조를 만드세요.",
+        "보험·세금·구독은 1년에 한 번 같은 날 점검하세요. 새는 돈은 대부분 여기서 나옵니다."
+      ]
+    },
+    gambler: {
+      emoji: "🔥",
+      name: "올인 승부사",
+      en: "ALL-IN PLAYER",
+      tagline: "한 번의 판에 크게 거는, 큰 손의 기질",
+      strength: [
+        "결정이 빠르고, 정했으면 끝까지 밀고 갑니다.",
+        "남들이 겁내는 순간에 과감하게 들어가 큰 기회를 잡아요.",
+        "자본을 키우는 추진력이 남다릅니다."
+      ],
+      caution: [
+        "레버리지는 수익도 손실도 함께 키웁니다.",
+        "한 번의 판단 실수가 회복하기 어려운 손실이 될 수 있어요."
+      ],
+      partner: "turtle",
+      partnerDesc: "당신이 크게 벌면, 상대가 오래 지켜 줍니다. 공격수와 골키퍼가 나뉜 팀이 결국 우승합니다.",
+      tip: [
+        "전체 자산의 20%를 넘기지 않는 '승부 자금'을 따로 만드세요. 그 돈만 가지고 싸우면 흔들리지 않습니다.",
+        "들어가기 전에 손절 기준을 숫자로 적어 두세요. 감정이 개입하면 기준은 사라집니다.",
+        "큰 결정 전 3일 냉각 기간을 두세요. 3일 뒤에도 같은 확신이면 그때 실행하세요."
+      ]
+    },
+    saver: {
+      emoji: "🌱",
+      name: "절약형 살림 고수",
+      en: "SMART SAVER",
+      tagline: "새는 돈을 막아 진짜 부자를 만드는 사람",
+      strength: [
+        "새는 돈에 대한 감각이 남들보다 훨씬 예민합니다.",
+        "가성비를 따지는 눈이 좋아 같은 돈으로 더 많은 것을 삽니다.",
+        "작은 금액도 소홀히 여기지 않아 결국 큰돈이 됩니다."
+      ],
+      caution: [
+        "아끼는 데 집중하다 보면 버는 힘을 키울 시기를 놓칠 수 있어요.",
+        "내 시간을 너무 싸게 쓰면 절약보다 손해인 경우가 있습니다."
+      ],
+      partner: "creator",
+      partnerDesc: "당신이 새는 돈을 막고, 상대가 새 수익을 만듭니다. 줄이는 힘과 버는 힘이 만나면 속도가 붙어요.",
+      tip: [
+        "절약해서 아낀 돈은 반드시 '버는 곳'으로 옮기세요. 통장에 남으면 그냥 사라집니다.",
+        "내 시간당 가치를 계산해 보세요. 그보다 싸게 쓰는 일은 줄이는 게 이득입니다.",
+        "리퍼·중고·중고거래를 생활화하되, 반품·보증 조건은 꼭 확인하세요."
+      ]
+    }
+  };
+
+  var TYPE_ORDER = ["cash", "sniper", "turtle", "creator", "net", "guard", "gambler", "saver"];
+
+  /* ------------------------------------------------------------------
+     2. 질문 8개 (각 선택지마다 유형별 점수)
+  ------------------------------------------------------------------ */
+  var QUESTIONS = [
+    {
+      q: "월급날 아침, 통장에 320만 원이 찍혔다.\n제일 먼저 하는 행동은?",
+      options: [
+        { t: "카드값과 고정비부터 정리하고, 남는 돈 자동이체를 건다", s: { cash: 3, saver: 2 } },
+        { t: "벼르던 AI 부업 도구를 결제하고 바로 첫 영상을 만든다", s: { sniper: 3, creator: 1 } },
+        { t: "적립식 ETF 비중을 늘리고 투자 앱은 지운다", s: { turtle: 3, guard: 1 } },
+        { t: "이번 달은 진짜 안 쓴다며 장바구니를 통째로 비운다", s: { saver: 3, cash: 1 } }
+      ]
+    },
+    {
+      q: "고생 끝에 3,000만 원이 생겼다.\n어디에 쓸까?",
+      options: [
+        { t: "오피스텔·원룸 실투자, 레버리지 계산기부터 두드린다", s: { gambler: 3, turtle: 1 } },
+        { t: "절반은 예금·채권, 절반은 지수 ETF로 나눈다", s: { guard: 3, turtle: 2 } },
+        { t: "내가 잘하는 것(콘텐츠·기술)을 상품으로 만들어 판다", s: { creator: 3, sniper: 1 } },
+        { t: "일단 파킹통장에 넣고 3개월은 지켜본다", s: { guard: 2, cash: 2 } }
+      ]
+    },
+    {
+      q: "친구가 \"요즘 이거로 돈 벌더라\"며\n링크를 보냈다. 당신은?",
+      options: [
+        { t: "5분 안에 가입해서 직접 해본다", s: { sniper: 3, creator: 1 } },
+        { t: "누가 얼마나 벌었는지, 수익 구조가 뭔지부터 캔다", s: { guard: 3, cash: 1 } },
+        { t: "주변에서 이걸 필요로 할 사람이 누구인지 떠올린다", s: { net: 3, creator: 1 } },
+        { t: "내 본업과 기존 계획에 도움이 되는지부터 따진다", s: { turtle: 3, saver: 1 } }
+      ]
+    },
+    {
+      q: "정기결제 내역을 보니\n한 달에 12만 원이 조용히 빠져나가고 있다.",
+      options: [
+        { t: "전부 정리하고 꼭 필요한 3만 원만 남긴다", s: { saver: 3, cash: 2 } },
+        { t: "전부 필요한 것들이다. 대신 그만큼 더 벌 방법을 찾는다", s: { creator: 2, sniper: 2 } },
+        { t: "하나씩 '이게 나를 얼마나 부자로 만드나' 따져 본다", s: { guard: 3, saver: 1 } },
+        { t: "금액이 크지 않으니 일단 그대로 둔다", s: { net: 2, gambler: 2 } }
+      ]
+    },
+    {
+      q: "친한 후배가 \"확실한 정보\"라며\n종목 하나를 알려줬다.",
+      options: [
+        { t: "소액이라도 바로 넣어 본다. 안 해보면 모른다", s: { gambler: 3, sniper: 1 } },
+        { t: "손절 라인을 정해 두고 그 선에서만 움직인다", s: { guard: 3, gambler: 1 } },
+        { t: "왜 오르는지 공부하고 내 기준으로 판단한다", s: { turtle: 2, guard: 2 } },
+        { t: "안 한다. 내 돈은 내가 아는 곳에만 둔다", s: { saver: 2, turtle: 2 } }
+      ]
+    },
+    {
+      q: "주말 이틀이 통째로 비었다.\n가장 끌리는 건?",
+      options: [
+        { t: "새 영상이나 글 하나를 끝까지 만들어 올린다", s: { creator: 3, sniper: 1 } },
+        { t: "밀린 가계부와 재무제표를 정리한다", s: { cash: 3, guard: 1 } },
+        { t: "사람을 만나 밥을 먹고 이야기를 나눈다", s: { net: 3 } },
+        { t: "아무것도 안 하고 푹 쉰다. 다음 주에 벌면 된다", s: { turtle: 2, cash: 1 } }
+      ]
+    },
+    {
+      q: "내가 산 자산이 -20%가 됐다.\n당신의 선택은?",
+      options: [
+        { t: "더 산다. 지금이 기회다", s: { gambler: 3 } },
+        { t: "규칙대로 손절한다. 미련은 남기지 않는다", s: { guard: 3, saver: 1 } },
+        { t: "그냥 둔다. 10년 뒤를 보고 산 것이다", s: { turtle: 3 } },
+        { t: "원인을 분석하고 계획을 수정한다", s: { cash: 2, turtle: 1, guard: 1 } }
+      ]
+    },
+    {
+      q: "\"부업으로 100만 원\"과\n\"연봉 10% 인상\" 중 하나만 고른다면?",
+      options: [
+        { t: "부업. 내 이름으로 돈 버는 구조를 만든다", s: { creator: 3, sniper: 1 } },
+        { t: "연봉 인상. 확실하게 오르는 게 낫다", s: { cash: 3, turtle: 1 } },
+        { t: "둘 다. 시간을 쪼개서라도 해낸다", s: { sniper: 3, gambler: 1 } },
+        { t: "조건을 더 따져 보고 결정한다", s: { guard: 3 } }
+      ]
+    }
+  ];
+
+  /* ------------------------------------------------------------------
+     3. 상태
+  ------------------------------------------------------------------ */
+  var current = 0;
+  var answers = new Array(QUESTIONS.length).fill(null);
+  var maxPossible = {};
+  var resultKey = null;
+  var resultPct = 0;
+  var loadingTimer = null;
+  var advanceTimer = null;
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ------------------------------------------------------------------
+     4. 화면 전환
+  ------------------------------------------------------------------ */
+  function showScreen(name) {
+    var screens = document.querySelectorAll(".screen");
+    for (var i = 0; i < screens.length; i++) {
+      screens[i].classList.remove("active");
+    }
+    var target = $("screen-" + name);
+    if (target) {
+      target.classList.add("active");
+    }
+    window.scrollTo(0, 0);
+  }
+
+  /* ------------------------------------------------------------------
+     5. 점수 계산 (문항별 최대치로 정규화 → 유형 편중 방지)
+  ------------------------------------------------------------------ */
+  function buildMaxPossible() {
+    maxPossible = {};
+    TYPE_ORDER.forEach(function (k) { maxPossible[k] = 0; });
+
+    QUESTIONS.forEach(function (question) {
+      var perType = {};
+      TYPE_ORDER.forEach(function (k) { perType[k] = 0; });
+
+      question.options.forEach(function (opt) {
+        Object.keys(opt.s).forEach(function (k) {
+          if (opt.s[k] > perType[k]) { perType[k] = opt.s[k]; }
+        });
+      });
+
+      TYPE_ORDER.forEach(function (k) {
+        maxPossible[k] += perType[k];
+      });
+    });
+  }
+
+  function computeScores() {
+    var earned = {};
+    TYPE_ORDER.forEach(function (k) { earned[k] = 0; });
+
+    answers.forEach(function (choice, qi) {
+      if (choice === null) { return; }
+      var scores = QUESTIONS[qi].options[choice].s;
+      Object.keys(scores).forEach(function (k) {
+        if (typeof earned[k] === "number") { earned[k] += scores[k]; }
+      });
+    });
+
+    var best = TYPE_ORDER[0];
+    var bestPct = -1;
+
+    TYPE_ORDER.forEach(function (k) {
+      var max = maxPossible[k] || 1;
+      var pct = earned[k] / max;
+      if (pct > bestPct + 0.000001) {
+        bestPct = pct;
+        best = k;
+      }
+    });
+
+    return { key: best, ratio: Math.max(0, Math.min(1, bestPct)) };
+  }
+
+  /* ------------------------------------------------------------------
+     6. 질문 렌더
+  ------------------------------------------------------------------ */
+  function renderQuestion() {
+    var question = QUESTIONS[current];
+    var numbers = ["①", "②", "③", "④"];
+
+    $("q-count").innerHTML = "Q" + (current + 1) + " <span>/ " + QUESTIONS.length + "</span>";
+
+    var fill = $("progress-fill");
+    fill.style.width = (((current + 1) / QUESTIONS.length) * 100) + "%";
+
+    var track = document.querySelector(".progress-track");
+    if (track) {
+      track.setAttribute("aria-valuenow", String(current + 1));
+      track.setAttribute("aria-valuemax", String(QUESTIONS.length));
+    }
+
+    $("back-btn").disabled = current === 0;
+
+    var qText = $("q-text");
+    qText.innerHTML = "";
+    question.q.split("\n").forEach(function (line, i) {
+      if (i > 0) { qText.appendChild(document.createElement("br")); }
+      qText.appendChild(document.createTextNode(line));
+    });
+
+    var box = $("options");
+    box.innerHTML = "";
+
+    question.options.forEach(function (opt, i) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "option" + (answers[current] === i ? " selected" : "");
+      btn.style.animationDelay = (i * 0.045) + "s";
+
+      var num = document.createElement("span");
+      num.className = "num";
+      num.setAttribute("aria-hidden", "true");
+      num.textContent = numbers[i];
+
+      var label = document.createElement("span");
+      label.textContent = opt.t;
+
+      btn.appendChild(num);
+      btn.appendChild(label);
+
+      btn.addEventListener("click", function () { choose(i); });
+      box.appendChild(btn);
+    });
+  }
+
+  function choose(index) {
+    answers[current] = index;
+
+    var buttons = $("options").querySelectorAll(".option");
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].classList.remove("selected");
+    }
+    if (buttons[index]) { buttons[index].classList.add("selected"); }
+
+    if (advanceTimer) { clearTimeout(advanceTimer); }
+    advanceTimer = setTimeout(function () {
+      if (current < QUESTIONS.length - 1) {
+        current += 1;
+        renderQuestion();
+      } else {
+        finish();
+      }
+    }, 230);
+  }
+
+  function goBack() {
+    if (current === 0) { return; }
+    current -= 1;
+    renderQuestion();
+  }
+
+  /* ------------------------------------------------------------------
+     7. 결과 계산 + 로딩 연출
+  ------------------------------------------------------------------ */
+  var LOADING_MSG = [
+    "답변 패턴을 읽고 있어요",
+    "8가지 유형과 대조하는 중…",
+    "찰떡 파트너를 찾고 있어요"
+  ];
+
+  function finish() {
+    showScreen("loading");
+
+    var msgIndex = 0;
+    $("loading-sub").textContent = LOADING_MSG[0];
+
+    var msgTimer = setInterval(function () {
+      msgIndex += 1;
+      if (msgIndex < LOADING_MSG.length) {
+        $("loading-sub").textContent = LOADING_MSG[msgIndex];
+      } else {
+        clearInterval(msgTimer);
+      }
+    }, 340);
+
+    if (loadingTimer) { clearTimeout(loadingTimer); }
+    loadingTimer = setTimeout(function () {
+      clearInterval(msgTimer);
+      var outcome = computeScores();
+      resultKey = outcome.key;
+      // 재미용 지수(72~99%)로 환산해 표시
+      resultPct = Math.min(99, Math.round(72 + outcome.ratio * 27));
+      renderResult(resultKey, resultPct, false);
+      showScreen("result");
+      try {
+        if (history.replaceState && location.protocol !== "file:") {
+          history.replaceState(null, "", "?r=" + resultKey);
+        }
+      } catch (err) { /* file:// 등에서는 무시 */ }
+    }, 1000);
+  }
+
+  /* ------------------------------------------------------------------
+     8. 결과 렌더
+  ------------------------------------------------------------------ */
+  function setList(id, items) {
+    var ul = $(id);
+    ul.innerHTML = "";
+    items.forEach(function (text) {
+      var li = document.createElement("li");
+      li.textContent = text;
+      ul.appendChild(li);
+    });
+  }
+
+  function renderResult(key, pct, isShared) {
+    var data = TYPES[key] || TYPES.cash;
+    var partner = TYPES[data.partner] || TYPES.guard;
+
+    $("result-emoji").textContent = data.emoji;
+    $("result-name").textContent = data.name;
+    $("result-en").textContent = data.en || "";
+    $("result-tagline").textContent = data.tagline;
+    $("match-pill").innerHTML = "🧬 부자 DNA 일치도 <b>" + pct + "%</b>";
+
+    setList("list-strength", data.strength);
+    setList("list-caution", data.caution);
+    setList("list-tip", data.tip);
+
+    $("partner-emoji").textContent = partner.emoji;
+    $("partner-name").textContent = partner.name;
+    $("partner-desc").textContent = data.partnerDesc;
+
+    var typeLink = $("type-link");
+    if (typeLink) {
+      typeLink.setAttribute("href", "./types.html#" + (TYPES[key] ? key : "cash"));
+    }
+
+    var banner = $("shared-banner");
+    if (isShared) {
+      banner.hidden = false;
+      banner.textContent = "공유된 결과를 보고 있어요 👀  당신은 어떤 유형일까요?";
+    } else {
+      banner.hidden = true;
+    }
+  }
+
+  /* ------------------------------------------------------------------
+     9. 공유 / 복사
+  ------------------------------------------------------------------ */
+  function shareUrl() {
+    var base = location.origin && location.protocol !== "file:"
+      ? location.origin + location.pathname
+      : location.href.split("?")[0];
+    return base + "?r=" + (resultKey || "cash");
+  }
+
+  function shareText() {
+    var data = TYPES[resultKey] || TYPES.cash;
+    return "🧬 내 안의 부자 DNA는 '" + data.name + "' (" + resultPct + "% 일치)\n" +
+           data.emoji + " " + data.tagline + "\n\n너는 어떤 유형인지 궁금하지 않아?";
+  }
+
+  var toastTimer = null;
+  function toast(message) {
+    var el = $("toast");
+    el.textContent = message;
+    el.classList.add("show");
+    if (toastTimer) { clearTimeout(toastTimer); }
+    toastTimer = setTimeout(function () {
+      el.classList.remove("show");
+    }, 2200);
+  }
+
+  function copyText(text, successMessage) {
+    function done() { toast(successMessage || "링크를 복사했어요! 친구에게 붙여넣기 해보세요 😊"); }
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () {
+        fallbackCopy(text, done);
+      });
+    } else {
+      fallbackCopy(text, done);
+    }
+  }
+
+  function fallbackCopy(text, done) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, ta.value.length);
+
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+    document.body.removeChild(ta);
+
+    if (ok) { done(); }
+    else { toast("복사가 안 됐어요. 주소창의 링크를 직접 복사해 주세요."); }
+  }
+
+  function shareResult() {
+    var url = shareUrl();
+    var text = shareText();
+    var title = "2027 내 안의 부자 DNA 테스트";
+
+    if (navigator.share) {
+      navigator.share({ title: title, text: text, url: url }).catch(function (err) {
+        if (err && err.name === "AbortError") { return; }
+        copyText(text + "\n" + url, "링크를 복사했어요! 친구에게 붙여넣기 해보세요 😊");
+      });
+    } else {
+      copyText(text + "\n" + url, "링크를 복사했어요! 친구에게 붙여넣기 해보세요 😊");
+    }
+  }
+
+  /* ------------------------------------------------------------------
+     10. 재시작
+  ------------------------------------------------------------------ */
+  function startQuiz() {
+    current = 0;
+    answers = new Array(QUESTIONS.length).fill(null);
+    if (loadingTimer) { clearTimeout(loadingTimer); }
+    if (advanceTimer) { clearTimeout(advanceTimer); }
+    showScreen("quiz");
+    renderQuestion();
+  }
+
+  /* ------------------------------------------------------------------
+     11. 이벤트 연결
+  ------------------------------------------------------------------ */
+  $("start-btn").addEventListener("click", startQuiz);
+  $("back-btn").addEventListener("click", goBack);
+  $("share-btn").addEventListener("click", shareResult);
+  $("copy-btn").addEventListener("click", function () {
+    copyText(shareText() + "\n" + shareUrl());
+  });
+  $("restart-btn").addEventListener("click", function () {
+    try {
+      if (history.replaceState && location.protocol !== "file:") {
+        history.replaceState(null, "", location.pathname);
+      }
+    } catch (err) { /* 무시 */ }
+    startQuiz();
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (!$("screen-quiz").classList.contains("active")) { return; }
+    if (e.key >= "1" && e.key <= "4") {
+      var i = parseInt(e.key, 10) - 1;
+      if (QUESTIONS[current].options[i]) { choose(i); }
+    }
+  });
+
+  /* ------------------------------------------------------------------
+     12. 초기화 — 공유 링크(?r=유형)로 들어온 경우
+  ------------------------------------------------------------------ */
+  function boot() {
+    buildMaxPossible();
+
+    var params = new URLSearchParams(location.search);
+    var shared = params.get("r");
+
+    if (shared && TYPES[shared]) {
+      resultKey = shared;
+      // 공유 링크에서는 대표 일치도(74~92%)로 표시
+      resultPct = 74 + (shared.charCodeAt(0) % 7) * 3;
+      renderResult(shared, resultPct, true);
+      showScreen("result");
+      $("restart-btn").textContent = "🔄 나도 테스트하기";
+      return;
+    }
+
+    showScreen("start");
+  }
+
+  boot();
+})();
+</script>
+<script src="./assets/site-v2.js?v=3"></script>
+</body>
+</html>
