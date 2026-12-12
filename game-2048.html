@@ -1597,7 +1597,8 @@
 
   function shareResult() {
     var text = shareText();
-    if (navigator.share) {
+    var coarse = !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
+    if (coarse && navigator.share) {
       navigator.share({ title: "부자 2048 퍼즐", text: text }).catch(function (err) {
         if (err && err.name === "AbortError") { return; }
         copyScore();
