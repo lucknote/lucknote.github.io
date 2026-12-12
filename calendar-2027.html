@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>2027 재물운 캘린더 | 날짜별 재물 점수와 행운 색·숫자</title>
+<meta name="description" content="2026년 12월부터 2027년 12월까지, 내 띠를 고르면 날짜마다 다른 재물운 점수(30~95점)를 대길·무난·주의로 한눈에 보여 줍니다. 날짜를 누르면 그날의 한 줄 재물 조언과 행운의 색·숫자·시간까지 바로 확인할 수 있습니다.">
+<meta name="keywords" content="재물운 캘린더, 2027 재물운, 날짜별 재물운, 일자별 운세, 띠별 재물운, 행운의 색, 행운의 숫자, 2027 운세">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0b0b12">
+<link rel="canonical" href="https://lucknote.github.io/calendar-2027.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="부자 DNA 연구소">
+<meta property="og:title" content="2027 재물운 캘린더 📅 날짜별 재물 점수">
+<meta property="og:description" content="내 띠를 고르면 2026년 12월~2027년 12월 날짜별 재물운이 대길·무난·주의로 한눈에. 날짜를 누르면 행운의 색·숫자까지.">
+<meta property="og:url" content="https://lucknote.github.io/calendar-2027.html">
+<meta property="og:image" content="https://lucknote.github.io/assets/og-main.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="부자 DNA 연구소 — 2027 재물운·신년운세·토정비결·궁합">
+<meta name="twitter:image" content="https://lucknote.github.io/assets/og-main.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2027 재물운 캘린더 📅 날짜별 재물 점수">
+<meta name="twitter:description" content="내 띠를 고르면 2026년 12월~2027년 12월 날짜별 재물운이 대길·무난·주의로 한눈에. 날짜를 누르면 행운의 색·숫자까지.">
+
+<style>
+  :root{
+    --bg:#0a0a10;
+    --card:rgba(255,255,255,.055);
+    --card-line:rgba(255,255,255,.10);
+    --gold:#f7c948;
+    --gold2:#e0a53a;
+    --gold3:#ffe9a8;
+    --txt:#f6f5f2;
+    --sub:#b9b6c2;
+    --mute:#8b8798;
+    --radius:20px;
+    --pagew:480px;
+  }
+
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html{-webkit-text-size-adjust:100%;}
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--txt);
+    font-family:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard",
+                "Malgun Gothic", "맑은 고딕", "Noto Sans KR", Roboto, sans-serif;
+    font-size:17px;
+    line-height:1.65;
+    letter-spacing:-0.01em;
+    word-break:keep-all;
+    overflow-wrap:break-word;
+    min-height:100vh;
+    min-height:100dvh;
+  }
+
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    background:
+      radial-gradient(680px 460px at 50% -8%, rgba(247,201,72,.20), transparent 62%),
+      radial-gradient(520px 420px at 108% 18%, rgba(120,90,255,.16), transparent 66%),
+      radial-gradient(560px 520px at -12% 88%, rgba(40,180,150,.12), transparent 66%),
+      linear-gradient(180deg, #0c0c14 0%, #0a0a10 45%, #080810 100%);
+  }
+
+  .wrap{
+    width:100%;
+    max-width:480px;
+    margin:0 auto;
+    padding:24px 18px calc(38px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .screen{display:none;}
+  .screen.active{display:block; animation:fadeUp .42s cubic-bezier(.22,.9,.28,1) both;}
+
+  @keyframes fadeUp{
+    from{opacity:0; transform:translateY(14px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+  @keyframes pop{
+    0%{transform:scale(.72); opacity:0;}
+    60%{transform:scale(1.06); opacity:1;}
+    100%{transform:scale(1);}
+  }
+  @keyframes glowPulse{
+    0%,100%{opacity:.55; transform:scale(1);}
+    50%{opacity:1; transform:scale(1.06);}
+  }
+
+  /* ================= 타이포 / 공통 요소 ================= */
+  .hero-emoji{
+    font-size:60px; line-height:1;
+    margin:8px 0 16px;
+    filter:drop-shadow(0 10px 30px rgba(247,201,72,.35));
+    animation:pop .7s cubic-bezier(.22,.9,.28,1) both;
+  }
+  h1{
+    font-size:32px;
+    line-height:1.28;
+    font-weight:900;
+    letter-spacing:-0.035em;
+    margin:0 0 14px;
+  }
+  h1 .hl{
+    background:linear-gradient(96deg, var(--gold3) 0%, var(--gold) 42%, var(--gold2) 100%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .eyebrow{
+    font-size:11.5px; font-weight:800; letter-spacing:.18em;
+    color:var(--gold); text-transform:uppercase;
+    margin:0 0 10px;
+  }
+  .lead{
+    font-size:17.5px;
+    line-height:1.65;
+    color:var(--sub);
+    margin:0 0 20px;
+  }
+  .lead b{color:var(--txt); font-weight:700;}
+
+  .chips{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:22px;}
+  .chip{
+    font-size:13.5px; font-weight:700;
+    color:var(--gold3);
+    background:rgba(247,201,72,.10);
+    border:1px solid rgba(247,201,72,.26);
+    border-radius:999px;
+    padding:8px 13px;
+    line-height:1.2;
+  }
+
+  .btn{
+    display:flex; align-items:center; justify-content:center; gap:9px;
+    width:100%;
+    border:none;
+    border-radius:16px;
+    padding:18px 20px;
+    font-family:inherit;
+    font-size:18px;
+    font-weight:800;
+    letter-spacing:-0.02em;
+    cursor:pointer;
+    text-decoration:none;
+    transition:transform .16s ease, box-shadow .2s ease, filter .2s ease, background .18s ease;
+  }
+  .btn:active{transform:scale(.977);}
+  .btn-primary{
+    color:#241a02;
+    background:linear-gradient(135deg, #ffe9a8 0%, var(--gold) 46%, var(--gold2) 100%);
+    box-shadow:0 12px 34px -10px rgba(247,201,72,.75), inset 0 1px 0 rgba(255,255,255,.6);
+  }
+  .btn-primary:hover{filter:brightness(1.04);}
+  .btn-primary:disabled{
+    filter:grayscale(.55) brightness(.8);
+    cursor:default;
+    box-shadow:none;
+  }
+  .btn-ghost{
+    color:var(--txt);
+    background:rgba(255,255,255,.06);
+    border:1px solid var(--card-line);
+    font-size:16px;
+    font-weight:700;
+    padding:15px;
+  }
+  .btn-ghost:hover{background:rgba(255,255,255,.10);}
+  .btn-row{display:flex; gap:9px; margin-top:9px;}
+  .btn-row .btn{flex:1;}
+
+  .note{
+    text-align:center;
+    font-size:13px;
+    color:var(--mute);
+    margin:11px 0 0;
+    line-height:1.6;
+  }
+
+  .ad-placeholder{
+    margin:22px 0;
+    padding:20px 16px;
+    border:1.5px dashed rgba(247,201,72,.40);
+    border-radius:14px;
+    background:rgba(247,201,72,.045);
+    color:#cbbd8e;
+    font-size:13px;
+    font-weight:700;
+    text-align:center;
+    line-height:1.5;
+  }
+
+  .card{
+    background:var(--card);
+    border:1px solid var(--card-line);
+    border-radius:var(--radius);
+    padding:20px 18px;
+    margin-bottom:13px;
+  }
+  .card-title{
+    display:flex; align-items:center; gap:8px;
+    font-size:16px; font-weight:900;
+    letter-spacing:-0.02em;
+    margin:0 0 12px;
+    color:var(--gold3);
+  }
+  .card p{
+    font-size:15.5px;
+    line-height:1.8;
+    color:#e6e3ee;
+    margin:0 0 10px;
+  }
+  .card p:last-child{margin-bottom:0;}
+  .card ul{margin:0; padding:0; list-style:none;}
+  .card li{
+    position:relative;
+    padding-left:18px;
+    margin-bottom:9px;
+    font-size:15.5px;
+    line-height:1.68;
+    color:#e6e3ee;
+  }
+  .card li:last-child{margin-bottom:0;}
+  .card li::before{
+    content:"";
+    position:absolute; left:2px; top:11px;
+    width:6px; height:6px; border-radius:50%;
+    background:var(--gold);
+    opacity:.85;
+  }
+  .card.caution .card-title{color:#ffcf8f;}
+  .card.caution li::before{background:#ff9f6b;}
+  .card ol{margin:0; padding-left:20px; color:#e6e3ee;}
+  .card ol li{padding-left:0; margin-bottom:9px; font-size:15.5px; line-height:1.7;}
+  .card ol li::before{display:none;}
+
+  .mini-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:9px;
+    margin-bottom:13px;
+  }
+  .mini{
+    background:var(--card);
+    border:1px solid var(--card-line);
+    border-radius:14px;
+    padding:13px 12px;
+  }
+  .mini .k{
+    display:block;
+    font-size:11.5px; font-weight:800; letter-spacing:.05em;
+    color:var(--mute);
+    margin-bottom:5px;
+  }
+  .mini .v{
+    display:block;
+    font-size:15px; font-weight:900;
+    color:var(--txt);
+    line-height:1.4;
+    word-break:keep-all;
+  }
+
+  .more-link{
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    margin:16px 0 0; padding:15px 16px;
+    border:1px solid rgba(247,201,72,.30); border-radius:14px;
+    background:rgba(247,201,72,.07);
+    color:var(--gold3); text-decoration:none;
+    font-size:15px; font-weight:800; letter-spacing:-0.02em;
+    text-align:center; line-height:1.45;
+  }
+  .more-link:hover{background:rgba(247,201,72,.12);}
+
+  .info{
+    margin-top:32px;
+    border-top:1px solid rgba(255,255,255,.08);
+    padding-top:24px;
+  }
+  .info h2{
+    font-size:18px; font-weight:900;
+    margin:0 0 10px;
+    letter-spacing:-0.02em;
+  }
+  .info h2.gap{margin-top:22px;}
+  .info p{font-size:15px; line-height:1.8; color:var(--sub); margin:0 0 12px;}
+  .link-cards{
+    list-style:none; margin:0 0 18px; padding:0;
+    display:flex; flex-direction:column; gap:10px;
+  }
+  .link-cards a{
+    display:block; text-decoration:none;
+    background:var(--card); border:1px solid var(--card-line);
+    border-radius:14px; padding:15px 16px;
+    color:var(--txt); font-size:15.5px; font-weight:800;
+    line-height:1.45; letter-spacing:-0.02em;
+  }
+  .link-cards a span{
+    display:block; margin-top:5px;
+    font-size:13.5px; font-weight:600; color:var(--sub);
+  }
+  .link-cards a:hover{border-color:rgba(247,201,72,.40);}
+
+  .disclaimer{
+    font-size:13px; color:var(--mute);
+    line-height:1.75;
+    background:rgba(255,255,255,.035);
+    border:1px solid rgba(255,255,255,.06);
+    border-radius:12px;
+    padding:14px;
+    margin-top:18px;
+  }
+  .copyright{
+    margin-top:24px;
+    text-align:center;
+    font-size:12px;
+    color:#6d697c;
+    line-height:1.7;
+  }
+
+  #toast{
+    position:fixed;
+    left:50%;
+    bottom:calc(28px + env(safe-area-inset-bottom, 0px));
+    transform:translate(-50%, 22px);
+    z-index:50;
+    max-width:340px;
+    padding:13px 20px;
+    border-radius:14px;
+    background:linear-gradient(135deg, #fff4cf, var(--gold));
+    color:#231a03;
+    font-size:15px;
+    font-weight:800;
+    text-align:center;
+    line-height:1.45;
+    box-shadow:0 16px 40px -12px rgba(0,0,0,.8);
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .25s ease, transform .3s cubic-bezier(.22,.9,.28,1);
+  }
+  #toast.show{opacity:1; transform:translate(-50%, 0);}
+
+  .site-foot{
+    width:100%; max-width:var(--pagew); margin:0 auto;
+    padding:26px 18px calc(34px + env(safe-area-inset-bottom, 0px));
+    border-top:1px solid rgba(255,255,255,.08);
+  }
+  .site-foot .fnav{
+    display:flex; flex-wrap:wrap; gap:6px 13px;
+    margin:0 0 14px; padding:0; list-style:none;
+  }
+  .site-foot .fnav a{
+    color:var(--sub); text-decoration:none;
+    font-size:13px; font-weight:700;
+  }
+  .site-foot .fnav a:hover{color:var(--gold3);}
+  .site-foot p{margin:0 0 7px; font-size:12.5px; color:#6d697c; line-height:1.75;}
+  .site-foot a.mail{color:#8b8798;}
+
+  :focus-visible{outline:2px solid var(--gold); outline-offset:3px;}
+
+  @media (max-width:360px){
+    h1{font-size:28px;}
+    .lead{font-size:16.5px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.001s !important; animation-iteration-count:1 !important; transition-duration:.001s !important;}
+  }
+
+  /* ===== SITE-V2 START ===== */
+  :root{ --pagew:600px; }
+
+  .app, .wrap{ max-width:var(--pagew); }
+
+  /* ---- 상단 내비게이션: 1줄 가로 스크롤 ---- */
+  .site-head{
+    position:relative; z-index:20;
+    border-bottom:1px solid rgba(255,255,255,.08);
+    background:rgba(10,10,16,.80);
+    -webkit-backdrop-filter:blur(10px);
+    backdrop-filter:blur(10px);
+  }
+  .site-head-in{
+    width:100%; max-width:var(--pagew); margin:0 auto;
+    padding:10px 14px 8px;
+    display:flex; flex-direction:column; gap:6px;
+    box-sizing:border-box;
+  }
+  .site-brand{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:12.5px; font-weight:800; letter-spacing:.12em;
+    color:var(--gold); text-decoration:none; text-transform:uppercase;
+    line-height:1.3;
+  }
+  .site-brand .dot{
+    width:7px; height:7px; border-radius:50%;
+    background:var(--gold); box-shadow:0 0 12px var(--gold);
+    flex:0 0 auto;
+  }
+  .site-nav{
+    display:flex; flex-direction:row; flex-wrap:nowrap; align-items:center;
+    gap:6px; width:100%;
+    overflow-x:auto; overflow-y:hidden;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none; -ms-overflow-style:none;
+    padding:2px 1px 4px; margin:0;
+  }
+  .site-nav::-webkit-scrollbar{ display:none; width:0; height:0; }
+  .nav-group{
+    display:flex; flex:0 0 auto; flex-wrap:nowrap; align-items:center;
+    gap:6px; width:auto;
+  }
+  .nav-label{ display:none; }
+  .site-nav a{
+    flex:0 0 auto;
+    display:inline-flex; align-items:center; justify-content:center;
+    height:38px; min-height:38px; padding:0 14px;
+    font-size:14px; font-weight:700; line-height:1;
+    color:var(--sub); text-decoration:none;
+    background:rgba(255,255,255,.045);
+    border:1px solid var(--card-line);
+    border-radius:999px; white-space:nowrap;
+    transition:color .16s ease, border-color .16s ease, background .16s ease;
+  }
+  .site-nav a:hover{color:var(--txt); border-color:rgba(247,201,72,.42);}
+  .site-nav a[aria-current="page"]{
+    color:#241a02;
+    background:linear-gradient(135deg,#ffe9a8,var(--gold));
+    border-color:transparent;
+  }
+  @media (min-width:640px){
+    .site-head-in{ padding:12px 18px 10px; }
+    .site-nav a{ height:42px; min-height:42px; padding:0 16px; font-size:14.5px; }
+  }
+
+  /* ---- 본문 가독성 ---- */
+  body{ font-size:17px; line-height:1.7; }
+  .lead{ font-size:17px; line-height:1.72; }
+  .card p, .sec-body{ font-size:16.5px; line-height:1.82; }
+  .card li, .card ol li{ font-size:16.5px; line-height:1.8; }
+  .info p{ font-size:17px; line-height:1.72; }
+  .link-cards a{ font-size:16px; }
+  .link-cards a span{ font-size:14px; color:#bdb9c9; }
+
+  /* ---- 푸터: 글씨·대비 상향 (WCAG AA) ---- */
+  .site-foot{ max-width:var(--pagew); }
+  .site-foot .fnav{ gap:8px 16px; }
+  .site-foot .fnav a{ font-size:13.5px; color:#b8b4c6; }
+  .site-foot p{ font-size:13.5px; line-height:1.78; color:#a6a2b4; }
+  .site-foot a.mail{ color:#d0ccdd; text-decoration:underline; }
+  .copyright{ font-size:13px; color:#a09cad; }
+
+  /* ---- 개발용 광고 자리: 라이브에서는 숨김 (애드센스 로더는 head에 유지) ---- */
+  .ad-placeholder{
+    display:none !important;
+    margin:0 !important; padding:0 !important; border:0 !important;
+  }
+
+  /* ---- 공유 링크 진입 상단 CTA ---- */
+  .share-cta{
+    margin:0 0 18px; padding:16px 16px 15px;
+    border:1px solid rgba(247,201,72,.42); border-radius:18px;
+    background:linear-gradient(150deg, rgba(247,201,72,.17), rgba(247,201,72,.045));
+    text-align:center;
+  }
+  .share-cta[hidden]{ display:none !important; }
+  .share-cta .sc-title{
+    margin:0 0 11px; font-size:15.5px; font-weight:800;
+    color:var(--gold3); letter-spacing:-.02em; line-height:1.45;
+  }
+  .share-cta .btn{ font-size:16.5px; padding:15px 18px; }
+  .share-cta .sc-note{
+    margin:9px 0 0; font-size:12.5px; font-weight:600;
+    color:#b8b4c6; line-height:1.5;
+  }
+
+  /* ---- 결과 이미지 저장 버튼 ---- */
+  .save-card-btn{ margin-top:10px; font-size:16px; padding:15px; }
+  .save-card-btn:disabled{ opacity:.6; }
+
+  /* ---- 다음 테스트·운세 추천 ---- */
+  .rec-block{ margin:26px 0 8px; }
+  .rec-title{
+    display:flex; align-items:center; gap:7px;
+    margin:0 0 11px; font-size:17px; font-weight:900; letter-spacing:-.02em;
+  }
+  .rec-grid{ display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+  .rec-card{
+    display:block; text-decoration:none;
+    background:var(--card); border:1px solid var(--card-line);
+    border-radius:15px; padding:14px 13px 15px;
+    color:var(--txt);
+    transition:border-color .16s ease, background .16s ease;
+  }
+  .rec-card:hover{ border-color:rgba(247,201,72,.42); background:rgba(255,255,255,.075); }
+  .rec-card .re{ display:block; font-size:21px; line-height:1; margin-bottom:7px; }
+  .rec-card .tx{ display:block; min-width:0; }
+  .rec-card b{ display:block; font-size:15.5px; font-weight:900; letter-spacing:-.02em; line-height:1.4; }
+  .rec-card span.rd{ display:block; margin-top:4px; font-size:12.5px; font-weight:600; color:var(--sub); line-height:1.5; }
+  .rec-card.wide{ grid-column:1 / -1; display:flex; align-items:center; gap:12px; }
+  .rec-card.wide .re{ margin:0; font-size:26px; }
+  /* ===== SITE-V2 END ===== */
+
+  .cal-lead-note{
+    font-size:13.5px; font-weight:700; color:var(--mute);
+    margin:-8px 0 18px; line-height:1.6;
+  }
+
+  /* 선택 영역 */
+  .picker{display:flex; flex-direction:column; gap:9px; margin:0 0 14px;}
+  .field{
+    display:flex; align-items:center; gap:10px;
+    background:var(--card); border:1px solid var(--card-line);
+    border-radius:14px; padding:11px 14px;
+  }
+  .field .fk{
+    flex:0 0 auto; min-width:78px;
+    font-size:12px; font-weight:800; letter-spacing:.05em; color:var(--mute);
+  }
+  .field select{
+    flex:1 1 auto; min-width:0; width:100%;
+    -webkit-appearance:none; appearance:none;
+    background:transparent; border:0; padding:4px 22px 4px 0;
+    color:var(--txt); font-family:inherit; font-size:16px; font-weight:800;
+    letter-spacing:-.02em; line-height:1.3;
+    background-image:linear-gradient(45deg, transparent 50%, #b9b6c2 50%), linear-gradient(135deg, #b9b6c2 50%, transparent 50%);
+    background-position:calc(100% - 9px) 55%, calc(100% - 4px) 55%;
+    background-size:5px 5px, 5px 5px;
+    background-repeat:no-repeat;
+  }
+  .field select:focus-visible{outline:2px solid var(--gold); outline-offset:3px; border-radius:6px;}
+  .field select option{background:#14141e; color:var(--txt);}
+
+  /* 월 이동 */
+  .month-bar{
+    display:flex; align-items:center; gap:8px;
+    margin:0 0 12px;
+  }
+  .mbtn{
+    flex:0 0 auto; width:44px; height:44px;
+    display:flex; align-items:center; justify-content:center;
+    border-radius:13px; border:1px solid var(--card-line);
+    background:rgba(255,255,255,.05); color:var(--txt);
+    font-family:inherit; font-size:22px; font-weight:800; line-height:1;
+    cursor:pointer;
+  }
+  .mbtn:hover{background:rgba(255,255,255,.10); border-color:rgba(247,201,72,.35);}
+  .mbtn:disabled{opacity:.35; cursor:default;}
+  .month-pick{flex:1 1 auto; min-width:0;}
+  .month-pick select{
+    width:100%; -webkit-appearance:none; appearance:none;
+    background:var(--card); border:1px solid var(--card-line);
+    border-radius:13px; padding:12px 14px;
+    color:var(--txt); font-family:inherit; font-size:17px; font-weight:900;
+    letter-spacing:-.02em; text-align:center;
+  }
+  .month-pick select option{background:#14141e;}
+
+  /* 요약 */
+  .month-sum{
+    display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px;
+    font-size:13.5px; font-weight:700; color:var(--sub);
+    margin:0 0 12px; line-height:1.6;
+  }
+  .month-sum b{color:var(--txt); font-weight:900;}
+  .month-sum .sep{color:#4d4a5c;}
+
+  /* 범례 */
+  .legend{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 10px;}
+  .lg{
+    display:inline-flex; align-items:center; gap:6px;
+    font-size:12.5px; font-weight:800; color:var(--sub);
+    background:rgba(255,255,255,.04); border:1px solid var(--card-line);
+    border-radius:999px; padding:6px 11px; line-height:1.2;
+  }
+  .lg i{width:10px; height:10px; border-radius:50%; display:inline-block;}
+  .lg.great i{background:linear-gradient(135deg,#ffe9a8,#f7c948);}
+  .lg.normal i{background:#8f8b9e;}
+  .lg.care i{background:#ff8f6b;}
+
+  /* 달력 */
+  .cal{
+    background:rgba(255,255,255,.03);
+    border:1px solid var(--card-line);
+    border-radius:20px; padding:12px 10px 14px;
+    margin:0 0 16px;
+  }
+  .cal-week{
+    display:grid; grid-template-columns:repeat(7, 1fr); gap:4px;
+    margin:0 0 6px; padding:0 2px;
+  }
+  .cal-week span{
+    text-align:center; font-size:11.5px; font-weight:800; letter-spacing:.04em;
+    color:var(--mute); line-height:1.6;
+  }
+  .cal-week span.sun{color:#ff9a86;}
+  .cal-week span.sat{color:#8fb8ff;}
+  .cal-grid{display:grid; grid-template-columns:repeat(7, 1fr); gap:4px;}
+
+  .cell{
+    position:relative;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:1px; height:54px; padding:0;
+    border-radius:12px; border:1px solid transparent;
+    background:rgba(255,255,255,.045);
+    color:#e6e3ee;
+    font-family:inherit; cursor:pointer;
+    transition:transform .12s ease, border-color .16s ease, background .16s ease;
+  }
+  .cell .dn{font-size:14.5px; font-weight:800; line-height:1.1;}
+  .cell .ds{font-size:10.5px; font-weight:800; line-height:1.1; opacity:.85;}
+  .cell.empty{background:transparent; border:0; cursor:default; pointer-events:none;}
+  .cell.great{
+    background:linear-gradient(135deg, #ffe9a8 0%, #f7c948 55%, #e0a53a 100%);
+    color:#241a02; border-color:transparent;
+  }
+  .cell.great .ds{opacity:.72;}
+  .cell.normal{
+    background:rgba(143,139,158,.16);
+    color:#f0eef6; border-color:rgba(255,255,255,.06);
+  }
+  .cell.care{
+    background:rgba(255,120,90,.14);
+    color:#ffc0ad; border-color:rgba(255,120,90,.26);
+  }
+  .cell.today{box-shadow:0 0 0 2px rgba(247,201,72,.55) inset;}
+  .cell.sel{border-color:var(--gold); box-shadow:0 0 0 2px rgba(247,201,72,.45);}
+  .cell:active{transform:scale(.96);}
+  @media (max-width:360px){
+    .cell{height:48px; border-radius:10px;}
+    .cell .dn{font-size:13px;}
+    .cell .ds{font-size:9.5px;}
+  }
+
+  /* 날짜 상세 */
+  .day-panel{
+    background:var(--card); border:1px solid var(--card-line);
+    border-radius:20px; padding:18px 16px; margin:0 0 8px;
+  }
+  .dp-head{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px;}
+  .dp-date{font-size:16px; font-weight:900; letter-spacing:-.02em;}
+  .dp-score{
+    font-size:15px; font-weight:900; color:#241a02;
+    background:linear-gradient(135deg,#ffe9a8,#f7c948);
+    border-radius:999px; padding:5px 12px; line-height:1.2;
+  }
+  .dp-score.normal{color:#f0eef6; background:rgba(143,139,158,.28);}
+  .dp-score.care{color:#ffd8cc; background:rgba(255,120,90,.24);}
+  .dp-tier{font-size:13.5px; font-weight:800; color:var(--gold3); margin:0 0 8px; line-height:1.5;}
+  .dp-tier.care{color:#ffb9a6;}
+  .dp-advice{font-size:16px; line-height:1.75; color:#e9e6f1; margin:0 0 14px;}
+  .dp-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+  .dp-grid .mini{margin:0;}
+  .dp-note{font-size:12.5px; font-weight:700; color:var(--mute); margin:12px 0 0; line-height:1.6;}
+
+  .rate-note{
+    font-size:12.5px; color:var(--mute); line-height:1.7;
+    margin:6px 0 0;
+  }
+
+</style>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6200551485667202"
+       crossorigin="anonymous"></script>
+</head>
+<body>
+<noscript>
+  <p style="margin:0; padding:18px; background:#1a1a24; color:#f6f5f2; text-align:center; font-size:15px; line-height:1.6;">
+    이 페이지는 자바스크립트가 필요합니다. 브라우저 설정에서 자바스크립트를 허용한 뒤 다시 열어 주세요.
+  </p>
+</noscript>
+
+<header class="site-head">
+  <div class="site-head-in">
+    <a class="site-brand" href="./index.html"><span class="dot"></span>부자 DNA 연구소</a>
+    <nav class="site-nav" aria-label="사이트 주요 페이지">
+      <div class="nav-group">
+        <span class="nav-label">테스트</span>
+        <a href="./index.html">부자 DNA</a>
+        <a href="./types.html">8유형 해설</a>
+        <a href="./luck-2026.html">2027 재물운</a>
+      </div>
+      <div class="nav-group">
+        <span class="nav-label">2027 운세</span>
+        <a href="./zodiac-2027.html">띠별 신년운세</a>
+        <a href="./tojeong-2027.html">토정비결</a>
+        <a href="./tarot-today.html">오늘의 금전운</a>
+        <a href="./synergy-2027.html">띠별 궁합</a>
+        <a href="./calendar-2027.html" aria-current="page">재물 캘린더</a>
+      </div>
+      <div class="nav-group">
+        <span class="nav-label">안내</span>
+        <a href="./about.html">사이트 소개</a>
+        <a href="./privacy.html">개인정보처리방침</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+
+<main class="wrap">
+
+  <p class="eyebrow">2027 재물운 캘린더</p>
+  <h1>날짜마다 다른<br><span class="hl">내 재물운</span> 한눈에</h1>
+  <p class="lead">
+    내 띠를 고르면 <b>2026년 12월부터 2027년 12월까지</b> 날짜별 재물운 점수가
+    <b>대길 · 무난 · 주의</b> 세 가지 색으로 표시됩니다. 궁금한 날짜를 누르면
+    그날의 한 줄 재물 조언과 행운의 색·숫자·시간까지 바로 보여 드려요.
+  </p>
+
+  <div class="picker">
+    <label class="field">
+      <span class="fk">내 띠</span>
+      <select id="zodiac-select" aria-label="내 띠 선택"></select>
+    </label>
+    <label class="field">
+      <span class="fk">출생연도</span>
+      <select id="year-select" aria-label="출생연도로 띠 찾기"></select>
+    </label>
+  </div>
+  <p class="cal-lead-note">출생연도를 고르면 띠가 자동으로 맞춰집니다. 기본값은 말띠(1978년)예요.</p>
+
+  <div class="month-bar">
+    <button class="mbtn" id="prev-month" type="button" aria-label="이전 달">‹</button>
+    <div class="month-pick">
+      <select id="month-select" aria-label="보고 싶은 달 선택"></select>
+    </div>
+    <button class="mbtn" id="next-month" type="button" aria-label="다음 달">›</button>
+  </div>
+
+  <p class="month-sum" id="month-sum"></p>
+
+  <div class="legend" aria-hidden="true">
+    <span class="lg great"><i></i>대길</span>
+    <span class="lg normal"><i></i>무난</span>
+    <span class="lg care"><i></i>주의</span>
+  </div>
+
+  <section class="cal" aria-label="일자별 재물운 달력">
+    <div class="cal-week" aria-hidden="true">
+      <span class="sun">일</span><span>월</span><span>화</span><span>수</span>
+      <span>목</span><span>금</span><span class="sat">토</span>
+    </div>
+    <div class="cal-grid" id="cal-grid" role="grid"></div>
+  </section>
+
+  <section class="day-panel" id="day-panel" aria-live="polite"></section>
+
+  <p class="rate-note">
+    점수는 띠와 날짜를 조합해 계산한 재미용 지표이며, 실제 투자·소비 판단을 대신하지 않습니다.
+  </p>
+
+  <div class="ad-placeholder">📢 애드센스 광고 영역 (코드 삽입 위치)</div>
+
+  <section class="info">
+    <h2>2027 재물운 캘린더, 이렇게 봅니다</h2>
+    <p>
+      재물운은 하루에도 조금씩 다르게 흐릅니다. 이 캘린더는 내 띠와 날짜의 기운을 조합해
+      <b>30점에서 95점</b> 사이의 재물 점수를 매기고, 세 단계로 나눠 색으로 보여 줍니다.
+      <b>대길</b>은 계약·협상·큰 지출 결정처럼 미뤄 둔 돈 관련 일을 꺼내기 좋은 날,
+      <b>무난</b>은 평소 흐름대로 움직이면 되는 날, <b>주의</b>는 충동 지출과 보증·대출을
+      한 번 더 생각하는 날입니다.
+    </p>
+    <h2 class="gap">날짜를 누르면 무엇을 알 수 있나요</h2>
+    <p>
+      선택한 날짜의 재물 점수와 함께 그날의 한 줄 조언, 행운의 색과 숫자, 행운의 시간대를
+      보여 줍니다. 행운의 색은 그날의 소품이나 지갑 속 카드 색으로, 행운의 숫자는 금액을
+      정할 때 참고하는 정도로 가볍게 활용해 보세요. 같은 띠·같은 날짜라면 점수는 항상
+      같게 나오도록 계산되어 있습니다.
+    </p>
+    <h2 class="gap">다른 운세도 함께 보기</h2>
+    <p>
+      하루 단위 재물운을 봤다면, 한 해 전체의 큰 흐름도 함께 확인해 보세요.
+      2027 띠별 신년운세와 생년월일로 보는 토정비결, 함께하면 돈이 되는 띠별 궁합까지
+      같은 방식으로 정리해 두었습니다.
+    </p>
+  </section>
+
+  <section class="rec-block" aria-labelledby="rec-title">
+    <h2 class="rec-title" id="rec-title">이어서 보면 좋은 테스트</h2>
+    <div class="rec-grid">
+      <a class="rec-card" href="./zodiac-2027.html"><span class="re">🔮</span><span class="tx"><b>2027 띠별 신년운세</b><span class="rd">띠별로 보는 한 해 큰 흐름</span></span></a>
+      <a class="rec-card" href="./tojeong-2027.html"><span class="re">📜</span><span class="tx"><b>2027 토정비결</b><span class="rd">생년월일로 보는 64괘</span></span></a>
+      <a class="rec-card wide" href="./luck-2026.html"><span class="re">🏆</span><span class="tx"><b>2027 재물운 테스트</b><span class="rd">8문항으로 내 재물운 유형과 행운의 부업 키워드 확인</span></span></a>
+    </div>
+  </section>
+
+  <div class="disclaimer">
+    이 캘린더는 재미와 자기 점검을 위한 콘텐츠이며, 투자 권유나 재무 자문이 아닙니다.
+  </div>
+  <p class="copyright">© 2026 부자 DNA 연구소</p>
+
+</main>
+
+
+<footer class="site-foot">
+  <ul class="fnav">
+    <li><a href="./index.html">부자 DNA 테스트</a></li>
+    <li><a href="./types.html">8유형 해설</a></li>
+    <li><a href="./luck-2026.html">2027 재물운 테스트</a></li>
+    <li><a href="./zodiac-2027.html">2027 띠별 신년운세</a></li>
+    <li><a href="./tojeong-2027.html">2027 토정비결</a></li>
+    <li><a href="./tarot-today.html">오늘의 금전운 타로</a></li>
+    <li><a href="./synergy-2027.html">2027 띠별 궁합</a></li>
+    <li><a href="./calendar-2027.html">2027 재물운 캘린더</a></li>
+    <li><a href="./about.html">사이트 소개</a></li>
+    <li><a href="./privacy.html">개인정보처리방침</a></li>
+  </ul>
+  <p>© 2026 부자 DNA 연구소 · 이 사이트의 모든 테스트와 운세 콘텐츠는 재미와 자기 점검을 위한 것이며, 투자 권유나 재무 자문이 아닙니다.</p>
+  <p>문의: <a class="mail" href="mailto:laniakeab612@gmail.com">laniakeab612@gmail.com</a></p>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+
+(function () {
+  "use strict";
+
+  var ZODIACS = [
+    ["rat", "🐭", "쥐띠"], ["ox", "🐮", "소띠"], ["tiger", "🐯", "호랑이띠"],
+    ["rabbit", "🐰", "토끼띠"], ["dragon", "🐲", "용띠"], ["snake", "🐍", "뱀띠"],
+    ["horse", "🐴", "말띠"], ["goat", "🐐", "양띠"], ["monkey", "🐵", "원숭이띠"],
+    ["rooster", "🐔", "닭띠"], ["dog", "🐶", "개띠"], ["pig", "🐷", "돼지띠"]
+  ];
+
+  var MONTHS = [];
+  (function () {
+    var y = 2026, m = 12;
+    while (y < 2028) {
+      MONTHS.push([y, m]);
+      m += 1;
+      if (m > 12) { m = 1; y += 1; }
+      if (y === 2027 && m === 13) { break; }
+      if (y === 2028) { break; }
+    }
+  })();
+
+  var COLORS = ["붉은색", "주황색", "노란색", "초록색", "하늘색", "남색", "보라색", "흰색", "은색", "금색"];
+  var TIMES = ["오전 7~9시", "오전 9~11시", "점심 12~1시", "오후 2~4시", "오후 5~7시", "저녁 8~10시"];
+
+  var TIER_LABEL = { great: "대길", normal: "무난", care: "주의" };
+  var TIER_LINE = {
+    great: "크게 움직여도 좋은 날",
+    normal: "평소 흐름대로 움직이면 되는 날",
+    care: "한 번 더 확인하고 결정할 날"
+  };
+
+  var ADVICE = {
+    great: [
+      "오늘은 미뤄 둔 돈 이야기를 꺼내기 좋습니다. 계약·협상·청구서 정리 중 하나를 골라 마무리해 보세요.",
+      "큰 지출을 결정하기에 힘이 실리는 날입니다. 사전에 견적을 받아 두면 유리하게 정리됩니다.",
+      "들어오는 돈이 막히지 않는 날입니다. 받을 것이 있다면 오늘 먼저 연락해 보세요.",
+      "사람을 만나 이야기 나누면 돈이 되는 실마리가 보입니다. 점심 약속 하나쯤 잡아 보세요.",
+      "새 수입원을 시작하기 좋은 날입니다. 부업 공고 하나만 훑어도 다음이 이어집니다.",
+      "정리와 확장이 모두 잘 되는 날입니다. 오래 미룬 통장·구독 정리부터 해보세요.",
+      "협상력이 살아 있는 날입니다. 원하는 조건을 한 번 더 말해도 좋습니다.",
+      "운이 등 뒤에서 밀어 주는 날입니다. 큰 결정을 오늘로 당겨도 무리가 없습니다."
+    ],
+    normal: [
+      "평소대로 움직이면 되는 날입니다. 지출은 계획표 안에서만 유지하면 충분합니다.",
+      "큰 변화보다 정리와 점검이 어울립니다. 고정 지출을 한 번 훑어보세요.",
+      "무리하지 않는 선에서 작은 실험을 해보기 좋습니다. 오늘은 정보 수집 위주로.",
+      "사람과의 약속은 부드럽게, 돈 이야기는 짧게. 오늘의 코스는 그 정도가 좋습니다.",
+      "수입도 지출도 잔잔합니다. 다음 달 계획을 적어 두면 나중이 편해집니다.",
+      "한 걸음 쉬어 가는 날입니다. 가계부에 오늘 쓴 것만 적어도 충분합니다.",
+      "결정을 서두르지 않아도 되는 날입니다. 비교 견적은 내일 마무리해도 늦지 않습니다.",
+      "익숙한 루틴이 약이 됩니다. 새 지출보다 이미 쓰는 돈을 다듬어 보세요."
+    ],
+    care: [
+      "충동 지출과 보증·대출은 한 번 더 생각할 날입니다. 결제 전 장바구니에 하루 묵혀 두세요.",
+      "말로 하는 약속이 어긋나기 쉽습니다. 금액이 오가는 일은 문서로 남겨 두세요.",
+      "수입이 늦어질 수 있는 날입니다. 여유 자금을 먼저 확인해 두면 마음이 편합니다.",
+      "큰 결정은 미루는 편이 낫습니다. 오늘은 확인과 점검만 하세요.",
+      "사람에게 돈을 빌려주거나 빌리는 일은 피하세요. 정이 상하기 쉬운 날입니다.",
+      "작은 실수가 비용으로 이어질 수 있습니다. 결제 금액과 계좌를 한 번 더 확인하세요.",
+      "기분에 따라 쓰기 쉬운 날입니다. 카드 대신 현금을 쓰면 흐름이 잡힙니다.",
+      "계약서의 작은 조항을 놓치기 쉽습니다. 서명 전에 한 번 소리 내어 읽어 보세요."
+    ]
+  };
+
+  var state = { z: "horse", y: 2027, m: 1, sel: null };
+
+  function $(id) { return document.getElementById(id); }
+
+  function hash(str) {
+    var h = 2166136261;
+    var s = String(str);
+    for (var i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+
+  function key(y, m, d) { return state.z + "-" + y + "-" + (m < 10 ? "0" + m : m) + "-" + (d < 10 ? "0" + d : d); }
+
+  function scoreOf(y, m, d) { return 30 + (hash(key(y, m, d)) % 66); }
+
+  function tierOf(score) {
+    if (score >= 78) { return "great"; }
+    if (score >= 54) { return "normal"; }
+    return "care";
+  }
+
+  function adviceOf(y, m, d, tier) {
+    var pool = ADVICE[tier];
+    return pool[hash("adv" + key(y, m, d)) % pool.length];
+  }
+
+  function luckyOf(y, m, d) {
+    var h = hash("luck" + key(y, m, d));
+    return {
+      color: COLORS[h % COLORS.length],
+      num: (Math.floor(h / 7) % 9) + 1,
+      time: TIMES[Math.floor(h / 13) % TIMES.length]
+    };
+  }
+
+  function daysInMonth(y, m) {
+    return new Date(y, m, 0).getDate();
+  }
+
+  function pad(n) { return n < 10 ? "0" + n : String(n); }
+
+  var WEEK = ["일", "월", "화", "수", "목", "금", "토"];
+
+  /* ---------------------------------------------------------------- 선택 상자 */
+  function buildSelects() {
+    var zs = $("zodiac-select");
+    zs.innerHTML = "";
+    for (var i = 0; i < ZODIACS.length; i++) {
+      var o = document.createElement("option");
+      o.value = ZODIACS[i][0];
+      o.textContent = ZODIACS[i][1] + " " + ZODIACS[i][2];
+      zs.appendChild(o);
+    }
+    zs.value = state.z;
+
+    var ys = $("year-select");
+    ys.innerHTML = "";
+    var none = document.createElement("option");
+    none.value = "";
+    none.textContent = "출생연도 선택";
+    ys.appendChild(none);
+    for (var y = 2015; y >= 1940; y--) {
+      var op = document.createElement("option");
+      op.value = String(y);
+      op.textContent = y + "년";
+      ys.appendChild(op);
+    }
+    ys.value = "1978";
+
+    var ms = $("month-select");
+    ms.innerHTML = "";
+    for (var k = 0; k < MONTHS.length; k++) {
+      var mo = document.createElement("option");
+      mo.value = MONTHS[k][0] + "-" + pad(MONTHS[k][1]);
+      mo.textContent = MONTHS[k][0] + "년 " + MONTHS[k][1] + "월";
+      ms.appendChild(mo);
+    }
+    ms.value = state.y + "-" + pad(state.m);
+  }
+
+  /* ---------------------------------------------------------------- 달력 그리기 */
+  function renderMonth() {
+    var y = state.y, m = state.m;
+    var grid = $("cal-grid");
+    grid.innerHTML = "";
+
+    var first = new Date(y, m - 1, 1).getDay();
+    var last = daysInMonth(y, m);
+    var today = new Date();
+
+    var great = 0, normal = 0, care = 0, total = 0;
+
+    for (var b = 0; b < first; b++) {
+      var blank = document.createElement("span");
+      blank.className = "cell empty";
+      grid.appendChild(blank);
+    }
+
+    for (var d = 1; d <= last; d++) {
+      var score = scoreOf(y, m, d);
+      var tier = tierOf(score);
+      total += score;
+      if (tier === "great") { great++; } else if (tier === "care") { care++; } else { normal++; }
+
+      var cell = document.createElement("button");
+      cell.type = "button";
+      cell.className = "cell " + tier;
+      cell.setAttribute("data-d", String(d));
+      cell.setAttribute("aria-label", m + "월 " + d + "일, " + score + "점, " + TIER_LABEL[tier]);
+      if (y === today.getFullYear() && m === today.getMonth() + 1 && d === today.getDate()) {
+        cell.className += " today";
+      }
+      if (state.sel === d) { cell.className += " sel"; }
+
+      var num = document.createElement("span");
+      num.className = "dn";
+      num.textContent = String(d);
+      var sc = document.createElement("span");
+      sc.className = "ds";
+      sc.textContent = String(score);
+      cell.appendChild(num);
+      cell.appendChild(sc);
+
+      cell.addEventListener("click", onPick(d));
+      grid.appendChild(cell);
+    }
+
+    var sum = $("month-sum");
+    sum.innerHTML = "";
+    var head = document.createElement("b");
+    head.textContent = y + "년 " + m + "월";
+    sum.appendChild(head);
+    var pieces = ["대길 " + great + "일", "무난 " + normal + "일", "주의 " + care + "일",
+                  "평균 " + Math.round(total / last) + "점"];
+    for (var p = 0; p < pieces.length; p++) {
+      var sep = document.createElement("span");
+      sep.className = "sep";
+      sep.textContent = "·";
+      sum.appendChild(sep);
+      var item = document.createElement("span");
+      item.textContent = pieces[p];
+      sum.appendChild(item);
+    }
+
+    var prev = $("prev-month");
+    var next = $("next-month");
+    var idx = monthIndex(y, m);
+    if (prev) { prev.disabled = idx <= 0; }
+    if (next) { next.disabled = idx >= MONTHS.length - 1; }
+    var ms = $("month-select");
+    if (ms) { ms.value = y + "-" + pad(m); }
+  }
+
+  function monthIndex(y, m) {
+    for (var i = 0; i < MONTHS.length; i++) {
+      if (MONTHS[i][0] === y && MONTHS[i][1] === m) { return i; }
+    }
+    return 0;
+  }
+
+  function onPick(d) {
+    return function () {
+      state.sel = d;
+      var cells = $("cal-grid").querySelectorAll(".cell");
+      for (var i = 0; i < cells.length; i++) { cells[i].classList.remove("sel"); }
+      var target = $("cal-grid").querySelectorAll(".cell.sel");
+      if (!target.length) {
+        var all = $("cal-grid").children;
+        for (var k = 0; k < all.length; k++) {
+          if (all[k].getAttribute && all[k].getAttribute("data-d") === String(d)) {
+            all[k].classList.add("sel");
+          }
+        }
+      }
+      renderDay(d);
+    };
+  }
+
+  function renderDay(d) {
+    var y = state.y, m = state.m;
+    var score = scoreOf(y, m, d);
+    var tier = tierOf(score);
+    var lucky = luckyOf(y, m, d);
+    var weekday = WEEK[new Date(y, m - 1, d).getDay()];
+
+    var panel = $("day-panel");
+    panel.innerHTML = "";
+
+    var head = document.createElement("div");
+    head.className = "dp-head";
+    var date = document.createElement("span");
+    date.className = "dp-date";
+    date.textContent = y + "년 " + m + "월 " + d + "일 (" + weekday + ")";
+    var badge = document.createElement("span");
+    badge.className = "dp-score" + (tier === "great" ? "" : " " + tier);
+    badge.textContent = score + "점";
+    head.appendChild(date);
+    head.appendChild(badge);
+
+    var tl = document.createElement("p");
+    tl.className = "dp-tier" + (tier === "care" ? " care" : "");
+    tl.textContent = TIER_LABEL[tier] + " · " + TIER_LINE[tier];
+
+    var adv = document.createElement("p");
+    adv.className = "dp-advice";
+    adv.textContent = adviceOf(y, m, d, tier);
+
+    var grid = document.createElement("div");
+    grid.className = "dp-grid";
+    var items = [["행운의 색", lucky.color], ["행운의 숫자", lucky.num + ""],
+                 ["행운의 시간", lucky.time], ["재물 점수", score + "점"]];
+    for (var i = 0; i < items.length; i++) {
+      var mini = document.createElement("div");
+      mini.className = "mini";
+      var k = document.createElement("span");
+      k.className = "k";
+      k.textContent = items[i][0];
+      var v = document.createElement("span");
+      v.className = "v";
+      v.textContent = items[i][1];
+      mini.appendChild(k);
+      mini.appendChild(v);
+      grid.appendChild(mini);
+    }
+
+    var note = document.createElement("p");
+    note.className = "dp-note";
+    note.textContent = "같은 띠·같은 날짜라면 점수는 항상 같습니다. 옆 날짜를 눌러 비교해 보세요.";
+
+    panel.appendChild(head);
+    panel.appendChild(tl);
+    panel.appendChild(adv);
+    panel.appendChild(grid);
+    panel.appendChild(note);
+
+    try {
+      if (history.replaceState && location.protocol !== "file:") {
+        history.replaceState(null, "", "?z=" + state.z + "&m=" + y + "-" + pad(m));
+      }
+    } catch (err) { /* 무시 */ }
+  }
+
+  /* ---------------------------------------------------------------- 상태 변경 */
+  function setMonth(y, m) {
+    state.y = y;
+    state.m = m;
+    var last = daysInMonth(y, m);
+    if (state.sel && state.sel > last) { state.sel = last; }
+    renderMonth();
+    if (state.sel) { renderDay(state.sel); }
+  }
+
+  function pickZodiac(code) {
+    state.z = code;
+    var zs = $("zodiac-select");
+    if (zs) { zs.value = code; }
+    renderMonth();
+    if (state.sel) { renderDay(state.sel); }
+  }
+
+  function zodiacOfYear(year) {
+    var idx = ((year - 4) % 12 + 12) % 12;
+    return ZODIACS[idx][0];
+  }
+
+  function boot() {
+    buildSelects();
+
+    var params = new URLSearchParams(location.search);
+    var z = params.get("z");
+    var mm = params.get("m");
+    if (z) {
+      for (var i = 0; i < ZODIACS.length; i++) {
+        if (ZODIACS[i][0] === z) { state.z = z; }
+      }
+    }
+    if (mm && /^\d{4}-\d{2}$/.test(mm)) {
+      var parts = mm.split("-");
+      var yy = parseInt(parts[0], 10);
+      var mo = parseInt(parts[1], 10);
+      if (yy >= 2026 && yy <= 2027 && mo >= 1 && mo <= 12 && monthIndex(yy, mo) >= 0) {
+        state.y = yy;
+        state.m = mo;
+      }
+    }
+
+    var today = new Date();
+    if (state.y === today.getFullYear() && state.m === today.getMonth() + 1) {
+      state.sel = today.getDate();
+    } else {
+      state.sel = 1;
+    }
+
+    buildSelects();
+    renderMonth();
+    renderDay(state.sel);
+
+    $("zodiac-select").addEventListener("change", function () {
+      pickZodiac(this.value);
+    });
+
+    $("year-select").addEventListener("change", function () {
+      var v = parseInt(this.value, 10);
+      if (v >= 1940 && v <= 2015) {
+        pickZodiac(zodiacOfYear(v));
+      }
+    });
+
+    $("month-select").addEventListener("change", function () {
+      var parts = String(this.value).split("-");
+      var yy = parseInt(parts[0], 10);
+      var mo = parseInt(parts[1], 10);
+      if (yy && mo) { setMonth(yy, mo); }
+    });
+
+    $("prev-month").addEventListener("click", function () {
+      var idx = monthIndex(state.y, state.m);
+      if (idx > 0) { setMonth(MONTHS[idx - 1][0], MONTHS[idx - 1][1]); }
+    });
+
+    $("next-month").addEventListener("click", function () {
+      var idx = monthIndex(state.y, state.m);
+      if (idx < MONTHS.length - 1) { setMonth(MONTHS[idx + 1][0], MONTHS[idx + 1][1]); }
+    });
+  }
+
+  boot();
+})();
+
+</script>
+<script src="./assets/site-v2.js"></script>
+</body>
+</html>
