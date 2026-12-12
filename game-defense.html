@@ -217,9 +217,10 @@
     white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
   }
   .wb-track{
-    position:relative; width:46px; height:6px; flex:0 0 auto;
+    position:relative; width:46px; height:6px; flex:0 1 46px; min-width:16px;
     border-radius:99px; background:rgba(255,255,255,.10); overflow:hidden;
   }
+  .wb-track i{ min-width:2px; }
   .wb-track i{
     position:absolute; left:0; top:0; bottom:0; width:0%;
     background:linear-gradient(90deg,#f7c948,#ffe9a8);
@@ -228,7 +229,7 @@
   .wb-btn{
     flex:0 0 auto;
     display:inline-flex; align-items:center; justify-content:center; gap:3px;
-    height:32px; padding:0 9px;
+    height:32px; padding:0 8px;
     border-radius:9px; cursor:pointer;
     border:1px solid rgba(247,201,72,.45);
     background:linear-gradient(180deg,rgba(247,201,72,.22),rgba(247,201,72,.09));
@@ -588,6 +589,12 @@
   }
   .toast.show{ opacity:1; transform:translate(-50%,0); }
 
+  @media (max-width:420px){
+    .wb-status .v{ font-size:12.5px; }
+    .wb-status .l{ font-size:10px; }
+    .wb-ctrls .ic-btn{ width:30px; height:30px; }
+    .wb-btn{ font-size:11.5px; padding:0 7px; }
+  }
   @media (max-width:360px){
     .hud-item b{ font-size:13.5px; }
     .tcard .nm{ font-size:10px; }
@@ -2431,7 +2438,7 @@ function updateHUD(){
   var pct = 0;
   if(G.phase === 'countdown'){
     lab.textContent = '다음 웨이브';
-    val.textContent = Math.ceil(Math.max(0,G.countdown)) + '초 후 시작';
+    val.textContent = Math.ceil(Math.max(0,G.countdown)) + '초 후';
     pct = (1 - G.countdown/Math.max(0.001,G.countdownMax)) * 100;
     nb.disabled = false;
   } else if(G.phase === 'wave'){
