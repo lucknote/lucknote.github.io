@@ -1916,10 +1916,10 @@ function render(){
     ctx.strokeStyle = 'rgba(255,190,240,0.85)';
     ctx.lineWidth = 1.5;
     roundRect(ctx, bx, by, bw, bh, bh); ctx.stroke();
-    ctx.font = '900 ' + Math.max(8, S*0.17).toFixed(1) + 'px ' + FONT_UI;
+    ctx.font = '900 ' + Math.max(9, S*0.19).toFixed(1) + 'px ' + FONT_UI;
     ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
     ctx.fillStyle = '#ffd9f2';
-    ctx.fillText('BOSS · ' + boss.def.name, bx, by + bh + S*0.18);
+    ctx.fillText('BOSS · ' + boss.def.name, bx, by + bh + S*0.21);
     ctx.restore();
   }
   ctx.setTransform(DPR,0,0,DPR,0,0);
@@ -2386,7 +2386,7 @@ function bestText(){
 /* ------------------------------------------------- 22. HUD */
 var $ = function(id){ return document.getElementById(id); };
 var elLife = null, elGold = null, elWave = null, elScore = null;
-var lastHud = { life:-1, gold:-1, wave:-1, score:-1 };
+var lastHud = { life:-1, gold:-1, wave:-1, score:-1, endless:null };
 
 function pulseHud(id){
   var el = $(id);
@@ -2416,9 +2416,10 @@ function updateHUD(){
     refreshTowerBar();
     if(G.selected) refreshTowerPanel();
   }
-  if(lastHud.wave !== G.wave){
-    elWave.textContent = G.wave + '/' + TOTAL_WAVES;
+  if(lastHud.wave !== G.wave || lastHud.endless !== G.endless){
+    elWave.textContent = G.wave + '/' + ((G.endless || G.wave > TOTAL_WAVES) ? '∞' : TOTAL_WAVES);
     lastHud.wave = G.wave;
+    lastHud.endless = G.endless;
   }
   if(lastHud.score !== G.score){
     elScore.textContent = fmt(G.score);
@@ -2779,7 +2780,7 @@ function resetState(){
   G.selected = null; G.armed = null; G.previewCell = null; G.previewType = null;
   G.paused = false; G.speed = 1; G.bossAlive = false; G.endless = false; G.shake = 0;
   G.phase = 'idle';
-  lastHud = { life:-1, gold:-1, wave:-1, score:-1 };
+  lastHud = { life:-1, gold:-1, wave:-1, score:-1, endless:null };
   refreshTowerBar();
   refreshTowerPanel();
   updateHUD();
@@ -2866,8 +2867,8 @@ function saveResultCard(){
   g.addColorStop(1, '#07070e');
   x.fillStyle = g; x.fillRect(0, 0, cw, ch);
 
-  var rg = x.createRadialGradient(cw*0.5, 300, 0, cw*0.5, 340, 760);
-  rg.addColorStop(0, 'rgba(247,201,72,0.26)');
+  var rg = x.createRadialGradient(cw*0.5, 240, 0, cw*0.5, 300, 640);
+  rg.addColorStop(0, 'rgba(247,201,72,0.13)');
   rg.addColorStop(1, 'rgba(247,201,72,0)');
   x.fillStyle = rg; x.fillRect(0, 0, cw, ch);
 
@@ -2936,18 +2937,30 @@ function saveResultCard(){
     x.fillText(s.l, bx + bw/2, by + 132);
   });
 
+  /* 최종 포탑 구성 */
+  var comp = {};
+  G.towers.forEach(function(t){ comp[t.type] = (comp[t.type]||0) + 1; });
+  var compOrder = ['archer','cannon','ice','tesla'].filter(function(k){ return comp[k]; });
+  if(compOrder.length){
+    var icons = compOrder.map(function(k){ return TOWERS[k].icon + ' ×' + comp[k]; });
+    var label = icons.join('    ');
+    x.font = '800 30px ' + FONT_UI;
+    x.fillStyle = 'rgba(230,226,240,0.92)';
+    x.fillText(label, cw*0.5, 905);
+  }
+
   /* 문구 */
   x.font = '700 30px ' + FONT_UI;
   x.fillStyle = 'rgba(185,182,194,0.9)';
   var line = won
     ? '5 · 10 · 15 보스 웨이브까지 모두 막아냈습니다.'
     : '다음엔 코너 길목에 포탑을 몰아 세워 보세요.';
-  x.fillText(line, cw*0.5, 900);
+  x.fillText(line, cw*0.5, 968);
 
   if(G.towers.length){
-    x.font = '800 28px ' + FONT_UI;
-    x.fillStyle = 'rgba(247,201,72,0.9)';
-    x.fillText('최종 포탑 ' + G.towers.length + '기 · 성문 체력 ' + G.life, cw*0.5, 950);
+    x.font = '800 27px ' + FONT_UI;
+    x.fillStyle = 'rgba(247,201,72,0.90)';
+    x.fillText('최종 포탑 ' + G.towers.length + '기 · 성문 체력 ' + G.life, cw*0.5, 1016);
   }
 
   /* 최고 기록 */
@@ -2956,7 +2969,7 @@ function saveResultCard(){
   if(bwv || bsv){
     x.font = '800 26px ' + FONT_UI;
     x.fillStyle = 'rgba(185,182,194,0.75)';
-    x.fillText('최고 기록 · 웨이브 ' + bwv + ' · ' + fmt(bsv) + '점', cw*0.5, 1002);
+    x.fillText('최고 기록 · 웨이브 ' + bwv + ' · ' + fmt(bsv) + '점', cw*0.5, 1064);
   }
 
   /* 구분선 */
@@ -3061,7 +3074,7 @@ function init(){
   if(location.hash.indexOf('debug') >= 0){
     window.__TD = {
       G: G, TOWERS: TOWERS,
-      over: gameOver, win: victory, next: callNextWave,
+      over: gameOver, win: victory, next: callNextWave, start: startGame,
       gold: function(n){ G.gold += n; updateHUD(); },
       wave: function(n){ G.wave = n; updateHUD(); },
       endNow: function(w){ G.wave = w || G.wave; gameOver(); },
