@@ -221,12 +221,20 @@
     line-height:1.2;
   }
   .hud-score b{
+    display:block;
     font-size:26px; font-weight:900; letter-spacing:-.04em; line-height:1.02;
     font-variant-numeric:tabular-nums;
     background:linear-gradient(180deg,#ffffff,#c9d4ff);
     -webkit-background-clip:text; background-clip:text; color:transparent;
     filter:drop-shadow(0 2px 8px rgba(120,150,255,.35));
+    transform-origin:left center;
   }
+  @keyframes scoreBump{
+    0%{transform:scale(1);}
+    32%{transform:scale(1.14);}
+    100%{transform:scale(1);}
+  }
+  .hud-score b.bump{animation:scoreBump .34s cubic-bezier(.2,.9,.3,1.35);}
   .hud-best{
     display:flex; flex-direction:column; gap:1px;
     margin-left:auto; padding-right:2px; text-align:right;
@@ -763,7 +771,7 @@
   var combo = 0, maxCombo = 0, lastClearTurn = -99;
   var refreshLeft = 2, hammerLeft = 1, hammerMode = false, hammerNext = 1000;
   var newBestRun = false;
-  var drag = null, hoverCell = null, pointer = { x: 0, y: 0 };
+  var drag = null, hoverCell = null, pointer = { x: 0, y: 0 }, hammerAim = false;
   var particles = [], floats = [], flashes = [];
   var pops = new Map(), clearing = new Map(), timers = [];
   var shake = 0;
@@ -1200,6 +1208,9 @@
   function addScore(v) {
     if (v <= 0) { return; }
     score += v;
+    scoreEl.classList.remove("bump");
+    void scoreEl.offsetWidth;
+    scoreEl.classList.add("bump");
     if (score > best) {
       best = score;
       if (phase === "playing") { newBestRun = true; }
@@ -1298,7 +1309,7 @@
     refreshLeft = 2; hammerLeft = 1; hammerMode = false; hammerNext = 1000;
     newBestRun = false;
     phase = "playing"; busy = false;
-    drag = null; hoverCell = null;
+    drag = null; hoverCell = null; hammerAim = false;
     particles.length = 0; floats.length = 0; flashes.length = 0;
     pops.clear(); clearing.clear(); timers.length = 0;
     shake = 0; restartArmed = 0;
@@ -1469,6 +1480,7 @@
     if (phase !== "playing" || busy) { return; }
     if (hammerLeft <= 0) { toast("🔨 망치는 없어요 · 1000점마다 충전돼요"); return; }
     hammerMode = !hammerMode;
+    if (!hammerMode) { hoverCell = null; }
     stage.classList.toggle("hammering", hammerMode);
     sfx("ui");
     if (hammerMode) { toast("🔨 부술 3×3 칸을 탭하세요"); }
@@ -1921,7 +1933,10 @@
 
     if (hammerMode && hammerLeft > 0) {
       var cell = cellAt(pt.x, pt.y);
-      if (cell) { smash(cell.r, cell.c); }
+      if (cell) {
+        hoverCell = cell;
+        hammerAim = true;
+      }
       return;
     }
     if (busy) { return; }
@@ -1954,6 +1969,13 @@
   }
 
   function onUp(e) {
+    if (hammerAim) {
+      hammerAim = false;
+      var aim = hoverCell;
+      hoverCell = null;
+      if (aim) { smash(aim.r, aim.c); }
+      return;
+    }
     if (!drag) { return; }
     var pt = canvasPoint(e);
     drag.x = pt.x;
@@ -1972,6 +1994,7 @@
   }
 
   function onCancel() {
+    hammerAim = false;
     if (drag) {
       drag = null;
       stage.classList.remove("grabbing");
