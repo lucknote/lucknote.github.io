@@ -1,6 +1,6 @@
 /* Woofle — audio: small preloaded MP3s, one shared AudioContext-free player.
-   Sound files: CC0 recordings (Kenney) + Woofle의 마림바/칼림바 합성 레이어를
-   tools/build_sfx.py로 섞어 만든다(설정 크레딧 참고). */
+   Sound files: Kenney Interface Sounds(CC0) 원음 + 일부 마림바/칼림바 합성.
+   v3에서 배치·클리어·탭·X 표시음은 합성 없이 원음 한 개로 교체(tools/build_sfx.py). */
 (function (global) {
   'use strict';
 
@@ -13,7 +13,7 @@
     FILES.forEach(function (name) {
       var a = new Audio();
       a.preload = 'auto';
-      a.src = 'assets/sound/' + name + '.mp3?v=2';   // v2: 우드·마림바 사운드 + 캐시 무효화
+      a.src = 'assets/sound/' + name + '.mp3?v=3';   // v3: 배치·클리어를 Kenney 원음 하나로(겹치 합성 제거)
       a.volume = 0.85;
       pool[name] = a;
     });
