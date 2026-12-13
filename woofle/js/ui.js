@@ -274,6 +274,11 @@
 
   /* ---------------------------------------------------------------- audio/ads */
 
+  function buzz(pattern) {
+    if (S.get().haptics === false) return;
+    A.vibrate(pattern);
+  }
+
   function playTap() { A.play('tap', { volume: 0.5 }); }
   function playMark() { A.play('mark', { volume: 0.35, throttle: 55 }); }
   function playPlace() { A.play('place', { volume: 0.55 }); }
@@ -603,8 +608,7 @@
     delete game.marks[E.key(r, c)];
     game.hintCell = null;
     playPlace();
-    A.vibrate(12);
-    if (S.get().haptics === false) { /* noop */ }
+    buzz(12);
     renderBoard();
     $('#hintStrip').textContent = '';
     if (E.solved(game.size, game.dogs) && E.valid(game.size, game.regions, game.dogs)) {
@@ -628,7 +632,7 @@
     game.hearts = Math.max(0, game.hearts - 1);
     game.mistakes++;
     A.play('wrong', { volume: 0.5 });
-    A.vibrate([18, 40, 18]);
+    buzz([18, 40, 18]);
     var heartEls = $$('#hearts svg');
     var idx = game.hearts;
     if (heartEls[idx]) heartEls[idx].classList.add('hit');
@@ -653,7 +657,7 @@
     }
     confetti();
     A.play('win', { volume: 0.7 });
-    A.vibrate([12, 30, 12, 30, 24]);
+    buzz([12, 30, 12, 30, 24]);
     $$('#board .dog').forEach(function (img, i) {
       var el = img.parentNode;
       el.style.animationDelay = (i * 45) + 'ms';
@@ -820,7 +824,7 @@
       '<p>' + (I.lang() === 'ko' ? '막혔을 때 확실한 칸을 알려 드려요.' : 'A certain cell, explained.') + '</p>' +
       '<div class="actions">' +
       '<button class="hint-option" data-sheet="ad"><svg class="ico" width="20" height="20" style="color:var(--wood)"><use href="#i-ad"/></svg><b>' + t('game.hintAd') + '</b><span>' + t('ad.demo') + '</span></button>' +
-      '<button class="hint-option" data-sheet="coin" ' + (coins < HINT_COST ? 'disabled' : '') + '><svg class="ico" width="20" height="20"><use href="#i-coin"/></svg><b>' + t('game.hintCoin', { n: HINT_COST }) + '</b><span>' + coins + '</span></button>' +
+      '<button class="hint-option" data-sheet="coin" ' + (coins < HINT_COST ? 'disabled' : '') + '><svg class="ico" width="20" height="20"><use href="#i-coin"/></svg><b>' + t('game.hintCoin', { n: HINT_COST }) + '</b><span class="bal"><svg viewBox="0 0 24 24"><use href="#i-coin"/></svg>' + coins + '</span></button>' +
       '<button class="btn ghost wide" data-sheet="close">' + t('game.hintLater') + '</button>' +
       '</div>';
     openSheet(body, function (sheet) {
