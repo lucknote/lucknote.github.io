@@ -815,39 +815,165 @@
   var soundOn = true;
   try { soundOn = localStorage.getItem(LS_SOUND) !== "0"; } catch (e) { /* 무시 */ }
 
+  /* ---------- 마스터 버스: 컴프레서 → 로우패스(3kHz) → 짧은 방 울림 ---------- */
+
+  /* 외부 파일 없이 코드로 만드는 짧은 방 울림(임펄스 응답) */
+  function makeRoomIR(ac, seconds, decay) {
+    var len = Math.max(1, Math.floor(ac.sampleRate * seconds));
+    var buf = ac.createBuffer(2, len, ac.sampleRate);
+    var pre = Math.floor(ac.sampleRate * 0.01);   /* 10ms 프리딜레이 — 소리 본체를 흐리지 않게 */
+    for (var ch = 0; ch < 2; ch++) {
+      var d = buf.getChannelData(ch);
+      for (var i = 0; i < len; i++) {
+        if (i < pre) { d[i] = 0; continue; }
+        var k = (i - pre) / (len - pre);
+        d[i] = (Math.random() * 2 - 1) * Math.pow(1 - k, decay);
+      }
+    }
+    return buf;
+  }
+
   function ensureAudio() {
     try {
       if (!audioCtx) {
         var AC = window.AudioContext || window.webkitAudioContext;
         if (!AC) { return null; }
         audioCtx = new AC();
+
         master = audioCtx.createGain();
-        master.gain.value = 0.75;
-        master.connect(audioCtx.destination);
+        master.gain.value = 0.8;
+
+        var comp = audioCtx.createDynamicsCompressor();
+        comp.threshold.value = -20;
+        comp.knee.value = 24;
+        comp.ratio.value = 3;
+        comp.attack.value = 0.004;
+        comp.release.value = 0.22;
+
+        var lp = audioCtx.createBiquadFilter();
+        lp.type = "lowpass";
+        lp.frequency.value = 3000;   /* 날카로운 고역을 덜어 따뜻하게 */
+        lp.Q.value = 0.6;
+
+        var dry = audioCtx.createGain();
+        dry.gain.value = 0.94;
+
+        var conv = audioCtx.createConvolver();
+        try { conv.buffer = makeRoomIR(audioCtx, 0.55, 2.6); } catch (e) { /* 무시 */ }
+        var wet = audioCtx.createGain();
+        wet.gain.value = 0.16;
+
+        master.connect(comp);
+        comp.connect(lp);
+        lp.connect(dry); dry.connect(audioCtx.destination);
+        lp.connect(conv); conv.connect(wet); wet.connect(audioCtx.destination);
       }
-      if (audioCtx.state === "suspended") { audioCtx.resume(); }
+      if (audioCtx.state === "suspended") {
+        var r = audioCtx.resume();
+        if (r && r.catch) { r.catch(function () { /* 무시 */ }); }
+      }
       return audioCtx;
     } catch (err) { return null; }
   }
 
+  /* 팬이 있으면 좌우로 살짝 벌려 공간감을 더한다. */
+  function busOut(pan) {
+    if (!pan || !audioCtx || !audioCtx.createStereoPanner) { return master; }
+    try {
+      var p = audioCtx.createStereoPanner();
+      p.pan.value = Math.max(-1, Math.min(1, pan));
+      p.connect(master);
+      return p;
+    } catch (e) { return master; }
+  }
+
+  /* 안드로이드 햅틱 — 지원 기기에서만, 실패해도 게임은 그대로 */
+  function haptic(pattern) {
+    try {
+      if (soundOn && navigator.vibrate) { navigator.vibrate(pattern); }
+    } catch (e) { /* 무시 */ }
+  }
+
+  /* 기본음 하나 — 사인/삼각파 짧은 감쇠 */
   function tone(freq, o) {
     if (!soundOn) { return; }
     var ac = ensureAudio();
     if (!ac) { return; }
     o = o || {};
     var dur = o.dur || 0.15, gain = o.gain || 0.12, at = o.at || 0;
-    var t0 = ac.currentTime + at;
+    var attack = Math.min(o.attack || 0.006, dur * 0.5);
+    var t0 = ac.currentTime + Math.max(0, at);
     var osc = ac.createOscillator(), g = ac.createGain();
     osc.type = o.type || "sine";
     osc.frequency.setValueAtTime(freq, t0);
-    if (o.slide) { osc.frequency.exponentialRampToValueAtTime(Math.max(20, o.slide), t0 + dur); }
+    if (o.slide) {
+      osc.frequency.exponentialRampToValueAtTime(Math.max(20, o.slide), t0 + (o.slideDur || dur));
+    }
     g.gain.setValueAtTime(0.0001, t0);
-    g.gain.exponentialRampToValueAtTime(Math.max(0.0002, gain), t0 + 0.006);
+    g.gain.exponentialRampToValueAtTime(Math.max(0.0002, gain), t0 + attack);
     g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
     osc.connect(g);
-    g.connect(master);
+    g.connect(busOut(o.pan));
     osc.start(t0);
     osc.stop(t0 + dur + 0.03);
+  }
+
+  /* 나무 막대(마림바·우드블록·칼림바)의 음 — 비정수 배음이 나무 결의 '톡'을 만든다. */
+  function woodTone(freq, o) {
+    if (!soundOn) { return; }
+    var ac = ensureAudio();
+    if (!ac) { return; }
+    o = o || {};
+    var dur = o.dur || 0.34, gain = o.gain || 0.12, at = o.at || 0;
+    var t0 = ac.currentTime + Math.max(0, at);
+    var dest = busOut(o.pan);
+    var parts = o.soft
+      ? [[1, 1, 1], [2, 0.2, 0.45]]
+      : [[1, 1, 1], [2, 0.26, 0.5], [3.93, 0.09, 0.28], [8.1, 0.045, 0.12]];
+    for (var i = 0; i < parts.length; i++) {
+      var osc = ac.createOscillator(), g = ac.createGain();
+      osc.type = i === 0 ? (o.type || "sine") : "sine";
+      osc.frequency.setValueAtTime(freq * parts[i][0], t0);
+      if (o.slide && i === 0) {
+        osc.frequency.exponentialRampToValueAtTime(Math.max(20, o.slide), t0 + (o.slideDur || 0.06));
+      }
+      var peak = Math.max(0.0002, gain * parts[i][1]);
+      var d = Math.max(0.02, dur * parts[i][2]);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(peak, t0 + 0.004);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + d);
+      osc.connect(g); g.connect(dest);
+      osc.start(t0); osc.stop(t0 + d + 0.03);
+    }
+  }
+
+  /* 물방울 '퐁' — 짧은 상향 피치 글라이드 뒤 둥글게 감쇠 */
+  function waterDrop(freq, o) {
+    if (!soundOn) { return; }
+    var ac = ensureAudio();
+    if (!ac) { return; }
+    o = o || {};
+    var dur = o.dur || 0.24, gain = o.gain || 0.1, at = o.at || 0;
+    var to = o.to || freq * 2.1, glide = o.glide || 0.045;
+    var t0 = ac.currentTime + Math.max(0, at);
+    var dest = busOut(o.pan);
+    var osc = ac.createOscillator(), g = ac.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(freq, t0);
+    osc.frequency.exponentialRampToValueAtTime(Math.max(20, to), t0 + glide);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(Math.max(0.0002, gain), t0 + 0.004);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    osc.connect(g); g.connect(dest);
+    osc.start(t0); osc.stop(t0 + dur + 0.03);
+    /* 물방울 표면의 잔물기 */
+    var osc2 = ac.createOscillator(), g2 = ac.createGain();
+    osc2.type = "triangle";
+    osc2.frequency.setValueAtTime(to * 1.5, t0);
+    g2.gain.setValueAtTime(Math.max(0.0002, gain * 0.18), t0);
+    g2.gain.exponentialRampToValueAtTime(0.0001, t0 + Math.min(dur * 0.5, 0.09));
+    osc2.connect(g2); g2.connect(dest);
+    osc2.start(t0); osc2.stop(t0 + 0.12);
   }
 
   function noiseBurst(o) {
@@ -856,12 +982,13 @@
     if (!ac) { return; }
     o = o || {};
     var dur = o.dur || 0.2, gain = o.gain || 0.1, at = o.at || 0;
-    var t0 = ac.currentTime + at;
+    var attack = Math.min(o.attack || 0.002, dur * 0.5);
+    var t0 = ac.currentTime + Math.max(0, at);
     var len = Math.max(1, Math.floor(ac.sampleRate * dur));
     var buf = ac.createBuffer(1, len, ac.sampleRate);
     var data = buf.getChannelData(0);
     for (var i = 0; i < len; i++) {
-      data[i] = (Math.random() * 2 - 1) * (1 - i / len);
+      data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 1.6);
     }
     var src = ac.createBufferSource();
     src.buffer = buf;
@@ -870,57 +997,103 @@
     f.frequency.value = o.freq || 1200;
     f.Q.value = o.q || 0.8;
     var g = ac.createGain();
-    g.gain.setValueAtTime(gain, t0);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(Math.max(0.0002, gain), t0 + attack);
     g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-    src.connect(f); f.connect(g); g.connect(master);
+    src.connect(f); f.connect(g); g.connect(busOut(o.pan));
     src.start(t0);
   }
 
+  /* 펜타토닉(도·레·미·솔·라·도) — 어떤 순서로 쌓아도 귀가 편한 음계 */
   var PENTA = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5];
 
   function sfx(name, o) {
     o = o || {};
     if (!soundOn) { return; }
+    if (name === "place") { name = "land"; }
+
     if (name === "pick") {
-      tone(720, { type: "triangle", dur: 0.06, gain: 0.06, slide: 980 });
+      /* 집기 — 마른 나무 '똑' (짧은 밴드패스 노이즈 + 580→380Hz 25ms) */
+      noiseBurst({ dur: 0.03, gain: 0.07, type: "bandpass", freq: 2100, q: 1.2, attack: 0.001 });
+      tone(580, { type: "sine", dur: 0.025, gain: 0.075, slide: 380, attack: 0.001 });
+      tone(1160, { type: "sine", dur: 0.012, gain: 0.016, attack: 0.001 });
+
     } else if (name === "land") {
-      tone(148, { type: "sine", dur: 0.16, gain: 0.24, slide: 62 });
-      tone(340, { type: "triangle", dur: 0.06, gain: 0.05, slide: 190 });
-      noiseBurst({ dur: 0.07, gain: 0.05, type: "lowpass", freq: 760 });
+      /* 착지 — 묵직하고 포근한 우드블록 '톡!' */
+      woodTone(150, { dur: 0.17, gain: 0.26, slide: 68, slideDur: 0.055, pan: -0.06 });
+      woodTone(300, { dur: 0.06, gain: 0.05, pan: -0.06 });
+      noiseBurst({ dur: 0.012, gain: 0.05, type: "bandpass", freq: 900, q: 0.9, attack: 0.001 });
+      haptic(12);
+
     } else if (name === "ui") {
-      tone(880, { type: "triangle", dur: 0.07, gain: 0.06, slide: 990 });
+      /* 버튼 — 부드러운 마림바 한 음 */
+      woodTone(784, { dur: 0.15, gain: 0.055, soft: true });
+
     } else if (name === "clear") {
       var lines = o.lines || 1, cb = o.combo || 1;
-      var start = Math.min(cb - 1, 3);
+      var step = Math.min(Math.max(0, cb - 1), 3);
       var count = Math.min(5, lines + 1);
+      /* 물방울 '퐁! 퐁!' — 부드러운 상향 피치 글라이드 */
+      waterDrop(420, { dur: 0.26, gain: 0.10, to: 880, glide: 0.045, pan: -0.12 });
+      waterDrop(560, { dur: 0.22, gain: 0.075, to: 1120, glide: 0.04, at: 0.085, pan: 0.14 });
+      /* 칼림바 아르페지오 — 콤보가 높을수록 한 단계씩 올라간다 */
       for (var i = 0; i < count; i++) {
-        var f = PENTA[Math.min(PENTA.length - 1, start + i)];
-        tone(f, { type: "triangle", dur: 0.30, gain: 0.13, at: i * 0.055 });
-        tone(f * 2, { type: "sine", dur: 0.20, gain: 0.045, at: i * 0.055 });
+        var f = PENTA[Math.min(PENTA.length - 1, step + i)];
+        var at = 0.04 + i * 0.062;
+        woodTone(f, { dur: 0.42, gain: 0.095, at: at, soft: true, pan: (i % 2 ? 0.22 : -0.22) });
+        woodTone(f / 2, { dur: 0.34, gain: 0.03, at: at, soft: true });
       }
-      noiseBurst({ dur: 0.24, gain: 0.10, type: "highpass", freq: 2400 });
-      noiseBurst({ dur: 0.34, gain: 0.10, type: "lowpass", freq: 240 });
+      /* 다중 줄 — 포근한 3화음과 긴 잔향 */
+      if (lines >= 2) {
+        var root = PENTA[Math.min(step, 2)];
+        var chord = [root, root * 1.25, root * 1.5];
+        for (var ci = 0; ci < chord.length; ci++) {
+          woodTone(chord[ci], { dur: 0.85, gain: 0.055, at: 0.16 + ci * 0.055, soft: true, pan: (ci - 1) * 0.3 });
+        }
+      }
+      noiseBurst({ dur: 0.2, gain: 0.03, type: "lowpass", freq: 1500, attack: 0.03 });
+      haptic([16, 24, 28]);
+
     } else if (name === "allclear") {
-      var notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
+      /* 올 클리어 — 마림바 3화음 아르페지오 + 물방울 + 긴 잔향 */
+      var notes = [523.25, 659.25, 783.99, 1046.5];
       for (var n = 0; n < notes.length; n++) {
-        tone(notes[n], { type: "triangle", dur: 0.55, gain: 0.12, at: n * 0.085 });
-        tone(notes[n] / 2, { type: "sine", dur: 0.5, gain: 0.05, at: n * 0.085 });
+        woodTone(notes[n], { dur: 1.15 - n * 0.1, gain: 0.085, at: n * 0.1, soft: true, pan: (n % 2 ? 0.25 : -0.25) });
       }
-      noiseBurst({ dur: 0.5, gain: 0.09, type: "highpass", freq: 3200 });
+      waterDrop(523.25, { dur: 0.3, gain: 0.07, to: 1046.5, glide: 0.05, at: 0.44 });
+      tone(130.81, { type: "sine", dur: 1.5, gain: 0.045, at: 0.02, attack: 0.08 });
+      haptic([20, 30, 40, 40]);
+
     } else if (name === "over") {
-      var down = [392.0, 329.63, 261.63, 196.0, 146.83];
+      /* 게임오버 — 날카로운 부저 대신 차분하게 내려가는 마림바 3음(솔·미·도) */
+      var down = [392.0, 329.63, 261.63];
       for (var d = 0; d < down.length; d++) {
-        tone(down[d], { type: "sawtooth", dur: 0.42, gain: 0.085, at: d * 0.13 });
-        tone(down[d] / 2, { type: "sine", dur: 0.5, gain: 0.06, at: d * 0.13 });
+        woodTone(down[d], { dur: 0.9 - d * 0.08, gain: 0.105, at: d * 0.19, soft: true, pan: (1 - d) * 0.2 });
       }
+      tone(130.81, { type: "sine", dur: 1.4, gain: 0.04, at: 0.05, attack: 0.1 });
+      haptic([18, 40, 18]);
+
     } else if (name === "hammer") {
-      noiseBurst({ dur: 0.2, gain: 0.16, type: "bandpass", freq: 1100, q: 0.7 });
-      tone(110, { type: "square", dur: 0.13, gain: 0.12, slide: 55 });
+      /* 망치 — 묵직한 저음 나무 쿵 + 부드러운 파편 */
+      woodTone(96, { dur: 0.32, gain: 0.3, slide: 52, slideDur: 0.09 });
+      woodTone(192, { dur: 0.1, gain: 0.06 });
+      noiseBurst({ dur: 0.26, gain: 0.1, type: "lowpass", freq: 900, attack: 0.004 });
+      noiseBurst({ dur: 0.18, gain: 0.035, type: "bandpass", freq: 2600, q: 0.7, at: 0.02 });
+      haptic(30);
+
     } else if (name === "refresh") {
-      var up = [659.25, 880, 1174.66];
-      for (var u = 0; u < up.length; u++) {
-        tone(up[u], { type: "sine", dur: 0.12, gain: 0.07, at: u * 0.055 });
+      /* 트레이 교체 — 종이·나무 타일 셔플 3연타 */
+      for (var r = 0; r < 3; r++) {
+        noiseBurst({ dur: 0.08, gain: 0.055, type: "bandpass", freq: 1500 + r * 320, q: 0.9, at: r * 0.075, attack: 0.008 });
+        woodTone(300 + r * 45, { dur: 0.06, gain: 0.028, at: r * 0.075, soft: true });
       }
+      haptic([8, 30, 8]);
+
+    } else if (name === "invalid") {
+      /* 배치 불가·취소 — 아주 낮고 짧은 둔탁한 톡(110→75Hz 30ms) */
+      tone(110, { type: "sine", dur: 0.03, gain: 0.085, slide: 75, attack: 0.001 });
+      noiseBurst({ dur: 0.022, gain: 0.018, type: "lowpass", freq: 520, attack: 0.001 });
+      haptic(6);
     }
   }
 
@@ -1987,6 +2160,8 @@
       stage.classList.remove("grabbing");
       placePiece(slot, p, t.r, t.c);
     } else {
+      /* 판 위에 놓았는데 자리가 없을 때만 둔탁한 톡 */
+      if (drag && drag.overBoard) { sfx("invalid"); }
       drag = null;
       stage.classList.remove("grabbing");
       syncHud();
@@ -1996,6 +2171,7 @@
   function onCancel() {
     hammerAim = false;
     if (drag) {
+      if (drag.overBoard) { sfx("invalid"); }
       drag = null;
       stage.classList.remove("grabbing");
     }
@@ -2253,7 +2429,12 @@
       };
     },
     canPlace: canPlace,
-    fullLines: fullLines
+    fullLines: fullLines,
+    sfx: sfx,
+    audio: function () {
+      ensureAudio();
+      return audioCtx ? { state: audioCtx.state, sampleRate: audioCtx.sampleRate, master: !!master } : null;
+    }
   };
 })();
 </script>
