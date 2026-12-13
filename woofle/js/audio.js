@@ -1,5 +1,6 @@
 /* Woofle — audio: small preloaded MP3s, one shared AudioContext-free player.
-   Sound files are CC0 recordings (see settings credits). */
+   Sound files: CC0 recordings (Kenney) + Woofle의 마림바/칼림바 합성 레이어를
+   tools/build_sfx.py로 섞어 만든다(설정 크레딧 참고). */
 (function (global) {
   'use strict';
 

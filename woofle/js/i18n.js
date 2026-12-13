@@ -119,7 +119,7 @@
         off: '꺼짐',
         version: '버전',
         credits: '사운드 크레딧',
-        creditsBody: '효과음: Kenney (CC0), OpenGameArt (CC0). 폰트: Baloo 2, Jua (SIL OFL).',
+        creditsBody: '효과음: Kenney (CC0) · Woofle synth. 폰트: Baloo 2, Jua (SIL OFL).',
         close: '닫기'
       },
       tutorial: {
@@ -274,7 +274,7 @@
         off: 'Off',
         version: 'Version',
         credits: 'Sound credits',
-        creditsBody: 'SFX: Kenney (CC0), OpenGameArt (CC0). Fonts: Baloo 2, Jua (SIL OFL).',
+        creditsBody: 'SFX: Kenney (CC0) · Woofle synth. Fonts: Baloo 2, Jua (SIL OFL).',
         close: 'Close'
       },
       tutorial: {
