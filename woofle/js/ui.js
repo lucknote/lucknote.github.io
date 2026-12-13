@@ -23,6 +23,8 @@
   ];
 
   var HINT_COST = 30;
+  var TREAT_NEED = 3;      // 연속 정답 3마리 = 간식
+  var TREAT_COINS = 15;    // 간식 보너스 코인
   var data = null;
   var stages = [];
   var byId = {};
@@ -99,7 +101,8 @@
   function boot() {
     var st = S.get();
     I.setLang(st.lang || I.detect());
-    A.setEnabled(st.sound !== false);
+    A.setEnabled(st.sound === true);       // v4: 효과음 기본 OFF
+    A.setBgm(st.bgm !== false);            // v4: BGM 기본 ON (첫 터치에서 재생)
     A.preload();
 
     fetch('assets/data/puzzles.json', { cache: 'force-cache' })
@@ -225,6 +228,8 @@
     if (use) use.setAttribute('href', I.lang() === 'ko' ? '#i-flag-kr' : '#i-flag-us');
     $('.lang-btn .lang-label').textContent = I.lang() === 'ko' ? 'KO' : 'EN';
 
+    renderBgmBtn();
+
     // brand subtitle uses the current language
     $('.brand p').textContent = t('app.tagline');
     $('.brand small').textContent = I.lang() === 'ko' ? '우플' : '';
@@ -345,14 +350,20 @@
       finished: false,
       hintCell: null,
       drag: null,
-      lastTap: null
+      lastTap: null,
+      streak: 0,
+      treats: 0,
+      startedAt: Date.now()
     };
     if (restore && restore.dogs && restore.dogs.length === st.size) {
       game.dogs = restore.dogs.slice();
       game.marks = restore.marks || {};
       game.hearts = Math.max(1, restore.hearts || 3);
       game.mistakes = restore.mistakes || 0;
+      game.startedAt = Date.now();   // 이어하기는 시간 보너스 새로 시작
     }
+    var banner = $('#treatBanner');
+    if (banner) banner.classList.remove('show');
     $('#gameTitle').textContent = stageLabel(st);
     $('#gameSub').textContent = chapterName(st.chapter) + ' · ' + st.size + '×' + st.size;
     $('#hintStrip').textContent = '';
@@ -388,8 +399,13 @@
       finished: false,
       hintCell: null,
       drag: null,
-      lastTap: null
+      lastTap: null,
+      streak: 0,
+      treats: 0,
+      startedAt: Date.now()
     };
+    var banner0 = $('#treatBanner');
+    if (banner0) banner0.classList.remove('show');
     $('#gameTitle').textContent = t('game.dailyLabel');
     $('#gameSub').textContent = new Date().getMonth() + 1 + '/' + new Date().getDate() + ' · ' + pz.size + '×' + pz.size;
     $('#trayLabel').textContent = 'DAILY · ' + pz.size + '×' + pz.size;
@@ -440,7 +456,7 @@
     var area = $('#boardArea');
     var shell = $('#boardShell');
     var w = area.clientWidth - 18;   // tray padding + border
-    var h = area.clientHeight - 126 - 66; // tray chrome + toolbar
+    var h = area.clientHeight - 134 - 66; // tray chrome(간식 게이지 포함) + toolbar
     var pad = 12 + 2;                // shell padding + border
     var avail = Math.min(w, h) - pad;
     var size = Math.max(180, Math.min(360, Math.floor(avail)));
@@ -506,6 +522,17 @@
     $$('#modeSwitch button').forEach(function (b) {
       b.classList.toggle('on', b.dataset.mode === game.mode);
     });
+    renderTreat();
+  }
+
+  function renderTreat() {
+    var bar = $('#treatBar');
+    if (!bar) return;
+    var n = game ? Math.max(0, Math.min(TREAT_NEED, game.streak)) : 0;
+    $$('#treatBar .tb-slot').forEach(function (el, i) {
+      el.classList.toggle('on', i < n);
+    });
+    bar.setAttribute('aria-label', t('game.treatAria') + ' ' + n + '/' + TREAT_NEED);
   }
 
   function scheduleSave() {
@@ -607,16 +634,208 @@
       wrongShake(r, c);
       return;
     }
+    var size = game.size;
+    var autoX = S.get().autoX !== false;
+    var beforeF = autoX ? E.forbidden(size, game.regions, game.dogs) : {};
     game.dogs[r] = c;
     delete game.marks[E.key(r, c)];
     game.hintCell = null;
+
+    // 🦴 퍼펙트 스트릭: 정답을 연속 3마리 맞히면 간식 보너스 (스포일러 0%)
+    game.streak = Math.min(TREAT_NEED, game.streak + 1);
+    var served = game.streak >= TREAT_NEED && !game.treatPending;
+
     playPlace();
     buzz(12);
     renderBoard();
     $('#hintStrip').textContent = '';
+
+    var afterF = autoX ? E.forbidden(size, game.regions, game.dogs) : {};
+    var el = cellEl(r, c);
+    if (el) burst(el, { count: 7, spread: el.offsetWidth * 0.62, size: 10 });
+    scanUnits(r, c);
+    if (autoX) settledCells(r, c, beforeF, afterF);
+
+    if (served) {
+      // 게이지가 3칸 다 찬 모습을 잠깐 보여 준 뒤 간식 타임
+      game.treatPending = true;
+      setTimeout(function () {
+        if (!game) return;
+        serveTreat();                       // 게이지는 3칸 그대로 둔 채 축하 연출
+        setTimeout(function () {
+          if (!game) return;
+          game.streak = 0;
+          game.treatPending = false;
+          renderTreat();
+        }, 800);
+      }, 320);
+    }
+
     if (E.solved(game.size, game.dogs) && E.valid(game.size, game.regions, game.dogs)) {
       finishWin();
     }
+  }
+
+  /* ------------------------------------------------ hand-feel FX helpers */
+
+  function rectIn(el) {
+    var shell = $('#boardShell');
+    if (!shell) return null;
+    var a = el.getBoundingClientRect();
+    var b = shell.getBoundingClientRect();
+    return { x: a.left - b.left, y: a.top - b.top, w: a.width, h: a.height };
+  }
+
+  function burst(el, opts) {
+    var fx = $('#fx');
+    if (!fx || !el) return;
+    opts = opts || {};
+    var b = rectIn(el);
+    if (!b) return;
+    var n = opts.count || 7;
+    var kinds = ['paw', 'star', 'heart', 'star', 'paw', 'star', 'bone'];
+    for (var i = 0; i < n; i++) {
+      var kind = opts.kind || kinds[i % kinds.length];
+      var p = document.createElement('span');
+      var size = Math.round((opts.size || 10) * (0.7 + Math.random() * 0.7));
+      p.className = 'p ' + kind;
+      p.style.width = size + 'px';
+      p.style.height = size + 'px';
+      var cx = b.x + b.w / 2 - size / 2;
+      var cy = b.y + b.h / 2 - size / 2;
+      var ang = (Math.PI * 2 * i) / n + (Math.random() * 0.7 - 0.35);
+      var dist = (opts.spread || 34) * (0.5 + Math.random() * 0.8);
+      p.style.setProperty('--x', cx.toFixed(1) + 'px');
+      p.style.setProperty('--y', cy.toFixed(1) + 'px');
+      p.style.setProperty('--dx', (Math.cos(ang) * dist).toFixed(1) + 'px');
+      p.style.setProperty('--dy', (Math.sin(ang) * dist - b.h * 0.16).toFixed(1) + 'px');
+      p.style.setProperty('--s', (0.7 + Math.random() * 0.5).toFixed(2));
+      p.style.setProperty('--rot', Math.round(-170 + Math.random() * 340) + 'deg');
+      p.innerHTML = '<svg viewBox="0 0 24 24"><use href="#i-' + kind + '"/></svg>';
+      fx.appendChild(p);
+      (function (node) {
+        setTimeout(function () { if (node.parentNode) node.parentNode.removeChild(node); }, 840);
+      })(p);
+    }
+  }
+
+  /** 완성된 행·열을 금빛 밴드로 한 번 훑는다 */
+  function scanUnits(r, c) {
+    var fx = $('#fx');
+    var size = game.size;
+    var rowA = cellEl(r, 0), rowB = cellEl(r, size - 1);
+    var colA = cellEl(0, c), colB = cellEl(size - 1, c);
+    var ra, rb, ca, cb;
+    if (rowA && rowB) {
+      ra = rectIn(rowA); rb = rectIn(rowB);
+      if (ra && rb) {
+        var band = document.createElement('div');
+        band.className = 'scan r';
+        band.style.left = ra.x + 'px';
+        band.style.top = ra.y + 'px';
+        band.style.width = (rb.x + rb.w - ra.x) + 'px';
+        band.style.height = ra.h + 'px';
+        band.style.setProperty('--ox', (((c + 0.5) / size) * 100).toFixed(1) + '%');
+        fx.appendChild(band);
+        setTimeout(function () { if (band.parentNode) band.parentNode.removeChild(band); }, 640);
+      }
+    }
+    if (colA && colB) {
+      ca = rectIn(colA); cb = rectIn(colB);
+      if (ca && cb) {
+        var band2 = document.createElement('div');
+        band2.className = 'scan c';
+        band2.style.left = ca.x + 'px';
+        band2.style.top = ca.y + 'px';
+        band2.style.width = ca.w + 'px';
+        band2.style.height = (cb.y + cb.h - ca.y) + 'px';
+        band2.style.setProperty('--oy', (((r + 0.5) / size) * 100).toFixed(1) + '%');
+        fx.appendChild(band2);
+        setTimeout(function () { if (band2.parentNode) band2.parentNode.removeChild(band2); }, 640);
+      }
+    }
+  }
+
+  /** 방금 확정된(자동 X가 새로 생긴) 칸을 가까운 순서로 차례로 반짝 */
+  function settledCells(r, c, beforeF, afterF) {
+    var size = game.size;
+    var list = [];
+    for (var rr = 0; rr < size; rr++) {
+      for (var cc = 0; cc < size; cc++) {
+        if (game.dogs[rr] === cc) continue;
+        var k = E.key(rr, cc);
+        if (afterF[k] && !beforeF[k]) {
+          list.push({ r: rr, c: cc, d: Math.abs(rr - r) + Math.abs(cc - c) });
+        }
+      }
+    }
+    list.sort(function (a, b) { return a.d - b.d; });
+    list.forEach(function (it, i) {
+      var el = cellEl(it.r, it.c);
+      if (!el) return;
+      setTimeout(function () {
+        if (!game) return;
+        el.classList.remove('settled');
+        void el.offsetWidth;
+        el.classList.add('settled');
+        setTimeout(function () { el.classList.remove('settled'); }, 700);
+      }, i * 26);
+    });
+    // 구역이 한 번에 여러 칸 정리되면 구역 테두리도 금빛으로
+    if (list.length >= 2) {
+      var reg = game.regions[r][c];
+      for (var a = 0; a < size; a++) {
+        for (var b = 0; b < size; b++) {
+          if (game.regions[a][b] !== reg) continue;
+          var cell = cellEl(a, b);
+          if (!cell) continue;
+          cell.classList.remove('reg-done');
+          void cell.offsetWidth;
+          cell.classList.add('reg-done');
+          (function (node) { setTimeout(function () { node.classList.remove('reg-done'); }, 950); })(cell);
+        }
+      }
+    }
+  }
+
+  function fmtTime(sec) {
+    var m = Math.floor(sec / 60);
+    var s2 = sec % 60;
+    return m + ':' + (s2 < 10 ? '0' + s2 : s2);
+  }
+
+  /** 🦴 간식 타임 — 게이지가 다 차면 +15 코인 */
+  function serveTreat() {
+    if (!game) return;
+    game.treats++;
+    S.addCoins(TREAT_COINS);
+    var bar = $('#treatBar');
+    if (bar) {
+      bar.classList.remove('ring');
+      void bar.offsetWidth;
+      bar.classList.add('ring');
+    }
+    var coins = $('#coinCount');
+    if (coins) {
+      coins.textContent = S.get().coins;
+      var pill = coins.closest('.coin-pill') || coins.parentNode;
+      if (pill && pill.classList) {
+        pill.classList.remove('bump');
+        void pill.offsetWidth;
+        pill.classList.add('bump');
+        setTimeout(function () { pill.classList.remove('bump'); }, 620);
+      }
+    }
+    var banner = $('#treatBanner');
+    if (banner) {
+      banner.classList.add('show');
+      clearTimeout(banner._t);
+      banner._t = setTimeout(function () { banner.classList.remove('show'); }, 1600);
+    }
+    burst(bar || $('#boardShell'), { kind: 'bone', count: 8, spread: 52, size: 13 });
+    burst(bar || $('#boardShell'), { kind: 'star', count: 6, spread: 70, size: 9 });
+    A.play('coin', { volume: 0.5 });
+    buzz([10, 26, 10]);
   }
 
   function removeDog(r, c) {
@@ -632,10 +851,24 @@
       el.classList.add('wrong');
       setTimeout(function () { el.classList.remove('wrong'); }, 460);
     }
+    var shell = $('#boardShell');
+    if (shell) {
+      shell.classList.remove('shake');
+      void shell.offsetWidth;
+      shell.classList.add('shake');
+      setTimeout(function () { shell.classList.remove('shake'); }, 470);
+    }
+    var flash = $('#boardFlash');
+    if (flash) {
+      flash.classList.remove('on');
+      void flash.offsetWidth;
+      flash.classList.add('on');
+    }
+    game.streak = 0;                    // 한 번 틀리면 간식 게이지는 처음부터
     game.hearts = Math.max(0, game.hearts - 1);
     game.mistakes++;
     A.play('wrong', { volume: 0.5 });
-    buzz([18, 40, 18]);
+    buzz([30, 40, 30]);
     var heartEls = $$('#hearts svg');
     var idx = game.hearts;
     if (heartEls[idx]) heartEls[idx].classList.add('hit');
@@ -650,7 +883,14 @@
     game.finished = true;
     var stars = Math.max(1, Math.min(3, game.hearts));
     var firstClear = !game.daily && S.stars(game.id) === 0;
-    var coins = 10 + stars * 5 + (firstClear ? 15 : 0);
+    var base = 10 + stars * 5;
+    var first = firstClear ? 15 : 0;
+    var perfect = game.mistakes === 0 ? 10 : 0;          // 정확도 보너스
+    var elapsed = Math.max(0, Math.round((Date.now() - (game.startedAt || Date.now())) / 1000));
+    var par = Math.round(game.size * game.size * 1.75);  // 5×5 ≈ 44초, 8×8 ≈ 112초
+    var speed = elapsed <= par ? 5 : 0;                  // 타임 보너스
+    var coins = base + first + perfect + speed;
+    var meta = { base: base, first: first, perfect: perfect, speed: speed, elapsed: elapsed, treats: game.treats || 0 };
     S.addCoins(coins);
     if (game.daily) {
       S.setDaily(game.dailyKey, stars);
@@ -667,7 +907,7 @@
       el.classList.add('win-pop');
     });
     $('#hintStrip').innerHTML = '<strong>' + t('win.perfect') + '</strong>';
-    setTimeout(function () { openWin(stars, coins, firstClear); }, 720);
+    setTimeout(function () { openWin(stars, coins, firstClear, meta); }, 720);
   }
 
   function confetti() {
@@ -697,6 +937,7 @@
     void veil.offsetHeight;
     requestAnimationFrame(function () { veil.classList.add('show'); });
     veil._onClose = onClose || null;
+    A.duck(true);
     var sheet = veil.querySelector('.sheet');
     if (onMount) onMount(sheet);
     veil.onclick = function (ev) {
@@ -719,10 +960,16 @@
     var cb = veil._onClose;
     veil._onClose = null;
     veil.onclick = null;
+    A.duck(false);
     if (cb) cb();
   }
 
-  function openWin(stars, coins, firstClear) {
+  function bonusChip(icon, label, gold) {
+    return '<span class="bonus-chip' + (gold ? ' gold' : '') + '">' +
+      '<svg viewBox="0 0 24 24"><use href="#i-' + icon + '"/></svg>' + label + '</span>';
+  }
+
+  function openWin(stars, coins, firstClear, meta) {
     var st = game.stage;
     var next = null;
     if (!game.daily) {
@@ -738,6 +985,16 @@
       '<p>' + (stars === 3 ? t('win.perfect') + ' ' : '') + t('win.sub', { n: st.size }) + '</p>' +
       '<div class="star-row">' + starHTML + '</div>' +
       '<span class="reward-chip"><svg viewBox="0 0 24 24"><use href="#i-coin"/></svg>' + t('win.coins', { n: coins }) + '</span>' +
+      (meta
+        ? '<div class="bonus-row">' +
+            bonusChip('coin', t('win.base') + ' +' + meta.base, false) +
+            (meta.first ? bonusChip('coin', t('win.firstBonus') + ' +' + meta.first, true) : '') +
+            (meta.perfect ? bonusChip('star', t('win.perfectBonus') + ' +' + meta.perfect, true) : '') +
+            (meta.speed ? bonusChip('play', t('win.speedBonus') + ' +' + meta.speed, true) : '') +
+            (meta.treats ? bonusChip('bone', t('win.treatBonus', { n: meta.treats }), false) : '') +
+          '</div>' +
+          '<span class="win-time">' + t('game.time', { time: fmtTime(meta.elapsed) }) + '</span>'
+        : '') +
       '<div class="actions">' +
       (game.daily
         ? '<button class="btn primary wide" data-sheet="home">' + t('win.home') + '</button>'
@@ -1075,7 +1332,8 @@
     list.innerHTML = '';
 
     list.innerHTML =
-      rowToggle('settings.sound', 'settings.soundDesc', st.sound !== false, 'sound') +
+      rowToggle('settings.bgm', 'settings.bgmDesc', st.bgm !== false, 'bgm') +
+      rowToggle('settings.sound', 'settings.soundDesc', st.sound === true, 'sound') +
       rowToggle('settings.autoX', 'settings.autoXDesc', st.autoX !== false, 'autoX') +
       '<div class="setting-row">' +
         '<div class="txt"><b>' + t('settings.language') + '</b><span>한국어 / English</span></div>' +
@@ -1100,11 +1358,13 @@
     $$('#settingsList .switch').forEach(function (sw) {
       sw.addEventListener('click', function () {
         var key = sw.dataset.key;
-        var next = !(S.get()[key] !== false);
+        var cur = key === 'sound' ? S.get().sound === true : S.get()[key] !== false;
+        var next = !cur;
         S.get()[key] = next;
         S.save();
         sw.classList.toggle('on', next);
         if (key === 'sound') A.setEnabled(next);
+        if (key === 'bgm') { A.setBgm(next); renderBgmBtn(); }
         A.play('ui', { volume: 0.4 });
       });
     });
@@ -1144,6 +1404,28 @@
         });
       }
     );
+  }
+
+  /* ------------------------------------------------------------ BGM */
+
+  function renderBgmBtn() {
+    var btn = $('#bgmBtn');
+    if (!btn) return;
+    var on = S.get().bgm !== false;
+    btn.classList.toggle('off', !on);
+    btn.classList.toggle('playing', on);
+    btn.setAttribute('aria-label', on ? 'BGM ON' : 'BGM OFF');
+    btn.setAttribute('title', on ? t('settings.bgm') + ' · ' + t('settings.on') : t('settings.bgm') + ' · ' + t('settings.off'));
+  }
+
+  function toggleBgm() {
+    var next = !(S.get().bgm !== false);
+    S.get().bgm = next;
+    S.save();
+    A.setBgm(next);
+    renderBgmBtn();
+    A.play('ui', { volume: 0.4 });
+    toast(t('settings.bgm') + ' · ' + (next ? t('settings.on') : t('settings.off')));
   }
 
   /* ------------------------------------------------------------ language */
@@ -1202,7 +1484,17 @@
         openHint();
       } else if (act === 'lang') {
         setLang(I.lang() === 'ko' ? 'en' : 'ko');
+      } else if (act === 'bgm') {
+        toggleBgm();
       }
+    });
+
+    // 모바일 브라우저 정책: 첫 터치·키 입력에서 BGM 재생 시작
+    ['pointerdown', 'touchstart', 'keydown'].forEach(function (ev) {
+      document.addEventListener(ev, function () { A.unlock(); }, { once: true, capture: true, passive: true });
+    });
+    document.addEventListener('visibilitychange', function () {
+      A.duck(document.hidden || $('#veil').classList.contains('show'));
     });
 
     $$('#modeSwitch button').forEach(function (b) {

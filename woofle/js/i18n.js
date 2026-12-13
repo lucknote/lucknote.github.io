@@ -61,7 +61,14 @@
         hintCoin: '코인 {n}개로 받기',
         hintLater: '나중에',
         dailyLabel: '오늘의 퍼즐',
-        ruleFoot: '행·열·구역마다 한 마리 · 서로 붙지 않게'
+        ruleFoot: '행·열·구역마다 한 마리 · 서로 붙지 않게',
+        treat: '간식',
+        treatAria: '간식 게이지',
+        streakHint: '한 번도 틀리지 않고 3마리 연속 → 간식 보너스',
+        unitRow: '{n}행 완성',
+        unitCol: '{n}열 완성',
+        unitRegion: '{n}구역 완성',
+        time: '시간 {time}'
       },
       win: {
         title: '퍼즐 완성!',
@@ -72,7 +79,19 @@
         replay: '다시 풀기',
         home: '홈',
         lastStage: '마지막 스테이지였어요!',
-        allClear: '모든 스테이지를 완료했어요'
+        allClear: '모든 스테이지를 완료했어요',
+        base: '기본 보상',
+        firstBonus: '첫 클리어',
+        perfectBonus: '무실점',
+        speedBonus: '스피드',
+        treatBonus: '간식 ×{n}',
+        total: '이번 판 +{n}'
+      },
+      treat: {
+        title: '간식 타임!',
+        sub: '연속 정답 3마리 · +{n} 코인',
+        streak1: '좋아요! 한 마리 더',
+        streak2: '한 마리만 더!'
       },
       over: {
         title: '하트가 다 떨어졌어요',
@@ -104,8 +123,10 @@
       },
       settings: {
         title: '설정',
-        sound: '사운드',
-        soundDesc: '효과음과 알림 소리',
+        sound: '효과음',
+        soundDesc: '배치·버튼 소리 (기본 꺼짐)',
+        bgm: '배경 음악',
+        bgmDesc: '잔잔한 어쿠스틱 피아노·기타',
         autoX: '자동 X 표시',
         autoXDesc: '리트리버를 놓으면 같은 줄·구역·주변을 자동으로 표시해요',
         language: '언어',
@@ -119,7 +140,7 @@
         off: '꺼짐',
         version: '버전',
         credits: '사운드 크레딧',
-        creditsBody: '효과음: Kenney (CC0) · Woofle synth. 폰트: Baloo 2, Jua (SIL OFL).',
+        creditsBody: '효과음: Kenney (CC0) · Woofle synth. 배경 음악: Woofle. 폰트: Baloo 2, Jua (SIL OFL).',
         close: '닫기'
       },
       tutorial: {
@@ -216,7 +237,14 @@
         hintCoin: 'Use {n} coins',
         hintLater: 'Later',
         dailyLabel: 'Daily puzzle',
-        ruleFoot: 'One per row, column and region · never touching'
+        ruleFoot: 'One per row, column and region · never touching',
+        treat: 'Treat',
+        treatAria: 'Treat meter',
+        streakHint: 'Three correct in a row with no mistakes → treat bonus',
+        unitRow: 'Row {n} done',
+        unitCol: 'Column {n} done',
+        unitRegion: 'Region {n} done',
+        time: 'Time {time}'
       },
       win: {
         title: 'Puzzle solved!',
@@ -227,7 +255,19 @@
         replay: 'Play again',
         home: 'Home',
         lastStage: 'That was the last stage!',
-        allClear: 'Every stage is complete'
+        allClear: 'Every stage is complete',
+        base: 'Base',
+        firstBonus: 'First clear',
+        perfectBonus: 'No mistakes',
+        speedBonus: 'Speed',
+        treatBonus: 'Treat ×{n}',
+        total: 'This round +{n}'
+      },
+      treat: {
+        title: 'Treat time!',
+        sub: 'Three in a row · +{n} coins',
+        streak1: 'Nice! One more',
+        streak2: 'Just one more!'
       },
       over: {
         title: 'Out of hearts',
@@ -259,8 +299,10 @@
       },
       settings: {
         title: 'Settings',
-        sound: 'Sound',
-        soundDesc: 'Effects and feedback',
+        sound: 'Sound effects',
+        soundDesc: 'Placement and button sounds (off by default)',
+        bgm: 'Background music',
+        bgmDesc: 'Soft acoustic piano and guitar',
         autoX: 'Auto X marks',
         autoXDesc: 'Placing a retriever marks its row, column, region and neighbours',
         language: 'Language',
@@ -274,7 +316,7 @@
         off: 'Off',
         version: 'Version',
         credits: 'Sound credits',
-        creditsBody: 'SFX: Kenney (CC0) · Woofle synth. Fonts: Baloo 2, Jua (SIL OFL).',
+        creditsBody: 'SFX: Kenney (CC0) · Woofle synth. Music: Woofle. Fonts: Baloo 2, Jua (SIL OFL).',
         close: 'Close'
       },
       tutorial: {

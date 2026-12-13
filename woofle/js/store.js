@@ -5,8 +5,10 @@
   var KEY = 'woofle.profile.v1';
 
   var DEFAULTS = {
+    sv: 4,
     lang: null,
-    sound: true,
+    sound: false,        // v4: 효과음 기본 OFF ("소리가 어색하다" 피드백)
+    bgm: true,           // v4: 잔잔한 어쿠스틱 BGM 기본 ON
     autoX: true,
     haptics: true,
     coins: 60,
@@ -24,6 +26,7 @@
 
   function load() {
     var data = clone(DEFAULTS);
+    var legacy = false;
     try {
       var raw = localStorage.getItem(KEY);
       if (raw) {
@@ -31,8 +34,16 @@
         for (var k in saved) {
           if (Object.prototype.hasOwnProperty.call(saved, k) && saved[k] != null) data[k] = saved[k];
         }
+        // v4 마이그레이션: 예전 프로필이 켜 두었던 효과음을 한 번 꺼 준다.
+        // (코인·별·스테이지 기록은 그대로 두고, 소리 설정만 새 기본값으로)
+        if (saved.sv !== 4) legacy = true;
       }
     } catch (e) { /* private mode / quota — play on defaults */ }
+    if (legacy) {
+      data.sound = false;
+      if (data.bgm == null) data.bgm = true;
+    }
+    data.sv = 4;
     if (!data.stages) data.stages = {};
     if (!data.daily) data.daily = {};
     if (!data.streak) data.streak = { last: null, count: 0 };
@@ -40,6 +51,7 @@
   }
 
   var state = load();
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
 
   function save() {
     try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}

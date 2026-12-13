@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/baloo2-latin.woff2" crossorigin />
 <link rel="preload" as="font" type="font/woff" href="assets/fonts/jua-subset.woff" crossorigin />
-<link rel="stylesheet" href="css/app.css?v=3" />
+<link rel="stylesheet" href="css/app.css?v=4" />
 </head>
 <body>
 
@@ -112,6 +112,25 @@
     <symbol id="i-play" viewBox="0 0 24 24">
       <path d="M8 5.6v12.8c0 .6.7 1 1.2.7l10-6.4c.4-.3.4-.9 0-1.2l-10-6.4A.8.8 0 0 0 8 5.6Z" fill="currentColor"/>
     </symbol>
+    <symbol id="i-bone" viewBox="0 0 24 24">
+      <g fill="currentColor">
+        <rect x="6.2" y="9.7" width="11.6" height="4.6" rx="1.5"/>
+        <circle cx="5.6" cy="8.7" r="2.6"/>
+        <circle cx="5.6" cy="15.3" r="2.6"/>
+        <circle cx="18.4" cy="8.7" r="2.6"/>
+        <circle cx="18.4" cy="15.3" r="2.6"/>
+      </g>
+    </symbol>
+    <symbol id="i-paw" viewBox="0 0 24 24">
+      <ellipse cx="12" cy="16.4" rx="4.7" ry="3.9" fill="currentColor"/>
+      <circle cx="6.1" cy="11.4" r="2.1" fill="currentColor"/>
+      <circle cx="9.9" cy="8.2" r="2.1" fill="currentColor"/>
+      <circle cx="14.1" cy="8.2" r="2.1" fill="currentColor"/>
+      <circle cx="17.9" cy="11.4" r="2.1" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-music" viewBox="0 0 24 24">
+      <path d="M15.6 3.4v10.3a2.9 2.9 0 1 1-2.1-2.8V6.3l-6 1.3v8.6a2.9 2.9 0 1 1-2.1-2.8V5.9c0-.6.4-1.1 1-1.2l8-1.7c.7-.1 1.2.3 1.2.9Z" fill="currentColor"/>
+    </symbol>
   </defs>
 </svg>
 
@@ -125,6 +144,7 @@
           <h1>Woofle <small>우플</small></h1>
           <p data-i18n="app.tagline"></p>
         </div>
+        <button class="round-btn music-btn" data-act="bgm" id="bgmBtn" aria-label="BGM"><svg><use href="#i-music"/></svg><i class="slash"></i></button>
         <button class="round-btn lang-btn" data-act="lang" aria-label="Language"><svg class="flag" viewBox="0 0 24 17"><use href="#i-flag-kr"/></svg><span class="lang-label">KO</span></button>
       </header>
 
@@ -198,14 +218,26 @@
         <div class="tray">
           <div class="tray-top">
             <span class="eyebrow" id="trayLabel">STAGE 1</span>
+            <div class="treat-bar" id="treatBar" data-i18n-aria="game.treatAria" aria-label="간식 게이지">
+              <span class="tb-label"><span data-i18n="game.treat">간식</span></span>
+              <span class="tb-slots">
+                <i class="tb-slot"><svg viewBox="0 0 24 24"><use href="#i-bone"/></svg></i>
+                <i class="tb-slot"><svg viewBox="0 0 24 24"><use href="#i-bone"/></svg></i>
+                <i class="tb-slot"><svg viewBox="0 0 24 24"><use href="#i-bone"/></svg></i>
+              </span>
+              <span class="tb-plus">+15</span>
+            </div>
             <div class="paw-pips" id="pawPips"></div>
           </div>
           <div class="board-slot" id="boardSlot">
             <div class="board-shell" id="boardShell">
               <div class="board" id="board"></div>
+              <div class="fx" id="fx"></div>
+              <div class="board-flash" id="boardFlash"></div>
             </div>
           </div>
           <div class="hint-strip" id="hintStrip"></div>
+          <div class="treat-banner" id="treatBanner"><svg viewBox="0 0 24 24"><use href="#i-bone"/></svg><b data-i18n="treat.title"></b><span id="treatBannerCoin">+15</span></div>
         </div>
 
         <div class="toolbar">
@@ -264,9 +296,9 @@
 
 <script src="js/i18n.js"></script>
 <script src="js/store.js"></script>
-<script src="js/audio.js?v=3"></script>
+<script src="js/audio.js?v=4"></script>
 <script src="js/ads.js"></script>
 <script src="js/engine.js"></script>
-<script src="js/ui.js"></script>
+<script src="js/ui.js?v=4"></script>
 </body>
 </html>
