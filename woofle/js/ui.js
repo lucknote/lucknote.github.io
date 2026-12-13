@@ -730,7 +730,7 @@
     for (var i = 0; i < 3; i++) starHTML += starPending(false);
 
     var body =
-      '<img class="art" src="assets/img/cut-' + (S.get().skin || 'classic') + '.png" alt="" />' +
+      '<img class="art" src="assets/img/avatar-' + (S.get().skin || 'classic') + '.png" alt="" />' +
       '<h2>' + t('win.title') + '</h2>' +
       '<p>' + (stars === 3 ? t('win.perfect') + ' ' : '') + t('win.sub', { n: st.size }) + '</p>' +
       '<div class="star-row">' + starHTML + '</div>' +
@@ -780,7 +780,7 @@
   function openGameOver() {
     if (!game) return;
     var body =
-      '<img class="art" src="assets/img/cut-' + (S.get().skin || 'classic') + '.png" alt="" style="filter:grayscale(.35)" />' +
+      '<img class="art" src="assets/img/avatar-' + (S.get().skin || 'classic') + '.png" alt="" style="filter:grayscale(.3) brightness(1.02)" />' +
       '<h2>' + t('over.title') + '</h2>' +
       '<p>' + t('over.sub') + '</p>' +
       '<div class="actions">' +
