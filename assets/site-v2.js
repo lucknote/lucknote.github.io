@@ -454,9 +454,10 @@
       match: ["/zodiac-2027.html", "/tojeong-2027.html", "/tarot-today.html", "/synergy-2027.html", "/luck-2026.html", "/types.html"] },
     { key: "cal", href: "/calendar-2027.html", ico: "📅", label: "캘린더", match: ["/calendar-2027.html"] },
     { key: "g2048", href: "/game-2048.html", ico: "🧩", label: "2048", match: ["/game-2048.html"] },
-    { key: "defense", href: "/game-defense.html", ico: "🏰", label: "디펜스", match: ["/game-defense.html"] }
+    { key: "defense", href: "/game-defense.html", ico: "🏰", label: "디펜스", match: ["/game-defense.html"] },
+    { key: "block", href: "/game-block.html", ico: "🧱", label: "블록", match: ["/game-block.html"] }
   ];
-  var GAME_PATHS = ["/game-2048.html", "/game-defense.html"];
+  var GAME_PATHS = ["/game-2048.html", "/game-defense.html", "/game-block.html"];
   var INSTALL_KEY = "ln-install-dismissed";
 
   var pwa = { deferredPrompt: null, bar: null, banner: null, modal: null };
