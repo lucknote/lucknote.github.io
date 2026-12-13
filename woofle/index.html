@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ko" data-lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no, viewport-units-fix=1" />
+<meta name="theme-color" content="#FFF7EC" />
+<meta name="description" content="Woofle — a warm retriever logic puzzle. One retriever per row, column and region; they never touch. 60 stages and a daily puzzle." />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<title>Woofle · 우플</title>
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" type="image/png" sizes="192x192" href="assets/img/icon-192.png" />
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/baloo2-latin.woff2" crossorigin />
+<link rel="preload" as="font" type="font/woff" href="assets/fonts/jua-subset.woff" crossorigin />
+<link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+
+<!-- icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-heart" viewBox="0 0 24 24">
+      <path d="M12 21s-8.4-5.1-8.4-11A4.9 4.9 0 0 1 12 6.4 4.9 4.9 0 0 1 20.4 10c0 5.9-8.4 11-8.4 11Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-coin" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" fill="#F0C05A"/>
+      <circle cx="12" cy="12" r="9" fill="none" stroke="#D6A03C" stroke-width="1.6"/>
+      <circle cx="12" cy="12" r="6.2" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.3"/>
+      <path d="M12 8.4l1.1 2.3 2.5.3-1.8 1.8.4 2.5-2.2-1.2-2.2 1.2.4-2.5-1.8-1.8 2.5-.3z" fill="#A5712B"/>
+    </symbol>
+    <symbol id="i-star" viewBox="0 0 24 24">
+      <path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.4L12 17.4l-5.8 3 1.1-6.4L2.6 9.4l6.5-.9z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-back" viewBox="0 0 24 24">
+      <path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24">
+      <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24">
+      <rect x="5" y="10.5" width="14" height="9.5" rx="2.6" fill="currentColor"/>
+      <path d="M8.5 10.5V8a3.5 3.5 0 1 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+    <symbol id="i-hint" viewBox="0 0 24 24">
+      <path d="M12 3.2a6.3 6.3 0 0 0-3.6 11.5c.5.4.8 1 .8 1.6v.9h5.6v-.9c0-.6.3-1.2.8-1.6A6.3 6.3 0 0 0 12 3.2Z" fill="currentColor" opacity=".92"/>
+      <rect x="9.4" y="18.4" width="5.2" height="2.4" rx="1.2" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24">
+      <path d="M4 20l1.2-4.2L16.1 4.9a2 2 0 0 1 2.9 0l.6.6a2 2 0 0 1 0 2.9L8.7 19.3 4 20Z" fill="currentColor"/>
+      <path d="M14.8 6.2l3 3" stroke="#fff" stroke-opacity=".6" stroke-width="1.4"/>
+    </symbol>
+    <symbol id="i-dog" viewBox="0 0 24 24">
+      <path d="M6.3 8.2C5 8.6 3.6 7.8 3.3 6.2c-.2-1.2.2-2.4.6-3.1.2-.4.7-.5 1-.2 1 .8 1.9 2 2.2 3.2" fill="currentColor"/>
+      <path d="M17.7 8.2c1.3.4 2.7-.4 3-2 .2-1.2-.2-2.4-.6-3.1-.2-.4-.7-.5-1-.2-1 .8-1.9 2-2.2 3.2" fill="currentColor"/>
+      <path d="M12 5.4c3.3 0 6 2.7 6 6.1 0 3.6-2.7 6.4-6 6.4s-6-2.8-6-6.4c0-3.4 2.7-6.1 6-6.1Z" fill="currentColor"/>
+      <circle cx="9.8" cy="11" r="1.1" fill="#3c2a20"/>
+      <circle cx="14.2" cy="11" r="1.1" fill="#3c2a20"/>
+      <path d="M10.5 14.2c.5.7 1 1 1.5 1s1-.3 1.5-1" stroke="#3c2a20" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-restart" viewBox="0 0 24 24">
+      <path d="M4.8 12a7.2 7.2 0 1 0 2.2-5.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M4.4 3.6v4.8h4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-book" viewBox="0 0 24 24">
+      <path d="M4 5.4c0-.8.6-1.4 1.4-1.4H11v15.6H5.4A1.4 1.4 0 0 1 4 18.2V5.4Z" fill="currentColor" opacity=".85"/>
+      <path d="M20 5.4c0-.8-.6-1.4-1.4-1.4H13v15.6h5.6c.8 0 1.4-.6 1.4-1.4V5.4Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24">
+      <path d="M12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8Z" fill="currentColor"/>
+      <path d="M19.2 13.6a7.6 7.6 0 0 0 0-3.2l1.6-1.2-1.6-2.8-1.9.7a7.6 7.6 0 0 0-2.7-1.6L14.2 3h-3.2l-.4 2.5a7.6 7.6 0 0 0-2.7 1.6l-1.9-.7-1.6 2.8L5 10.4a7.6 7.6 0 0 0 0 3.2l-1.6 1.2 1.6 2.8 1.9-.7a7.6 7.6 0 0 0 2.7 1.6l.4 2.5h3.2l.4-2.5a7.6 7.6 0 0 0 2.7-1.6l1.9.7 1.6-2.8-1.6-1.2Z" fill="currentColor" opacity=".28"/>
+    </symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24">
+      <path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-flag-kr" viewBox="0 0 24 17">
+      <rect width="24" height="17" rx="2.5" fill="#fff"/>
+      <circle cx="12" cy="8.5" r="3.5" fill="#CD2E3A"/>
+      <path d="M12 12a3.5 3.5 0 0 1 0-7 3.5 3.5 0 0 0 0 7Z" fill="#0047A0"/>
+      <g fill="#2b2b2b">
+        <rect x="3.2" y="3.4" width="3.4" height=".9" rx=".45" transform="rotate(-56 4.9 3.85)"/>
+        <rect x="3.6" y="5.1" width="3.4" height=".9" rx=".45" transform="rotate(-56 5.3 5.55)"/>
+        <rect x="17.4" y="11" width="3.4" height=".9" rx=".45" transform="rotate(-56 19.1 11.45)"/>
+        <rect x="17.8" y="12.7" width="3.4" height=".9" rx=".45" transform="rotate(-56 19.5 13.15)"/>
+        <rect x="17.4" y="3.4" width="3.4" height=".9" rx=".45" transform="rotate(56 19.1 3.85)"/>
+        <rect x="17.8" y="5.1" width="3.4" height=".9" rx=".45" transform="rotate(56 19.5 5.55)"/>
+        <rect x="3.2" y="11" width="3.4" height=".9" rx=".45" transform="rotate(56 4.9 11.45)"/>
+        <rect x="3.6" y="12.7" width="3.4" height=".9" rx=".45" transform="rotate(56 5.3 13.15)"/>
+      </g>
+    </symbol>
+    <symbol id="i-flag-us" viewBox="0 0 24 17">
+      <rect width="24" height="17" rx="2.5" fill="#fff"/>
+      <g fill="#D22B36">
+        <rect y="0" width="24" height="1.31"/><rect y="2.62" width="24" height="1.31"/>
+        <rect y="5.23" width="24" height="1.31"/><rect y="7.85" width="24" height="1.31"/>
+        <rect y="10.46" width="24" height="1.31"/><rect y="13.08" width="24" height="1.31"/>
+        <rect y="15.69" width="24" height="1.31"/>
+      </g>
+      <rect width="10" height="9.2" rx="0" fill="#2A3B7C"/>
+      <g fill="#fff">
+        <circle cx="2.2" cy="2" r=".55"/><circle cx="5" cy="2" r=".55"/><circle cx="7.8" cy="2" r=".55"/>
+        <circle cx="3.6" cy="4.1" r=".55"/><circle cx="6.4" cy="4.1" r=".55"/>
+        <circle cx="2.2" cy="6.2" r=".55"/><circle cx="5" cy="6.2" r=".55"/><circle cx="7.8" cy="6.2" r=".55"/>
+      </g>
+    </symbol>
+    <symbol id="i-ad" viewBox="0 0 24 24">
+      <rect x="2.4" y="4.4" width="19.2" height="15.2" rx="3.4" fill="currentColor" opacity=".18"/>
+      <rect x="2.4" y="4.4" width="19.2" height="15.2" rx="3.4" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M10 8.7v6.6c0 .5.6.9 1 .6l4.6-3.3a.7.7 0 0 0 0-1.2L11 8.1c-.4-.3-1 0-1 .6Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-play" viewBox="0 0 24 24">
+      <path d="M8 5.6v12.8c0 .6.7 1 1.2.7l10-6.4c.4-.3.4-.9 0-1.2l-10-6.4A.8.8 0 0 0 8 5.6Z" fill="currentColor"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="app-frame" id="app">
+  <div class="app">
+
+    <!-- ================= HOME ================= -->
+    <section class="screen" data-screen="home">
+      <header class="home-head">
+        <div class="brand">
+          <h1>Woofle <small>우플</small></h1>
+          <p data-i18n="app.tagline"></p>
+        </div>
+        <button class="round-btn lang-btn" data-act="lang" aria-label="Language"><svg class="flag" viewBox="0 0 24 17"><use href="#i-flag-kr"/></svg><span class="lang-label">KO</span></button>
+      </header>
+
+      <div class="hero">
+        <img class="dog" id="heroDog" src="assets/img/hero.png" alt="" />
+        <div class="copy">
+          <span class="eyebrow" id="heroEyebrow">진행도 0/60</span>
+          <strong class="stage-name" id="heroStage">스테이지 1</strong>
+          <span class="sub" id="heroSub">입문 · 5×5</span>
+          <button class="btn primary" data-act="continue">
+            <svg width="16" height="16"><use href="#i-play"/></svg>
+            <span id="heroBtnLabel">시작하기</span>
+          </button>
+        </div>
+      </div>
+
+      <button class="daily" data-act="daily" id="dailyCard">
+        <span class="cal"><span id="dailyDay">13</span><small id="dailyMon">12월</small></span>
+        <span class="txt">
+          <b data-i18n="home.daily"></b>
+          <span id="dailySub">7×7 · 하루 한 판</span>
+        </span>
+        <span class="chev">›</span>
+      </button>
+
+      <div class="chapters" id="chapterList">
+        <span class="eyebrow" data-i18n="home.chapters"></span>
+      </div>
+
+      <nav class="home-nav">
+        <button class="btn ghost" data-act="collection">
+          <svg width="17" height="17"><use href="#i-book"/></svg><span data-i18n="home.collection"></span>
+        </button>
+        <button class="btn ghost" data-act="settings">
+          <svg width="17" height="17"><use href="#i-gear"/></svg><span data-i18n="home.settings"></span>
+        </button>
+      </nav>
+    </section>
+
+    <!-- ================= MAP ================= -->
+    <section class="screen map-screen" data-screen="map">
+      <header class="topbar">
+        <button class="round-btn" data-act="back"><svg><use href="#i-back"/></svg></button>
+        <div class="titles">
+          <h2 id="mapTitle">입문</h2>
+          <span id="mapSub">5×5</span>
+        </div>
+        <span class="spacer"></span>
+        <span class="pill" id="mapStars"><svg><use href="#i-star"/></svg><span>0/30</span></span>
+      </header>
+      <div class="stage-grid" id="stageGrid"></div>
+      <p class="foot-note" data-i18n="map.hint" style="padding-top:6px"></p>
+    </section>
+
+    <!-- ================= GAME ================= -->
+    <section class="screen" data-screen="game">
+      <header class="topbar">
+        <button class="round-btn" data-act="leave"><svg><use href="#i-back"/></svg></button>
+        <div class="titles">
+          <h2 id="gameTitle">스테이지 1</h2>
+          <span id="gameSub">입문 · 5×5</span>
+        </div>
+        <span class="spacer"></span>
+        <div class="hud">
+          <div class="hearts" id="hearts"></div>
+          <span class="coin-pill"><svg><use href="#i-coin"/></svg><span id="coinCount">60</span></span>
+        </div>
+      </header>
+
+      <div class="board-area" id="boardArea">
+        <div class="tray">
+          <div class="tray-top">
+            <span class="eyebrow" id="trayLabel">STAGE 1</span>
+            <div class="paw-pips" id="pawPips"></div>
+          </div>
+          <div class="board-slot" id="boardSlot">
+            <div class="board-shell" id="boardShell">
+              <div class="board" id="board"></div>
+            </div>
+          </div>
+          <div class="hint-strip" id="hintStrip"></div>
+        </div>
+
+        <div class="toolbar">
+        <button class="tool" data-act="hint">
+          <svg><use href="#i-hint"/></svg><span class="tt" data-i18n="game.hint"></span>
+        </button>
+        <div class="mode-switch" id="modeSwitch">
+          <button data-mode="mark" class="on">
+            <svg><use href="#i-pencil"/></svg><span data-i18n="game.mark"></span>
+          </button>
+          <button data-mode="dog">
+            <svg><use href="#i-dog"/></svg><span data-i18n="game.place"></span>
+          </button>
+        </div>
+        <button class="tool" data-act="restart">
+          <svg><use href="#i-restart"/></svg><span class="tt" data-i18n="game.restart"></span>
+        </button>
+        </div>
+        <p class="game-foot" data-i18n="game.ruleFoot"></p>
+      </div>
+    </section>
+
+    <!-- ================= COLLECTION ================= -->
+    <section class="screen" data-screen="collection">
+      <header class="topbar">
+        <button class="round-btn" data-act="back"><svg><use href="#i-back"/></svg></button>
+        <div class="titles">
+          <h2 data-i18n="collection.titleReal"></h2>
+          <span id="colSub"></span>
+        </div>
+        <span class="spacer"></span>
+        <span class="pill"><svg><use href="#i-star"/></svg><span id="colStars">0</span></span>
+      </header>
+      <div class="skin-grid" id="skinGrid"></div>
+      <div class="collection-foot">
+        <span id="colHint" style="flex:1 1 auto"></span>
+      </div>
+    </section>
+
+    <!-- ================= SETTINGS ================= -->
+    <section class="screen" data-screen="settings">
+      <header class="topbar">
+        <button class="round-btn" data-act="back"><svg><use href="#i-back"/></svg></button>
+        <div class="titles">
+          <h2 data-i18n="settings.title"></h2>
+        </div>
+      </header>
+      <div class="settings-list" id="settingsList"></div>
+      <p class="foot-note" id="versionNote"></p>
+    </section>
+
+    <div class="veil" id="veil"></div>
+    <div class="toast" id="toast"></div>
+  </div>
+</div>
+
+<script src="js/i18n.js"></script>
+<script src="js/store.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/ads.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>

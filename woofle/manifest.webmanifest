@@ -1,0 +1,17 @@
+{
+  "name": "Woofle · 우플",
+  "short_name": "Woofle",
+  "description": "따뜻한 크림빛 리트리버 추리 퍼즐. 행·열·구역마다 리트리버 한 마리, 서로 붙지 않게! 60개 스테이지와 매일 새 퍼즐.",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFF7EC",
+  "theme_color": "#FFF7EC",
+  "categories": ["games", "puzzle"],
+  "icons": [
+    { "src": "assets/img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
