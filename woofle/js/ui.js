@@ -827,6 +827,8 @@
       }
     }
     var banner = $('#treatBanner');
+    var bcoin = $('#treatBannerCoin');
+    if (bcoin) bcoin.textContent = '+' + TREAT_COINS;
     if (banner) {
       banner.classList.add('show');
       clearTimeout(banner._t);
