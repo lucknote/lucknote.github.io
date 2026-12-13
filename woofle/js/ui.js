@@ -452,6 +452,9 @@
     var gap = size > 330 ? 5 : 4;
     board.style.setProperty('--gap', gap + 'px');
     board.style.setProperty('--radius', Math.round(size / game.size / 3.4) + 'px');
+    // X 표시는 칸 크기에 맞춰 두께를 조절한다(작은 8×8 칸에서 뭉개지지 않게).
+    var cellPx = (size - gap * (game.size - 1)) / game.size;
+    board.style.setProperty('--markw', Math.min(3.8, Math.max(2.6, cellPx * 0.06)).toFixed(2) + 'px');
   }
 
   function cellEl(r, c) {

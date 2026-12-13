@@ -594,7 +594,7 @@ p { margin: 0; }
 
 .cell .mark {
   position: absolute;
-  inset: 26%;
+  inset: 24%;
   opacity: 0;
   transition: opacity 0.12s ease;
   pointer-events: none;
@@ -606,16 +606,18 @@ p { margin: 0; }
   left: 50%;
   top: 50%;
   width: 100%;
-  height: 2.5px;
+  height: var(--markw, 3.4px);
   border-radius: 2px;
-  background: rgba(92, 62, 40, 0.34);
+  background: #2d221c;
+  box-shadow: 0 0.5px 0 rgba(255, 255, 255, 0.28);
   transform: translate(-50%, -50%) rotate(45deg);
 }
 .cell .mark::after { transform: translate(-50%, -50%) rotate(-45deg); }
-.cell.auto-x .mark { opacity: 0.42; }
+/* 자동 X: 수동 X보다 한 단계만 연하게 — 색은 같게 두어 파스텔 타일 위에서도 또렷하게 */
+.cell.auto-x .mark { opacity: 0.8; }
 .cell.auto-x .mark::before,
-.cell.auto-x .mark::after { height: 1.8px; background: rgba(92, 62, 40, 0.26); }
-.cell.manual-x .mark { opacity: 1; }
+.cell.auto-x .mark::after { height: calc(var(--markw, 3.4px) * 0.85); }
+.cell.manual-x .mark { opacity: 0.94; }
 .cell.hint-cell { z-index: 2; }
 .cell.hint-cell::before {
   content: '';

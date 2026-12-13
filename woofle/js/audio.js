@@ -12,7 +12,7 @@
     FILES.forEach(function (name) {
       var a = new Audio();
       a.preload = 'auto';
-      a.src = 'assets/sound/' + name + '.mp3';
+      a.src = 'assets/sound/' + name + '.mp3?v=2';   // v2: 우드·마림바 사운드 + 캐시 무효화
       a.volume = 0.85;
       pool[name] = a;
     });
