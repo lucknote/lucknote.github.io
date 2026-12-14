@@ -366,14 +366,14 @@
     if (banner) banner.classList.remove('show');
     $('#gameTitle').textContent = stageLabel(st);
     $('#gameSub').textContent = chapterName(st.chapter) + ' · ' + st.size + '×' + st.size;
-    $('#hintStrip').textContent = '';
+    setHintStrip('');
     $('#trayLabel').textContent = 'STAGE ' + (+id.split('-')[1]) + ' · ' + st.size + '×' + st.size;
     buildBoard();
     syncHud();
     show('game');
     A.play('ui', { volume: 0.4 });
     if (!S.get().tutorialSeen) setTimeout(openTutorial, 320);
-    else if (!restore) $('#hintStrip').innerHTML = t('game.tapMark');
+    else if (!restore) setHintStrip(t('game.tapMark'));
   }
 
   function startDaily() {
@@ -648,7 +648,7 @@
     playPlace();
     buzz(12);
     renderBoard();
-    $('#hintStrip').textContent = '';
+    setHintStrip('');
 
     var afterF = autoX ? E.forbidden(size, game.regions, game.dogs) : {};
     var el = cellEl(r, c);
@@ -908,7 +908,7 @@
       el.style.animationDelay = (i * 45) + 'ms';
       el.classList.add('win-pop');
     });
-    $('#hintStrip').innerHTML = '<strong>' + t('win.perfect') + '</strong>';
+    setHintStrip('<strong>' + t('win.perfect') + '</strong>');
     setTimeout(function () { openWin(stars, coins, firstClear, meta); }, 720);
   }
 
@@ -1078,6 +1078,26 @@
     }, null, { closable: false });
   }
 
+  /* 힌트 안내줄: 기본 문구는 조용히, 힌트가 켜지면 골드 배지로 또렷하게 */
+  function setHintStrip(html) {
+    var strip = $('#hintStrip');
+    if (!strip) return;
+    strip.classList.remove('hint-active');
+    strip.style.animation = '';
+    strip.innerHTML = html || '';
+  }
+
+  function showHintStrip(msg) {
+    var strip = $('#hintStrip');
+    if (!strip) return;
+    strip.innerHTML =
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-hint"/></svg><span>' + msg + '</span>';
+    strip.classList.add('hint-active');
+    strip.style.animation = 'none';
+    void strip.offsetWidth;          // 같은 힌트를 다시 받아도 등장 애니메이션이 재생되게
+    strip.style.animation = '';
+  }
+
   function openHint() {
     if (!game || game.finished) return;
     var coins = S.get().coins;
@@ -1109,7 +1129,8 @@
 
   function giveHint() {
     if (!game) return;
-    var hint = E.findHint(game.size, game.regions, game.dogs, game.marks);
+    // X 표시는 사용자의 추측이므로 힌트 계산에서 제외한다(배치된 리트리버는 항상 검증된 정답).
+    var hint = E.findHint(game.size, game.regions, game.dogs, {});
     var msg;
     if (hint) {
       game.hintCell = { r: hint.r, c: hint.c };
@@ -1125,15 +1146,20 @@
       }
       if (!msg) msg = t('game.hintNone');
     }
-    $('#hintStrip').innerHTML = msg;
+    if (game.hintCell) {
+      // 힌트 칸에 X 표시가 남아 있으면 강조가 가려지므로 지운다.
+      delete game.marks[E.key(game.hintCell.r, game.hintCell.c)];
+    }
+    showHintStrip(msg);
     A.play('hint', { volume: 0.5 });
     renderBoard();
     setTimeout(function () {
       if (game && game.hintCell) {
         game.hintCell = null;
         renderBoard();
+        setHintStrip(game.mode === 'dog' ? t('game.tapDog') : '');
       }
-    }, 6500);
+    }, 9000);
   }
 
   function askLeave() {
@@ -1253,7 +1279,7 @@
           closeSheet();
           S.get().tutorialSeen = true;
           S.save();
-          $('#hintStrip').innerHTML = t('game.tapMark');
+          setHintStrip(t('game.tapMark'));
         }
       });
     }, null, { closable: false });
@@ -1450,7 +1476,7 @@
       $('#gameSub').textContent = game.daily
         ? (game.size + '×' + game.size)
         : chapterName(game.stage.chapter) + ' · ' + game.size + '×' + game.size;
-      if (!game.finished && !game.hintCell) $('#hintStrip').textContent = game.mode === 'dog' ? t('game.tapDog') : '';
+      if (!game.finished && !game.hintCell) setHintStrip(game.mode === 'dog' ? t('game.tapDog') : '');
     }
     A.play('ui', { volume: 0.4 });
   }
@@ -1505,7 +1531,7 @@
         game.mode = b.dataset.mode;
         A.play('ui', { volume: 0.4 });
         syncHud();
-        $('#hintStrip').textContent = game.mode === 'dog' ? t('game.tapDog') : t('game.tapMark');
+        setHintStrip(game.mode === 'dog' ? t('game.tapDog') : t('game.tapMark'));
       });
     });
 

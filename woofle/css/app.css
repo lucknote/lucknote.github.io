@@ -622,21 +622,39 @@ p { margin: 0; }
 .cell.auto-x .mark::before,
 .cell.auto-x .mark::after { height: calc(var(--markw, 3.4px) * 0.85); }
 .cell.manual-x .mark { opacity: 0.94; }
-.cell.hint-cell { z-index: 2; }
-.cell.hint-cell::before {
+/* --- 힌트 칸: 파스텔 타일 위에서도 즉시 눈에 띄도록 안쪽 이중 링 + 바깥 글로우 ---
+   .cell 의 overflow: hidden 에 링이 잘리지 않도록 이 칸만 overflow: visible 로 연다.
+   (board 안의 다른 ::before 규칙보다 우선하도록 특이도를 .board .cell 로 올린다) */
+.cell.hint-cell { z-index: 3; overflow: visible; }
+.board .cell.hint-cell { animation: hintGlow 1.3s ease-in-out infinite; }
+.board .cell.hint-cell::before {
   content: '';
   position: absolute;
-  inset: -3px;
-  border-radius: calc(var(--radius, 9px) + 3px);
-  border: 2.5px solid #fff;
-  box-shadow: 0 0 0 2px rgba(214, 154, 99, 0.9), 0 0 18px rgba(255, 220, 160, 0.9);
+  inset: -4px;
+  border-radius: calc(var(--radius, 9px) + 4px);
+  border: 3px solid #f7a91b;
+  background: transparent;
+  box-shadow: inset 0 0 0 2.5px rgba(255, 255, 255, 0.96),
+    0 0 0 2.5px #fff,
+    0 0 18px 5px rgba(255, 190, 70, 0.92);
   animation: hintPulse 1.1s ease-in-out infinite;
-  z-index: 3;
+  z-index: 5;
   pointer-events: none;
+}
+/* 링이 다른 칸에 가려도 칸 자체가 골드 이중 테두리로 강조되게 안쪽에도 한 겹 */
+.board .cell.hint-cell::after {
+  background: none;
+  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.94),
+    inset 0 0 0 5.5px #f0a11c,
+    inset 0 0 16px 5px rgba(255, 206, 112, 0.72);
 }
 @keyframes hintPulse {
   0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.55; transform: scale(1.015); }
+  50% { opacity: 0.72; transform: scale(1.02); }
+}
+@keyframes hintGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 190, 70, 0); }
+  50% { box-shadow: 0 0 20px 6px rgba(255, 186, 60, 0.55); }
 }
 
 .cell.win-pop { animation: winPop 0.5s ease both; }
@@ -669,9 +687,41 @@ p { margin: 0; }
   color: var(--ink-soft);
   padding: 2px 8px;
   line-height: 1.35;
-  transition: opacity 0.2s ease;
+  transition: opacity 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }
 .hint-strip strong { color: var(--wood-dark); font-family: var(--font-display); }
+
+/* 힌트가 켜졌을 때: 골드 알약 배지로 또렷하게 */
+.hint-strip.hint-active {
+  width: auto;
+  max-width: calc(100% - 10px);
+  align-self: center;
+  gap: 6px;
+  justify-content: flex-start;
+  text-align: left;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #6b3c04;
+  background: linear-gradient(180deg, #fff8e2 0%, #ffe4a6 100%);
+  border: 1.5px solid #eeac26;
+  border-radius: 14px;
+  padding: 6px 11px 7px 9px;
+  box-shadow: 0 2px 0 rgba(186, 126, 24, 0.3), 0 7px 16px rgba(198, 138, 38, 0.22);
+  line-height: 1.32;
+  word-break: keep-all;   /* 한글 단어 중간에서 줄이 끊기지 않게 */
+  animation: hintStripIn 0.3s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+.hint-strip.hint-active > svg {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+  color: #d9860b;
+}
+.hint-strip.hint-active > span { min-width: 0; }
+@keyframes hintStripIn {
+  from { opacity: 0; transform: translateY(-5px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
 
 /* --------------------------------------------------------- game toolbar */
 
