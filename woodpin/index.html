@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ko" data-lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#EFE1C8">
+<meta name="description" content="WoodPin — 따뜻한 원목 공방의 나사 빼기 물리 퍼즐. 판자를 고정한 나사를 풀어 하나씩 떨어뜨리세요. 48개 스테이지와 매일의 도전.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>WoodPin · 우드핀</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/img/icon-192.png">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/icon-192.png">
+<link rel="preload" as="font" type="font/woff" href="assets/fonts/jua-subset.woff" crossorigin>
+<link rel="stylesheet" href="css/app.css?v=1">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.6 5.4 8 12l6.6 6.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-coin" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" fill="#F2C75C"/><circle cx="12" cy="12" r="9" fill="none" stroke="#C9992F" stroke-width="1.5"/>
+      <circle cx="12" cy="12" r="6" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.3"/>
+      <path d="M12 8.6l1 2.1 2.3.3-1.7 1.6.4 2.3-2-1.1-2 1.1.4-2.3-1.7-1.6 2.3-.3z" fill="#9A6E1E"/>
+    </symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.8l2.9 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.3l-5.8 3 1.1-6.3L2.7 9.5l6.4-.9z" fill="currentColor"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24">
+      <path d="M9.4 6.2 4.6 11l4.8 4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M4.9 11h8.2a5.1 5.1 0 0 1 0 10." fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M4.9 11h8.4a5 5 0 0 1 3.6 1.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-hole" viewBox="0 0 24 24">
+      <circle cx="9" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M16 7.4v9.2M11.4 12h9.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-hammer" viewBox="0 0 24 24">
+      <path d="M13.4 4.1l6.5 6.5-2.6 2.6-6.5-6.5z" fill="currentColor"/>
+      <path d="M12.6 6.9 4.2 15.3a2 2 0 0 0 0 2.8l1.7 1.7a2 2 0 0 0 2.8 0l8.4-8.4z" fill="currentColor" opacity=".72"/>
+    </symbol>
+    <symbol id="i-restart" viewBox="0 0 24 24">
+      <path d="M5.1 12a6.9 6.9 0 1 0 2.1-4.9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M4.6 3.9v5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24">
+      <path d="M4 9.6h3.4L12 5.6v12.8L7.4 14.4H4z" fill="currentColor"/>
+      <path d="M15.4 9.2a4 4 0 0 1 0 5.6M17.9 6.7a7.4 7.4 0 0 1 0 10.6" class="snd-wave" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+      <path d="M15.2 15.1 19.6 8.9" class="snd-off" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24">
+      <path d="M4 7.2h7.2M17.6 7.2H20M4 16.8h3.2M12.4 16.8H20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+      <circle cx="14.2" cy="7.2" r="2.5" fill="currentColor"/>
+      <circle cx="9" cy="16.8" r="2.5" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24">
+      <rect x="3.5" y="3.5" width="7" height="7" rx="2" fill="currentColor"/>
+      <rect x="13.5" y="3.5" width="7" height="7" rx="2" fill="currentColor" opacity=".6"/>
+      <rect x="3.5" y="13.5" width="7" height="7" rx="2" fill="currentColor" opacity=".6"/>
+      <rect x="13.5" y="13.5" width="7" height="7" rx="2" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24">
+      <rect x="3.6" y="5.4" width="16.8" height="15" rx="3" fill="currentColor" opacity=".28"/>
+      <rect x="3.6" y="5.4" width="16.8" height="4.6" rx="2.4" fill="currentColor"/>
+      <circle cx="8.6" cy="14" r="1.4" fill="currentColor"/><circle cx="12" cy="14" r="1.4" fill="currentColor"/>
+      <circle cx="15.4" cy="14" r="1.4" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24">
+      <path d="M12 3.2a8.8 8.8 0 0 0 0 17.6c1.3 0 2-.8 2-1.8 0-1.3-1-1.7-1-2.7 0-.9.7-1.5 1.7-1.5h1.6a4.5 4.5 0 0 0 4.5-4.5c0-3.9-3.9-7.1-8.8-7.1Z" fill="currentColor" opacity=".35"/>
+      <circle cx="8.2" cy="9" r="1.6" fill="currentColor"/><circle cx="12.4" cy="7.6" r="1.6" fill="currentColor"/>
+      <circle cx="7.4" cy="13.6" r="1.6" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24">
+      <rect x="5" y="10.6" width="14" height="9.6" rx="2.8" fill="currentColor"/>
+      <path d="M8.6 10.6V8a3.4 3.4 0 1 1 6.8 0v2.6" fill="none" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6.4 6.4l11.2 11.2M17.6 6.4 6.4 17.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.4l10.4 6.6L8 18.6z" fill="currentColor"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.8l4.6 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><path d="M9 11V4.8a1.6 1.6 0 0 1 3.2 0V10m0-1.4a1.6 1.6 0 0 1 3.2 0V11m0-1a1.6 1.6 0 0 1 3.2 0v5.6A5.4 5.4 0 0 1 13.2 21h-1.6A5.6 5.6 0 0 1 6 15.4V9.4a1.6 1.6 0 0 1 3 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<div class="app" id="app">
+
+  <!-- ============================ HOME ============================ -->
+  <section class="screen" id="screen-home">
+    <header class="home-top">
+      <button class="pill coin-pill" id="home-coins" aria-label="coins">
+        <svg class="ic"><use href="#i-coin"/></svg><span data-coin>0</span>
+      </button>
+      <button class="icon-btn" id="btn-settings" aria-label="settings"><svg class="ic"><use href="#i-gear"/></svg></button>
+    </header>
+
+    <div class="home-hero">
+      <div class="hero-art">
+        <svg viewBox="0 0 200 200" class="hero-svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="woodA" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#D8A868"/><stop offset=".55" stop-color="#C08A4E"/><stop offset="1" stop-color="#A9703A"/>
+            </linearGradient>
+            <linearGradient id="woodB" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#9C6A44"/><stop offset=".6" stop-color="#7E5233"/><stop offset="1" stop-color="#653E26"/>
+            </linearGradient>
+            <radialGradient id="brass" cx=".35" cy=".3" r=".8">
+              <stop offset="0" stop-color="#F8E3A8"/><stop offset=".45" stop-color="#D6A64F"/><stop offset="1" stop-color="#9A6C22"/>
+            </radialGradient>
+            <linearGradient id="grainA" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/>
+              <stop offset="1" stop-color="#000" stop-opacity=".12"/>
+            </linearGradient>
+          </defs>
+          <!-- back board -->
+          <g transform="rotate(-11 100 100)">
+            <rect x="30" y="70" width="126" height="34" rx="12" fill="url(#woodB)"/>
+            <rect x="30" y="70" width="126" height="34" rx="12" fill="url(#grainA)"/>
+            <g fill="url(#brass)">
+              <circle cx="46" cy="87" r="9"/><circle cx="140" cy="87" r="9"/>
+            </g>
+            <g fill="#5c3a1f" opacity=".55">
+              <circle cx="46" cy="87" r="3.4"/><circle cx="140" cy="87" r="3.4"/>
+            </g>
+          </g>
+          <!-- front board -->
+          <g transform="rotate(9 100 108)">
+            <rect x="38" y="96" width="124" height="36" rx="13" fill="url(#woodA)"/>
+            <rect x="38" y="96" width="124" height="36" rx="13" fill="url(#grainA)"/>
+            <path d="M46 108c14-5 28 4 44-1s26 3 40-2" stroke="#8c5a2c" stroke-opacity=".25" stroke-width="2" fill="none"/>
+            <g fill="url(#brass)">
+              <circle cx="56" cy="114" r="10"/><circle cx="146" cy="114" r="10"/>
+            </g>
+            <g fill="#5c3a1f" opacity=".5">
+              <circle cx="56" cy="114" r="3.8"/><circle cx="146" cy="114" r="3.8"/>
+            </g>
+            <g stroke="#fff" stroke-opacity=".45" stroke-width="1.6" fill="none">
+              <path d="M50 110a6 6 0 0 1 6-4"/><path d="M140 110a6 6 0 0 1 6-4"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <h1 class="logo">
+        <span class="logo-main">WoodPin</span>
+        <span class="logo-sub" data-i18n="app.korean">우드핀</span>
+      </h1>
+      <p class="tagline" data-i18n="home.tagline">나사를 풀어 판자를 떨어뜨리는 원목 퍼즐</p>
+    </div>
+
+    <div class="home-actions">
+      <button class="btn btn-primary btn-lg" id="btn-play">
+        <svg class="ic"><use href="#i-play"/></svg><span data-i18n="home.play">시작하기</span>
+      </button>
+      <div class="home-row">
+        <button class="btn btn-wood" id="btn-stages">
+          <svg class="ic"><use href="#i-grid"/></svg><span data-i18n="home.stages">스테이지</span>
+        </button>
+        <button class="btn btn-wood" id="btn-daily">
+          <svg class="ic"><use href="#i-calendar"/></svg><span data-i18n="home.daily">오늘의 도전</span>
+        </button>
+      </div>
+      <button class="btn btn-ghost wide" id="btn-skins">
+        <svg class="ic"><use href="#i-palette"/></svg><span data-i18n="home.skins">공방 꾸미기</span>
+      </button>
+    </div>
+
+    <footer class="home-foot">
+      <span id="home-progress" class="foot-progress"></span>
+    </footer>
+  </section>
+
+  <!-- ============================ GAME ============================ -->
+  <section class="screen" id="screen-game">
+    <header class="hud">
+      <button class="icon-btn" id="btn-back" aria-label="back"><svg class="ic"><use href="#i-back"/></svg></button>
+      <div class="hud-title">
+        <span class="hud-stage" id="hud-stage">Stage 1</span>
+        <span class="hud-name" id="hud-name"></span>
+      </div>
+      <button class="pill coin-pill" id="hud-coins" aria-label="coins">
+        <svg class="ic"><use href="#i-coin"/></svg><span data-coin>0</span>
+      </button>
+      <button class="icon-btn" id="btn-sound" aria-label="sound"><svg class="ic"><use href="#i-sound"/></svg></button>
+    </header>
+
+    <div class="board-wrap" id="board-wrap">
+      <canvas id="board"></canvas>
+      <div class="board-hint" id="board-hint"></div>
+      <div class="toast" id="toast"></div>
+    </div>
+
+    <footer class="tools" id="toolbar">
+      <button class="tool" data-tool="undo">
+        <span class="tool-ic"><svg class="ic"><use href="#i-undo"/></svg></span>
+        <span class="tool-label" data-i18n="tool.undo">되돌리기</span>
+      </button>
+      <button class="tool" data-tool="hole">
+        <span class="tool-ic"><svg class="ic"><use href="#i-hole"/></svg><span class="tool-badge">AD</span></span>
+        <span class="tool-label" data-i18n="tool.hole">구멍 +1</span>
+      </button>
+      <button class="tool" data-tool="hammer">
+        <span class="tool-ic"><svg class="ic"><use href="#i-hammer"/></svg><span class="tool-badge">AD</span></span>
+        <span class="tool-label" data-i18n="tool.hammer">나사 빼기</span>
+      </button>
+      <button class="tool" data-tool="restart">
+        <span class="tool-ic"><svg class="ic"><use href="#i-restart"/></svg></span>
+        <span class="tool-label" data-i18n="tool.restart">다시하기</span>
+      </button>
+    </footer>
+  </section>
+
+  <!-- ========================= STAGE SELECT ======================= -->
+  <section class="screen sheet-screen" id="screen-stages">
+    <header class="sheet-head">
+      <button class="icon-btn" id="btn-stages-back" aria-label="back"><svg class="ic"><use href="#i-back"/></svg></button>
+      <h2 data-i18n="stages.title">스테이지</h2>
+      <button class="pill coin-pill" id="stages-coins"><svg class="ic"><use href="#i-coin"/></svg><span data-coin>0</span></button>
+    </header>
+    <div class="stage-scroll">
+      <div class="stage-grid" id="stage-grid"></div>
+    </div>
+  </section>
+
+  <!-- =========================== MODALS =========================== -->
+  <div class="modal-root" id="modal-root" hidden>
+    <div class="scrim" id="scrim"></div>
+
+    <!-- stage clear -->
+    <div class="modal" id="modal-clear">
+      <div class="clear-crown"><svg class="ic big"><use href="#i-star"/></svg></div>
+      <h3 data-i18n="clear.title">판자가 모두 떨어졌어요!</h3>
+      <p class="modal-sub" id="clear-sub"></p>
+      <div class="stars" id="clear-stars">
+        <svg class="ic star" data-i="0"><use href="#i-star"/></svg>
+        <svg class="ic star" data-i="1"><use href="#i-star"/></svg>
+        <svg class="ic star" data-i="2"><use href="#i-star"/></svg>
+      </div>
+      <div class="reward" id="clear-reward">
+        <svg class="ic"><use href="#i-coin"/></svg><span id="clear-coins">+0</span>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="btn-clear-home" data-i18n="clear.home">공방으로</button>
+        <button class="btn btn-primary" id="btn-clear-next" data-i18n="clear.next">다음 스테이지</button>
+      </div>
+    </div>
+
+    <!-- settings -->
+    <div class="modal" id="modal-settings">
+      <header class="modal-head">
+        <h3 data-i18n="settings.title">설정</h3>
+        <button class="icon-btn" data-close><svg class="ic"><use href="#i-close"/></svg></button>
+      </header>
+      <div class="setting-row">
+        <span data-i18n="settings.sound">효과음</span>
+        <button class="switch" id="sw-sound" role="switch" aria-checked="false"><span></span></button>
+      </div>
+      <div class="setting-row">
+        <span data-i18n="settings.lang">언어</span>
+        <div class="seg" id="seg-lang">
+          <button data-lang="ko">한국어</button>
+          <button data-lang="en">English</button>
+        </div>
+      </div>
+      <div class="setting-row">
+        <span data-i18n="settings.vibrate">진동</span>
+        <button class="switch" id="sw-vibe" role="switch" aria-checked="true"><span></span></button>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="btn-reset" data-i18n="settings.reset">기록 초기화</button>
+      </div>
+      <p class="modal-fine" data-i18n="settings.note">WoodPin v1.0 · 광고는 보상형만 사용합니다.</p>
+    </div>
+
+    <!-- skins -->
+    <div class="modal" id="modal-skins">
+      <header class="modal-head">
+        <h3 data-i18n="skins.title">공방 꾸미기</h3>
+        <button class="icon-btn" data-close><svg class="ic"><use href="#i-close"/></svg></button>
+      </header>
+      <div class="skin-list" id="skin-list"></div>
+      <div class="skin-foot">
+        <span class="pill coin-pill"><svg class="ic"><use href="#i-coin"/></svg><span data-coin>0</span></span>
+      </div>
+    </div>
+
+    <!-- rewarded ad (demo) -->
+    <div class="modal ad-modal" id="modal-ad">
+      <div class="ad-frame" id="ad-frame">
+        <div class="ad-badge" data-i18n="ad.badge">보상형 광고</div>
+        <div class="ad-art" id="ad-art"></div>
+        <div class="ad-copy" id="ad-copy"></div>
+      </div>
+      <div class="ad-bar">
+        <span id="ad-count">5</span>
+        <button class="btn btn-primary" id="btn-ad-claim" disabled data-i18n="ad.claim">보상 받기</button>
+      </div>
+      <p class="modal-fine" data-i18n="ad.note">웹 버전은 광고 데모입니다. 앱에서는 AdMob 보상형 광고가 표시됩니다.</p>
+    </div>
+
+    <!-- daily result -->
+    <div class="modal" id="modal-daily">
+      <div class="clear-crown"><svg class="ic big"><use href="#i-calendar"/></svg></div>
+      <h3 data-i18n="daily.title">오늘의 도전</h3>
+      <p class="modal-sub" id="daily-sub"></p>
+      <p class="modal-fine" id="daily-name"></p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" data-close data-i18n="common.close">닫기</button>
+        <button class="btn btn-primary" id="btn-daily-start" data-i18n="daily.start">도전 시작</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="js/matter.min.js?v=1"></script>
+<script src="js/levels.js?v=1"></script>
+<script src="js/i18n.js?v=1"></script>
+<script src="js/ads.js?v=1"></script>
+<script src="js/physics.js?v=1"></script>
+<script src="js/ui.js?v=1"></script>
+</body>
+</html>
