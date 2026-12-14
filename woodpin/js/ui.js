@@ -125,11 +125,11 @@
     }
 
     // fine grain
-    for (var i = 0; i < 170; i++) {
+    for (var i = 0; i < 105; i++) {
       var y = rnd() * S, amp2 = 0.5 + rnd() * 2.6, ph2 = rnd() * 14;
-      var a = 0.04 + rnd() * 0.17;
+      var a = 0.05 + rnd() * 0.15;
       x.strokeStyle = (rnd() < 0.72 ? D : L) + a.toFixed(3) + ')';
-      x.lineWidth = 0.4 + rnd() * 1.7;
+      x.lineWidth = 0.9 + rnd() * 3.2;
       x.beginPath();
       for (var q = 0; q <= S; q += 5) {
         var qy = y + Math.sin(q / 58 + ph2) * amp2 + Math.sin(q / 16 + ph2 * 1.7) * 0.8;
