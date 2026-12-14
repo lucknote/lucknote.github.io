@@ -1364,13 +1364,13 @@
       var locked = st.id > S.unlocked;
       b.className = 'stage-cell' + (locked ? ' locked' : '') + (stars ? ' done' : '') +
         (st.id === Math.min(S.unlocked, LEVELS.stages.length) && !stars ? ' current' : '');
-      if (locked) {
-        b.innerHTML = '<svg class="ic"><use href="#i-lock"/></svg>';
-      } else {
-        var sthtml = '';
-        for (var i = 0; i < 3; i++) sthtml += '<span class="' + (i < stars ? 'on' : '') + '">★</span>';
-        b.innerHTML = '<span class="n">' + st.id + '</span><span class="st">' + sthtml + '</span>';
-      }
+      var sthtml = '';
+      for (var i = 0; i < 3; i++) sthtml += '<span class="' + (i < stars ? 'on' : '') + '">★</span>';
+      b.innerHTML = '<span class="n">' + st.id + '</span>' +
+        (locked
+          ? '<span class="lock-badge"><svg class="ic"><use href="#i-lock"/></svg></span>'
+          : '<span class="st">' + sthtml + '</span>');
+      b.setAttribute('data-tier', st.tier);
       b.addEventListener('click', function () {
         if (locked) { toast(T('stages.locked'), 1200); return; }
         startStage(st, 'stage');
