@@ -125,7 +125,7 @@
     }
 
     // fine grain
-    for (var i = 0; i < 300; i++) {
+    for (var i = 0; i < 170; i++) {
       var y = rnd() * S, amp2 = 0.5 + rnd() * 2.6, ph2 = rnd() * 14;
       var a = 0.04 + rnd() * 0.17;
       x.strokeStyle = (rnd() < 0.72 ? D : L) + a.toFixed(3) + ')';
@@ -221,6 +221,7 @@
   function getPattern(tone) {
     if (!patterns[tone]) {
       var p = ctx.createPattern(tex(tone), 'repeat');
+      try { p.setTransform(new DOMMatrix([1.3, 0, 0, 1.3, 0, 0])); } catch (e) {}
       patterns[tone] = p;
     }
     return patterns[tone];
@@ -774,11 +775,22 @@
     var flyingHole = b.flying ? b.flying.hole : null;
     for (var i = 0; i < b.holes.length; i++) {
       var h = b.holes[i];
-      if (!(b.boltPlank.has(h.idx) || b.parked.has(h.idx))) continue;
+      var isHeld = b.held && b.held.hole === h.idx;
+      if (!isHeld && !(b.boltPlank.has(h.idx) || b.parked.has(h.idx))) continue;
       if (h.idx === flyingHole) continue;
-      if (b.held && b.held.hole === h.idx) {
+      if (isHeld) {
         var bob = Math.sin(t * 4.2) * 1.6;
-        drawBoltAt(h.x, h.y - 12 + bob, r * 1.06, t * 1.2, 1, true);
+        // soft beam so the held bolt reads as lifted out of the board
+        ctx.strokeStyle = 'rgba(255,226,150,.5)';
+        ctx.lineWidth = 1.6;
+        ctx.save();
+        ctx.setLineDash([3, 4]);
+        ctx.beginPath();
+        ctx.moveTo(h.x, h.y - 4);
+        ctx.lineTo(h.x, h.y - 10);
+        ctx.stroke();
+        ctx.restore();
+        drawBoltAt(h.x, h.y - 15 + bob, r * 1.1, t * 1.2, 1, true);
       } else {
         drawBoltAt(h.x, h.y, r, 0, 1, false);
       }

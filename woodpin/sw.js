@@ -1,7 +1,7 @@
 /* WoodPin service worker — keeps the workshop usable offline without ever
    pinning a stale build: navigations go to the network first, assets use
    stale-while-revalidate. Bump CACHE when the shell changes. */
-var CACHE = 'woodpin-v1';
+var CACHE = 'woodpin-v2';
 var SHELL = [
   './',
   './index.html',
